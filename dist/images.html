@@ -1,28 +1,114 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>影像档案 | 影像阶级档案馆</title>
-  <meta name="description" content="影像阶级档案馆，一个关于影像、空间与社会阶级的个人设计项目。">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CRL 创意参考档案的交互复刻。使用转盘或列表浏览 20 项参考。">
+<title>影像档案 | 影像阶级档案馆</title>
+<style>
+:root { color-scheme: light; --paper:#f4f3ef; --ink:#191919; --mute:#696862; --line:#cdccc6; font: 15px/1.35 Geist, Arial, "Microsoft YaHei", sans-serif; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink) }
+button,a { color:inherit }
+button { border:0; padding:0; background:none; font:inherit; cursor:pointer }
+:focus-visible { outline:2px solid currentColor; outline-offset:5px }
+[hidden] { display:none!important }
+header,footer { padding:19px clamp(17px,3vw,48px); display:flex; align-items:center; justify-content:space-between; gap:16px }
+header { border-bottom:1px solid var(--line) }
+.brand { display:flex; align-items:center; gap:14px; text-decoration:none }
+.logo { font-size:34px; font-weight:900; letter-spacing:-.1em; line-height:.8 }
+.logo sup { font-size:12px; letter-spacing:0 }
+.brand span:last-child { font-size:12px; line-height:1.05 }
+nav { display:flex; align-items:center; gap:clamp(16px,3vw,48px) }
+nav a { text-decoration:none }
+nav a:hover,.text-link:hover { text-decoration:underline }
+nav button { font-weight:650 }
+nav sup { font:10px/1 monospace; margin-left:3px }
+main { min-height:calc(100svh - 122px) }
+.stage { position:relative; isolation:isolate; overflow:hidden; min-height:520px; height:calc(100svh - 122px); touch-action:pan-y; user-select:none }
+.stage { touch-action:none }
+.toolbar { position:absolute; z-index:3; top:23px; left:clamp(17px,3vw,48px); right:clamp(17px,3vw,48px); display:flex; justify-content:space-between; align-items:center; pointer-events:none }
+.toolbar button { pointer-events:auto }
+.mode { display:flex; gap:4px; background:#e6e4dd; padding:3px; border-radius:100px }
+.mode button { border-radius:100px; padding:6px 13px }
+.mode button[aria-pressed="true"] { background:var(--ink); color:var(--paper) }
+.mono { font:12px/1.2 "IBM Plex Mono", Consolas, monospace; letter-spacing:.015em }
+.selection { position:absolute; z-index:2; top:clamp(78px,13%,132px); left:15px; right:15px; text-align:center; pointer-events:none }
+.selection h1 { font-size:clamp(35px,6vw,94px); letter-spacing:-.078em; font-weight:600; line-height:.95; margin:12px 0 8px }
+.selection p { margin:0; font-size:clamp(15px,1.5vw,23px); letter-spacing:-.02em }
+.selection .open { pointer-events:auto; margin-top:16px; border:1px solid var(--ink); padding:7px 13px; border-radius:100px; font-size:12px }
+.open:hover,.round:hover { background:var(--ink); color:var(--paper) }
+.selection.change .label { animation:reveal .38s cubic-bezier(.2,.72,.28,1) both }
+@keyframes reveal { from { transform:translateY(11px); opacity:0; clip-path:inset(100% 0 0) } to { transform:none; opacity:1; clip-path:inset(0) } }
+.cards { position:absolute; inset:0; z-index:1; pointer-events:none }
+.cover { position:absolute; left:0; top:0; width:var(--w); height:calc(var(--w)*.69); background:#252525; pointer-events:auto; will-change:transform; overflow:hidden; box-shadow:0 7px 20px #0002; text-align:left; color:white }
+.cover canvas { width:100%; height:100%; display:block; position:absolute; inset:0 }
+.cover small { position:absolute; top:7px; left:7px; background:#141414dd; color:#fff; padding:4px 6px; z-index:1 }
+.cover .fallback { display:grid; height:100%; align-content:end; padding:14px; font-weight:650; line-height:1.03; font-size:clamp(14px,2vw,30px); background:linear-gradient(134deg,#0001 35%,#000a),var(--cover-color,#484645) }
+.controls { position:absolute; z-index:3; bottom:23px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:13px }
+.round { width:36px; height:36px; border-radius:50%; border:1px solid var(--ink); font-size:17px }
+.stage-note { position:absolute; z-index:2; left:clamp(17px,3vw,48px); bottom:31px; color:var(--mute) }
+#list { padding:77px clamp(17px,3vw,48px) 30px }
+main.list .stage { height:0; min-height:0; overflow:visible }
+main.list .selection,main.list .cards,main.list .controls,main.list .stage-note { display:none }
+.list-header,.row { display:grid; grid-template-columns:55px minmax(0,1fr) minmax(0,1.55fr) 70px 25px; gap:12px; align-items:baseline }
+.list-header { color:var(--mute); margin-bottom:10px }
+.row { text-align:left; width:100%; padding:13px 0; border-top:1px solid var(--line); font-size:clamp(16px,2.3vw,35px); line-height:1.07; letter-spacing:-.045em }
+.row:hover,.row:focus-visible,.row[aria-current="true"] { background:#e9e7e0 }
+.row span:last-child { text-align:right }
+footer { border-top:1px solid var(--line); color:var(--mute); min-height:57px }
+dialog { position:fixed; inset:0 0 0 auto; width:min(650px,100%); max-width:none; height:100%; max-height:none; margin:0; padding:0; border:none; background:var(--paper); color:var(--ink); box-shadow:-12px 0 50px #0002 }
+dialog[open] { animation:slide .42s cubic-bezier(.2,.72,.28,1) both }
+@keyframes slide { from { transform:translateX(100%) } }
+dialog::backdrop { background:#15141166 }
+.sheet-bar { position:sticky; top:0; z-index:1; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding:17px 24px; background:var(--paper) }
+.sheet { padding:clamp(22px,5vw,48px); }
+.sheet h2 { font-size:clamp(41px,6vw,78px); letter-spacing:-.075em; font-weight:600; line-height:.94; margin:12px 0 }
+.sheet h3 { font-size:clamp(20px,3vw,34px); font-weight:500; letter-spacing:-.045em; line-height:1.08; margin:0 0 22px }
+.sheet figure { margin:0; background:#dedbd3; aspect-ratio:16/10; overflow:hidden }
+.sheet img { width:100%; height:100%; object-fit:cover }
+.sheet p { font-size:18px; line-height:1.6; text-indent:2em }
+.sheet .text-link { display:inline-block; margin-top:12px; border-top:1px solid; padding-top:8px }
+@media(max-width:600px) {
+  header,footer { padding-block:14px }
+  .brand span:last-child,.stage-note { display:none }
+  main { min-height:calc(100svh - 109px) }
+  .stage { height:calc(100svh - 109px); min-height:500px }
+  .selection { top:90px }
+  .list-header,.row { grid-template-columns:26px minmax(0,1fr) minmax(0,1.4fr) 36px; gap:7px }
+  .list-header span:last-child,.row span:last-child { display:none }
+  .row .mono { font-size:10px }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important } }
+</style>
 </head>
 <body>
-<div class="shell">
-  <header class="masthead"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span> 影像阶级档案馆</a><span class="mono mast-label" lang="en">IMAGE / CLASS ARCHIVE</span></header>
-  <main class="detail">
-    <a class="back" href="index.html">← 返回首页</a>
-    <p class="mono kicker" lang="en"><span></span> IMAGE RECORDS</p>
-    <h1>影像档案</h1>
-    <p class="intro">建筑、街道与日常场景，如何在一张影像里留下社会关系的痕迹？</p>
-    <div class="detail-cover images" aria-hidden="true"><span class="entry-image"></span></div>
-    <section class="topics" aria-label="观察主题">
-      <article><h2>居住空间</h2><p>观察楼栋、窗格与公共区域如何组织日常生活。</p></article>
-      <article><h2>街道与边界</h2><p>留意入口、围栏与通道，记录哪些空间允许进入、停留或穿行。</p></article>
-    </section>
-    <a class="next" href="index-of-class.html">前往阶级索引 →</a>
-  </main>
-  <footer class="footer"><span>影像阶级档案馆</span><span>个人设计项目</span></footer>
-</div>
+<header>
+  <a class="brand" href="https://crl-2026.webflow.io/library" aria-label="原版 Creative Reference Library"><span class="logo">crl<sup>®</sup></span><span>Creative<br>Reference Library</span></a>
+  <nav aria-label="主导航"><a href="index.html">← 返回首页</a><button id="reset">Library<sup id="total"></sup></button><button id="about">制作说明</button></nav>
+</header>
+<main id="main">
+  <section class="stage" id="stage" aria-label="创意参考档案">
+    <div class="toolbar"><span class="mono">THE LIBRARY / 2026</span><div class="mode" role="group" aria-label="浏览模式"><button id="wheelMode" aria-pressed="true">Wheel</button><button id="listMode" aria-pressed="false">List</button></div></div>
+    <div class="selection" id="selection">
+      <div class="mono" id="meta"></div>
+      <div class="label"><h1 id="author"></h1><p id="title"></p></div>
+      <button class="open" id="open">查看条目 ↗</button>
+    </div>
+    <div class="cards" id="cards"></div>
+    <span class="stage-note mono">滚动或拖动转盘</span>
+    <div class="controls"><button class="round" id="prev" aria-label="上一条">←</button><span class="mono" id="count"></span><button class="round" id="next" aria-label="下一条">→</button></div>
+  </section>
+  <section id="list" aria-label="档案列表" hidden>
+    <div class="list-header mono" aria-hidden="true"><span>No.</span><span>Creator</span><span>Reference</span><span>Year</span><span>↗</span></div>
+    <div id="rows"></div>
+  </section>
+</main>
+<footer class="mono"><span>CRL / 交互复刻</span><a href="https://crl-2026.webflow.io/library">原始档案 ↗</a></footer>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="sheet-bar"><span class="mono" id="sheet-meta"></span><button class="round" id="close" aria-label="关闭详情" autofocus>×</button></div>
+  <div class="sheet" id="sheet"></div>
+</dialog>
+<script src="crl-motion.js"></script>
 </body>
 </html>
