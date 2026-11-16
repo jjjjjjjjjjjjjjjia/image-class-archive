@@ -17,12 +17,21 @@
   <main>
     <div class="graph-label">
       <p>示例关系图</p>
-      <p>拖动照片调整位置 · 按住 Shift 拖动调整角度 · 悬停或点击查看记录</p>
+      <p>拖动照片调整位置 · 从照片下方的连接点拉线</p>
+      <div class="graph-tools" role="group" aria-label="关系图工具">
+        <button class="zoom-out" type="button" aria-label="缩小">−</button>
+        <button class="zoom-reset" type="button" aria-label="恢复原始大小">100%</button>
+        <button class="zoom-in" type="button" aria-label="放大">+</button>
+        <button class="undo-link" type="button" disabled>撤销连线</button>
+      </div>
     </div>
-    <section class="graph" aria-label="影像传播关系图">
-      <canvas aria-hidden="true"></canvas>
-      <div class="graph-nodes"></div>
-    </section>
+    <div class="graph-viewport">
+      <section class="graph" aria-label="影像传播关系图">
+        <canvas aria-hidden="true"></canvas>
+        <div class="graph-nodes"></div>
+      </section>
+    </div>
+    <p class="link-status" role="status"></p>
     <section class="record" id="record" aria-label="传播记录" hidden>
       <div class="record-top">
         <p class="record-type mono"></p>
@@ -34,6 +43,7 @@
         <dt>出现时点</dt><dd class="record-time"></dd>
         <dt>后续用途</dt><dd class="record-use"></dd>
         <dt>衍生方向</dt><dd class="record-next"></dd>
+        <dt class="record-links-label" hidden>新增关联</dt><dd class="record-links" hidden></dd>
       </dl>
     </section>
   </main>

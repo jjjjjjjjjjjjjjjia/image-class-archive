@@ -1,4 +1,10 @@
 const graph = document.querySelector('.graph');
+const viewport = document.querySelector('.graph-viewport');
+const zoomOut = document.querySelector('.zoom-out');
+const zoomIn = document.querySelector('.zoom-in');
+const zoomReset = document.querySelector('.zoom-reset');
+const undoLink = document.querySelector('.undo-link');
+const linkStatus = document.querySelector('.link-status');
 const canvas = graph.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 const nodeLayer = graph.querySelector('.graph-nodes');
@@ -22,9 +28,17 @@ let selected;
 let drag;
 let ignoreClick;
 const placements = new Map();
+const addedLinks = [];
+let zoom = 1;
+let hintPort;
+let linkStart;
+let linkPointer;
+let portDrag;
+let skipPortClick;
 const buttons = nodes.map((node, index) => {
   const button = document.createElement('button');
   button.type = 'button';
+  button.dataset.node = index;
   button.className = node.tall ? 'graph-node tall' : 'graph-node';
   button.setAttribute('aria-controls', 'record');
   button.setAttribute('aria-expanded', 'false');
@@ -39,7 +53,7 @@ const buttons = nodes.map((node, index) => {
   label.textContent = node.title;
   button.append(image, label);
   button.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'touch' || drag) return;
+    if (event.pointerType === 'touch' || drag || linkStart) return;
     clearTimeout(timer);
     timer = setTimeout(() => showRecord(index), 800);
   });
@@ -48,11 +62,11 @@ const buttons = nodes.map((node, index) => {
     if (!event.isPrimary || event.button !== 0 || drag) return;
     clearTimeout(timer);
     ignoreClick = undefined;
-    const bounds = graph.getBoundingClientRect();
+    const point = graphPoint(event);
     drag = {
       id: event.pointerId, x: event.clientX, y: event.clientY,
-      offsetX: event.clientX - bounds.left - button.offsetLeft,
-      offsetY: event.clientY - bounds.top - button.offsetTop,
+      offsetX: point.x - button.offsetLeft,
+      offsetY: point.y - button.offsetTop,
       tilt: placements.get(index)?.[2] ?? 0, rotate: event.shiftKey, moved: false,
     };
     button.setPointerCapture(event.pointerId);
@@ -67,11 +81,11 @@ const buttons = nodes.map((node, index) => {
       dismissRecord();
       button.classList.add('is-dragging');
     }
-    const bounds = graph.getBoundingClientRect();
+    const point = graphPoint(event);
     if (drag.rotate) {
       moveNode(index, button.offsetLeft, button.offsetTop, clamp(drag.tilt + dx / 3, -35, 35));
     } else {
-      moveNode(index, event.clientX - bounds.left - drag.offsetX, event.clientY - bounds.top - drag.offsetY, drag.tilt);
+      moveNode(index, point.x - drag.offsetX, point.y - drag.offsetY, drag.tilt);
     }
   });
   for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
@@ -84,7 +98,8 @@ const buttons = nodes.map((node, index) => {
   }
   button.addEventListener('click', event => {
     if (event.detail && ignoreClick === index) return;
-    showRecord(index);
+    if (linkStart) finishLink(ports[index][0]);
+    else showRecord(index);
   });
   button.addEventListener('keydown', event => {
     const delta = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[event.key];
@@ -96,6 +111,8 @@ const buttons = nodes.map((node, index) => {
   nodeLayer.append(button);
   return button;
 });
+
+const ports = nodes.map((node, index) => [-1, 1].map(side => createPort(node, index, side)));
 
 function showRecord(index) {
   clearTimeout(timer);
@@ -109,6 +126,11 @@ function showRecord(index) {
   record.querySelector('.record-time').textContent = node.time;
   record.querySelector('.record-use').textContent = node.use;
   record.querySelector('.record-next').textContent = node.next;
+  const links = addedLinks.filter(([a, b]) => a.index === index || b.index === index);
+  const related = record.querySelector(".record-links");
+  related.textContent = links.map(([a, b]) => nodes[a.index === index ? b.index : a.index].title).join("、");
+  related.hidden = !links.length;
+  record.querySelector(".record-links-label").hidden = related.hidden;
   record.hidden = false;
   positionRecord();
 }
@@ -121,7 +143,7 @@ function moveNode(index, x, y, tilt) {
   const button = buttons[index];
   const angle = Math.abs(tilt) * Math.PI / 180;
   const halfWidth = (button.offsetWidth * Math.cos(angle) + button.offsetHeight * Math.sin(angle)) / 2 + 6;
-  const halfHeight = (button.offsetHeight * Math.cos(angle) + button.offsetWidth * Math.sin(angle)) / 2 + 6;
+  const halfHeight = (button.offsetHeight * Math.cos(angle) + button.offsetWidth * Math.sin(angle)) / 2 + 24;
   x = clamp(x, halfWidth, width - halfWidth);
   y = clamp(y, halfHeight, height - halfHeight);
   placements.set(index, [x / width, y / height, tilt]);
@@ -154,7 +176,9 @@ function dismissRecord() {
 }
 close.addEventListener('click', dismissRecord);
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') dismissRecord();
+  if (event.key !== 'Escape') return;
+  cancelLink();
+  dismissRecord();
 });
 
 const start = performance.now();
@@ -167,7 +191,7 @@ function paint(now) {
     const [x, y, tilt = 0] = placements.get(index) ?? (width <= 620 ? mobile[index] : [node.x, node.y]);
     const progress = reduceMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start - index * 100) / 900));
     const depth = 1 - (1 - progress) ** 3;
-    const point = { x: x * width, y: (y * height + 100) * depth - 100 };
+    const point = { x: x * width, y: (y * height + 100) * depth - 100, tilt };
     const button = buttons[index];
     button.style.left = point.x + 'px';
     button.style.top = point.y + 'px';
@@ -206,11 +230,14 @@ function paint(now) {
       ctx.stroke();
     });
   }
+  paintPorts(points);
   positionRecord();
 }
 
 function resize() {
-  ({ width, height } = graph.getBoundingClientRect());
+  width = viewport.clientWidth;
+  graph.style.width = width + "px";
+  height = graph.clientHeight;
   const scale = Math.min(devicePixelRatio || 1, 2);
   canvas.width = Math.round(width * scale);
   canvas.height = Math.round(height * scale);
@@ -222,9 +249,186 @@ function animate(now) {
   paint(now);
   if (!reduceMotion.matches && now - start < 900 + (nodes.length - 1) * 100) requestAnimationFrame(animate);
 }
-window.addEventListener('scroll', positionRecord, { passive: true });
+window.addEventListener('scroll', positionRecord, { passive: true, capture: true });
 window.addEventListener('resize', positionRecord);
+zoomOut.addEventListener("click", () => setZoom(zoom - .1));
+zoomIn.addEventListener("click", () => setZoom(zoom + .1));
+zoomReset.addEventListener("click", () => setZoom(1));
+undoLink.addEventListener("click", () => {
+  addedLinks.pop();
+  undoLink.disabled = !addedLinks.length;
+  linkStatus.textContent = "已撤销上一次新增连线。";
+  if (selected !== undefined) showRecord(selected);
+  paint(performance.now());
+});
+graph.addEventListener("pointermove", event => {
+  if (!linkStart) return;
+  linkPointer = graphPoint(event);
+  paint(performance.now());
+});
 resize();
-new ResizeObserver(resize).observe(graph);
+new ResizeObserver(resize).observe(viewport);
 requestAnimationFrame(animate);
 
+
+function graphPoint(event) {
+  const bounds = graph.getBoundingClientRect();
+  return { x: (event.clientX - bounds.left) / zoom, y: (event.clientY - bounds.top) / zoom };
+}
+
+function setZoom(next) {
+  zoom = clamp(Math.round(next * 10) / 10, .5, 1.5);
+  graph.style.zoom = zoom;
+  zoomReset.textContent = Math.round(zoom * 100) + '%';
+  zoomOut.disabled = zoom <= .5;
+  zoomIn.disabled = zoom >= 1.5;
+  resize();
+}
+
+function beginLink(port) {
+  dismissRecord();
+  linkStart = port;
+  linkStatus.textContent = '请选择另一张照片来连接。';
+  paint(performance.now());
+}
+
+function cancelLink() {
+  if (!linkStart && !hintPort) return;
+  linkStart = undefined;
+  hintPort = undefined;
+  linkPointer = undefined;
+  linkStatus.textContent = '';
+  paint(performance.now());
+}
+
+function finishLink(port) {
+  if (port.index === linkStart.index) {
+    linkStatus.textContent = '请选择另一张照片。';
+    return;
+  }
+  const from = linkStart.index;
+  const to = port.index;
+  if (nodes[to].parents.includes(from) || nodes[from].parents.includes(to) ||
+      addedLinks.some(([a, b]) => (a.index === from && b.index === to) || (a.index === to && b.index === from))) {
+    cancelLink();
+    linkStatus.textContent = '两张照片已有连线。';
+    return;
+  }
+  addedLinks.push([linkStart, port]);
+  cancelLink();
+  linkStatus.textContent = nodes[from].title + ' 与 ' + nodes[to].title + ' 已连接。';
+  undoLink.disabled = false;
+}
+
+function selectPort(port) {
+  if (linkStart) finishLink(port);
+  else beginLink(port);
+}
+
+function createPort(node, index, side) {
+  const button = document.createElement('button');
+  const port = { button, index, side };
+  button.type = 'button';
+  button.className = 'graph-port';
+  button.dataset.node = index;
+  button.dataset.side = side;
+  button.setAttribute('aria-label', node.title + (side < 0 ? '左下连接点' : '右下连接点'));
+  button.addEventListener('pointerenter', () => {
+    hintPort = port;
+    clearTimeout(timer);
+    paint(performance.now());
+  });
+  button.addEventListener('pointerleave', () => {
+    if (hintPort !== port) return;
+    hintPort = undefined;
+    paint(performance.now());
+  });
+  button.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || drag || portDrag) return;
+    skipPortClick = false;
+    portDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+    button.setPointerCapture(event.pointerId);
+  });
+  button.addEventListener('pointermove', event => {
+    if (portDrag?.id !== event.pointerId) return;
+    if (!portDrag.moved && Math.hypot(event.clientX - portDrag.x, event.clientY - portDrag.y) < 5) return;
+    if (!portDrag.moved) {
+      portDrag.moved = true;
+      linkPointer = graphPoint(event);
+      beginLink(port);
+    }
+  });
+  button.addEventListener('pointerup', event => {
+    if (portDrag?.id !== event.pointerId) return;
+    const { moved } = portDrag;
+    portDrag = undefined;
+    if (!moved) return;
+    skipPortClick = true;
+    if (!linkStart) return;
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-node]');
+    if (target && Number(target.dataset.node) !== index) {
+      finishLink(ports[Number(target.dataset.node)][target.dataset.side === '-1' ? 0 : 1]);
+    } else {
+      linkStatus.textContent = '点另一张照片或连接点完成连线，Esc 取消。';
+    }
+  });
+  for (const eventName of ['lostpointercapture', 'pointercancel']) {
+    button.addEventListener(eventName, event => {
+      if (portDrag?.id !== event.pointerId) return;
+      if (portDrag.moved) cancelLink();
+      portDrag = undefined;
+    });
+  }
+  button.addEventListener('click', event => {
+    if (event.detail && skipPortClick) return;
+    selectPort(port);
+  });
+  nodeLayer.append(button);
+  return port;
+}
+
+function portPosition(port, points) {
+  const { x, y, tilt } = points[port.index];
+  const node = buttons[port.index];
+  const angle = tilt * Math.PI / 180;
+  const dx = node.offsetWidth * port.side * .30;
+  const dy = node.offsetHeight / 2 + 10;
+  return {
+    x: x + dx * Math.cos(angle) - dy * Math.sin(angle),
+    y: y + dx * Math.sin(angle) + dy * Math.cos(angle),
+  };
+}
+
+function drawLink(from, to) {
+  const bend = Math.max(18, Math.min(100, Math.hypot(to.x - from.x, to.y - from.y) * .35));
+  ctx.beginPath();
+  ctx.moveTo(from.x, from.y);
+  ctx.bezierCurveTo(from.x, from.y + bend, to.x, to.y + bend, to.x, to.y);
+  ctx.stroke();
+}
+
+function paintPorts(points) {
+  for (const pair of ports) {
+    for (const port of pair) {
+      const { x, y } = portPosition(port, points);
+      port.button.style.left = x + 'px';
+      port.button.style.top = y + 'px';
+      port.button.style.visibility = points[port.index].y > 12 ? 'visible' : 'hidden';
+      port.button.classList.toggle('is-link-start', port === linkStart);
+    }
+  }
+  if (!ctx) return;
+  ctx.strokeStyle = '#8a552d';
+  ctx.lineWidth = 3;
+  for (const [from, to] of addedLinks) drawLink(portPosition(from, points), portPosition(to, points));
+
+  const preview = linkStart ?? hintPort;
+  if (!preview) return;
+  const from = portPosition(preview, points);
+  const to = linkStart && linkPointer ? linkPointer : { x: from.x + preview.side * 28, y: from.y + 24 };
+  ctx.strokeStyle = '#8a552d99';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([5, 5]);
+  drawLink(from, to);
+  ctx.setLineDash([]);
+}

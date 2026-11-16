@@ -83,3 +83,61 @@
   .graph-node, .graph-node.tall { width: clamp(68px, 23vw, 118px); }
 }
 
+
+.graph-viewport { overflow: auto; }
+.graph { margin-inline: auto; }
+.graph-label { align-items: center; flex-wrap: wrap; }
+.graph-label p:last-of-type { margin-inline-start: auto; }
+.graph-tools { display: flex; gap: 5px; align-items: center; }
+.graph-tools button {
+  min-height: 32px;
+  padding: 3px 8px;
+  border: 1px solid #8b8476;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.graph-tools button:disabled { opacity: .45; cursor: default; }
+.graph-port {
+  position: absolute;
+  z-index: 3;
+  width: 32px;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  cursor: crosshair;
+}
+.graph-port::after {
+  content: "";
+  position: absolute;
+  inset: 8px auto auto 12px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #80552e;
+  border-radius: 50%;
+  background: #efe9d8;
+  opacity: .34;
+}
+.graph-port:hover::after, .graph-port:focus-visible::after, .graph-port.is-link-start::after {
+  opacity: 1;
+  background: #bd7f45;
+}
+.link-status {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  z-index: 2;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 6px 9px;
+  border: 1px solid #9d8a70;
+  background: var(--paper);
+  font-size: 12px;
+  pointer-events: none;
+}
+.link-status:empty { display: none; }
+@media (pointer: coarse) { .graph-port::after { opacity: .75; } }
