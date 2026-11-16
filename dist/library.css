@@ -497,7 +497,6 @@ body {
   --photo-height: min(53dvh, 490px);
   width: min(90%, calc(var(--photo-height) * var(--photo-ratio, 1) + 2 * var(--mat-edge)));
   position: relative;
-  rotate: -2deg;
   background: #f5edd7;
   box-shadow: 2px 4px 8px #4a3a2866, 0 0 0 1px #a3916c;
 }
@@ -576,3 +575,21 @@ body {
   .detail-info label { gap: 3px; }
   .detail-facts dd { margin-top: 3px; }
 }
+
+.wheel-actions, .settings-header, .detail-link-tools { display: flex; align-items: center; gap: 12px; }
+.link-settings, .settings-close, .link-preview-toggle { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.link-settings, .link-preview-toggle { text-decoration: underline; text-underline-offset: .25em; }
+.link-settings { min-height: 44px; }
+.settings { width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 22px; border: 1px solid #b7a788; background: #f2e8cf; color: #302419; }
+.settings::backdrop { background: #0009; }
+.settings-header { justify-content: space-between; }
+.settings h2 { margin: 0; font-size: 20px; }
+.settings-close { font-size: 25px; }
+.settings form, .settings label { display: grid; gap: 7px; }
+.settings form { margin-top: 20px; }
+.settings input, .settings form button { padding: 9px; border: 1px solid #8e7d5e; background: #fffaf0; color: inherit; font: inherit; }
+.settings form button { justify-self: start; cursor: pointer; }
+.settings-message:empty, .detail-link-tools[hidden], .link-preview[hidden] { display: none; }
+.detail-link-tools { flex-wrap: wrap; }
+.detail-link-tools a { color: inherit; }
+.link-preview { position: absolute; inset: var(--mat-edge); width: calc(100% - 2 * var(--mat-edge)); height: calc(100% - 2 * var(--mat-edge)); border: 0; background: #fff; }

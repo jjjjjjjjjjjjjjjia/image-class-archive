@@ -8,6 +8,10 @@ const addPhotos = document.querySelector('.add-photos');
 const photoInput = document.querySelector('.photo-input');
 const uploadMessage = document.querySelector('.upload-message');
 
+const settings = document.querySelector('.settings');
+const settingsButton = document.querySelector('.link-settings');
+const linkForm = settings.querySelector(".settings-link");
+const linkMessage = settings.querySelector(".settings-message");
 const cards = [];
 const photos = new Map();
 const gallery = document.querySelector('.gallery');
@@ -59,7 +63,26 @@ const detailPhoto = detail.querySelector('img');
 const detailMessage = detail.querySelector('.detail-message');
 const saveDetail = detail.querySelector('.detail-save');
 const deleteDetail = detail.querySelector('.detail-delete');
+const linkTools = detail.querySelector(".detail-link-tools");
+const openLink = detail.querySelector(".detail-open-link");
+const previewLink = detail.querySelector(".link-preview-toggle");
+const linkPreview = detail.querySelector(".link-preview");
 let detailIndex;
+
+function closeLinkPreview() {
+  linkPreview.hidden = true;
+  linkPreview.removeAttribute("src");
+  previewLink.setAttribute("aria-expanded", "false");
+  previewLink.textContent = "在相框中预览";
+}
+
+previewLink.addEventListener("click", () => {
+  if (!linkPreview.hidden) return closeLinkPreview();
+  linkPreview.src = openLink.href;
+  linkPreview.hidden = false;
+  previewLink.setAttribute("aria-expanded", "true");
+  previewLink.textContent = "收起网页预览";
+});
 
 function showPhoto(index) {
   const photo = photos.get(index);
@@ -69,8 +92,13 @@ function showPhoto(index) {
   detailPhoto.parentElement.style.setProperty('--photo-ratio', photo.naturalWidth / photo.naturalHeight);
   detailPhoto.src = photo.src;
   detailPhoto.alt = entry?.title || photo.alt;
-  detailForm.elements.title.value = entry?.title ?? photo.alt.replace(/\.[^.]+$/, '');
-  detailForm.elements.source.value = entry?.source ?? '';
+  detailForm.elements.title.value = entry?.title ?? (photo.dataset.webUrl ? photo.alt : photo.alt.replace(/\.[^.]+$/, ''));
+  const webUrl = photo.dataset.webUrl;
+  detail.querySelector('#detail-heading').textContent = webUrl ? '网页档案' : '照片档案';
+  linkTools.hidden = !webUrl;
+  if (webUrl) openLink.href = webUrl;
+  else openLink.removeAttribute("href");
+  detailForm.elements.source.value = entry?.source ?? webUrl ?? "";
   detailForm.elements.description.value = entry?.description ?? '';
   detail.querySelector('.detail-dimensions').textContent = photo.naturalWidth + ' × ' + photo.naturalHeight + ' px';
   detailMessage.textContent = '';
@@ -82,6 +110,7 @@ detail.querySelector('.detail-close').addEventListener('click', () => detail.clo
 detail.addEventListener('click', (event) => { if (event.target === detail) detail.close(); });
 detail.addEventListener('close', () => {
   detailPhoto.removeAttribute('src');
+  closeLinkPreview();
   detailMessage.textContent = '';
 });
 
@@ -179,6 +208,7 @@ function putPhoto(index, image) {
 }
 
 function loadImage(file) {
+  if (file.webUrl) return makeWebPhoto(file);
   const image = new Image();
   image.src = URL.createObjectURL(file);
   image.alt = file.name;
@@ -236,6 +266,7 @@ photoInput.addEventListener('change', async () => {
   photoInput.value = '';
   if (!files.length) return;
   addPhotos.disabled = true;
+  settingsButton.disabled = true;
   uploadMessage.hidden = true;
   uploadMessage.textContent = '';
   const db = await savedPhotos;
@@ -274,6 +305,7 @@ photoInput.addEventListener('change', async () => {
   }
   uploadMessage.hidden = !uploadMessage.textContent;
   addPhotos.disabled = false;
+  settingsButton.disabled = false;
 });
 const limit = (value, min, max) => Math.min(max, Math.max(min, value));
 let position = 0;
@@ -368,7 +400,7 @@ function step(direction) {
 }
 
 document.addEventListener('wheel', (event) => {
-  if (event.ctrlKey || drag || detail.open || gallery.open) return;
+  if (event.ctrlKey || drag || detail.open || gallery.open || settings.open) return;
   event.preventDefault();
   const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
   const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? wheel.clientHeight : 1;
@@ -427,7 +459,7 @@ wheel.addEventListener('pointerleave', () => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.altKey || event.metaKey || event.ctrlKey || drag || detail.open || gallery.open) return;
+  if (event.altKey || event.metaKey || event.ctrlKey || drag || detail.open || gallery.open || settings.open) return;
   if (event.key === 'Enter' && document.activeElement === wheel) {
     showPhoto(Math.round(position));
     return;
@@ -441,3 +473,100 @@ document.addEventListener('keydown', (event) => {
 
 window.addEventListener('resize', measure);
 measure();
+
+async function makeWebPhoto({ webUrl, name }) {
+  const url = new URL(webUrl);
+  const image = new Image();
+  image.alt = name;
+  image.dataset.webUrl = webUrl;
+  image.referrerPolicy = 'no-referrer';
+
+  if (/\.(?:avif|gif|jpe?g|png|webp|svg|bmp|ico)$/i.test(url.pathname)) {
+    image.src = webUrl;
+    let timeout;
+    try {
+      await Promise.race([
+        image.decode(),
+        new Promise((_, reject) => {
+          timeout = setTimeout(() => reject(new Error('Image timed out')), 4000);
+        }),
+      ]);
+      return image;
+    } catch {
+      // A link card is still available when the image host blocks loading.
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 900;
+  canvas.height = 620;
+  const context = canvas.getContext('2d');
+  context.fillStyle = '#25221e';
+  context.fillRect(0, 0, 900, 620);
+  context.strokeStyle = '#9f9071';
+  context.lineWidth = 2;
+  context.strokeRect(36, 36, 828, 548);
+  context.fillStyle = '#f4ead2';
+  context.font = '28px monospace';
+  context.fillText('WEB / LINK ↗', 72, 110);
+  context.font = 'bold 58px sans-serif';
+  const characters = Array.from(name);
+  for (let row = 0; row < 3 && row * 13 < characters.length; row++) {
+    const line = characters.slice(row * 13, (row + 1) * 13).join('');
+    context.fillText(line + (row === 2 && characters.length > 39 ? '…' : ''), 72, 245 + row * 73, 756);
+  }
+  context.font = '27px monospace';
+  context.fillText(url.hostname, 72, 525, 756);
+  image.src = canvas.toDataURL('image/png');
+  await image.decode();
+  return image;
+}
+
+settingsButton.addEventListener('click', () => {
+  linkMessage.textContent = '';
+  settings.showModal();
+});
+settings.querySelector('.settings-close').addEventListener('click', () => settings.close());
+
+linkForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const submit = linkForm.querySelector('button[type="submit"]');
+  if (submit.disabled) return;
+
+  const url = URL.parse(linkForm.elements.url.value.trim());
+  if (!url || !['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
+    linkMessage.textContent = '请输入有效的 HTTP 或 HTTPS 链接。';
+    return;
+  }
+
+  submit.disabled = true;
+  linkMessage.textContent = '正在添加…';
+  try {
+    const record = { webUrl: url.href, name: linkForm.elements.title.value.trim() || url.hostname };
+    const db = await savedPhotos;
+    const image = await makeWebPhoto(record);
+    if (!db) throw new Error('Storage unavailable');
+
+    let slot = Math.round(position);
+    while (photos.has(slot)) slot++;
+    await new Promise((resolve, reject) => {
+      const transaction = db.transaction('photos', 'readwrite');
+      transaction.oncomplete = resolve;
+      transaction.onabort = () => reject(transaction.error);
+      transaction.objectStore('photos').add(record, slot);
+    });
+    putPhoto(slot, image);
+    clearTimeout(settleTimer);
+    target = slot;
+    snap();
+    linkForm.reset();
+    settings.close();
+    wheel.focus({ preventScroll: true });
+  } catch {
+    linkMessage.textContent = '链接未保存，请重试。';
+  } finally {
+    submit.disabled = false;
+  }
+});
