@@ -3,27 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>阶级索引 | 影像阶级档案馆</title>
-  <meta name="description" content="影像阶级档案馆，一个关于影像、空间与社会阶级的个人设计项目。">
+  <title>传播属性 | 影像阶级档案馆</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="propagation.css">
+  <script src="propagation.js" defer></script>
 </head>
-<body>
-<div class="shell">
-  <header class="masthead"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span> 影像阶级档案馆</a><span class="mono mast-label" lang="en">IMAGE / CLASS ARCHIVE</span></header>
-  <main class="detail">
-    <a class="back" href="index.html">← 返回首页</a>
-    <p class="mono kicker" lang="en"><span></span> CLASS INDEX</p>
-    <h1>阶级索引</h1>
-    <p class="intro">从可见的线索出发，观察社会阶级如何通过空间与日常实践被呈现。</p>
-    <div class="detail-cover index-of-class" aria-hidden="true"><span class="entry-image"></span></div>
-    <section class="topics" aria-label="观察主题">
-      <article><h2>空间与准入</h2><p>从门槛、动线与视野观察空间如何分配使用权。</p></article>
-      <article><h2>劳动与可见性</h2><p>观察维持空间运作的劳动如何进入画面，又有哪些工作留在画面之外。</p></article>
-      <article><h2>消费与身份</h2><p>从物件、陈列与使用方式观察身份如何被表达。</p></article>
+<body class="propagation">
+  <header class="propagation-header">
+    <a href="index.html">← 返回首页</a>
+    <h1>传播属性</h1>
+    <span class="mono" lang="en">IMAGE / CLASS ARCHIVE</span>
+  </header>
+  <main>
+    <div class="graph-label">
+      <p>示例关系图</p>
+      <p>悬停约 0.8 秒或点击照片，查看传播记录</p>
+    </div>
+    <section class="graph" aria-label="影像传播关系图">
+      <canvas aria-hidden="true"></canvas>
+      <div class="graph-nodes"></div>
     </section>
-    <a class="next" href="images.html">前往影像档案 →</a>
+    <section class="record" id="record" aria-label="传播记录" hidden>
+      <div class="record-top">
+        <p class="record-type mono"></p>
+        <button type="button" aria-label="关闭传播记录">×</button>
+      </div>
+      <h2></h2>
+      <dl>
+        <dt>承接来源</dt><dd class="record-from"></dd>
+        <dt>出现时点</dt><dd class="record-time"></dd>
+        <dt>后续用途</dt><dd class="record-use"></dd>
+        <dt>衍生方向</dt><dd class="record-next"></dd>
+      </dl>
+    </section>
   </main>
-  <footer class="footer"><span>影像阶级档案馆</span><span>个人设计项目</span></footer>
-</div>
 </body>
 </html>
