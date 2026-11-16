@@ -1,114 +1,71 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="CRL 创意参考档案的交互复刻。使用转盘或列表浏览 20 项参考。">
-<title>影像档案 | 影像阶级档案馆</title>
-<style>
-:root { color-scheme: light; --paper:#f4f3ef; --ink:#191919; --mute:#696862; --line:#cdccc6; font: 15px/1.35 Geist, Arial, "Microsoft YaHei", sans-serif; }
-* { box-sizing:border-box }
-body { margin:0; background:var(--paper); color:var(--ink) }
-button,a { color:inherit }
-button { border:0; padding:0; background:none; font:inherit; cursor:pointer }
-:focus-visible { outline:2px solid currentColor; outline-offset:5px }
-[hidden] { display:none!important }
-header,footer { padding:19px clamp(17px,3vw,48px); display:flex; align-items:center; justify-content:space-between; gap:16px }
-header { border-bottom:1px solid var(--line) }
-.brand { display:flex; align-items:center; gap:14px; text-decoration:none }
-.logo { font-size:34px; font-weight:900; letter-spacing:-.1em; line-height:.8 }
-.logo sup { font-size:12px; letter-spacing:0 }
-.brand span:last-child { font-size:12px; line-height:1.05 }
-nav { display:flex; align-items:center; gap:clamp(16px,3vw,48px) }
-nav a { text-decoration:none }
-nav a:hover,.text-link:hover { text-decoration:underline }
-nav button { font-weight:650 }
-nav sup { font:10px/1 monospace; margin-left:3px }
-main { min-height:calc(100svh - 122px) }
-.stage { position:relative; isolation:isolate; overflow:hidden; min-height:520px; height:calc(100svh - 122px); touch-action:pan-y; user-select:none }
-.stage { touch-action:none }
-.toolbar { position:absolute; z-index:3; top:23px; left:clamp(17px,3vw,48px); right:clamp(17px,3vw,48px); display:flex; justify-content:space-between; align-items:center; pointer-events:none }
-.toolbar button { pointer-events:auto }
-.mode { display:flex; gap:4px; background:#e6e4dd; padding:3px; border-radius:100px }
-.mode button { border-radius:100px; padding:6px 13px }
-.mode button[aria-pressed="true"] { background:var(--ink); color:var(--paper) }
-.mono { font:12px/1.2 "IBM Plex Mono", Consolas, monospace; letter-spacing:.015em }
-.selection { position:absolute; z-index:2; top:clamp(78px,13%,132px); left:15px; right:15px; text-align:center; pointer-events:none }
-.selection h1 { font-size:clamp(35px,6vw,94px); letter-spacing:-.078em; font-weight:600; line-height:.95; margin:12px 0 8px }
-.selection p { margin:0; font-size:clamp(15px,1.5vw,23px); letter-spacing:-.02em }
-.selection .open { pointer-events:auto; margin-top:16px; border:1px solid var(--ink); padding:7px 13px; border-radius:100px; font-size:12px }
-.open:hover,.round:hover { background:var(--ink); color:var(--paper) }
-.selection.change .label { animation:reveal .38s cubic-bezier(.2,.72,.28,1) both }
-@keyframes reveal { from { transform:translateY(11px); opacity:0; clip-path:inset(100% 0 0) } to { transform:none; opacity:1; clip-path:inset(0) } }
-.cards { position:absolute; inset:0; z-index:1; pointer-events:none }
-.cover { position:absolute; left:0; top:0; width:var(--w); height:calc(var(--w)*.69); background:#252525; pointer-events:auto; will-change:transform; overflow:hidden; box-shadow:0 7px 20px #0002; text-align:left; color:white }
-.cover canvas { width:100%; height:100%; display:block; position:absolute; inset:0 }
-.cover small { position:absolute; top:7px; left:7px; background:#141414dd; color:#fff; padding:4px 6px; z-index:1 }
-.cover .fallback { display:grid; height:100%; align-content:end; padding:14px; font-weight:650; line-height:1.03; font-size:clamp(14px,2vw,30px); background:linear-gradient(134deg,#0001 35%,#000a),var(--cover-color,#484645) }
-.controls { position:absolute; z-index:3; bottom:23px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:13px }
-.round { width:36px; height:36px; border-radius:50%; border:1px solid var(--ink); font-size:17px }
-.stage-note { position:absolute; z-index:2; left:clamp(17px,3vw,48px); bottom:31px; color:var(--mute) }
-#list { padding:77px clamp(17px,3vw,48px) 30px }
-main.list .stage { height:0; min-height:0; overflow:visible }
-main.list .selection,main.list .cards,main.list .controls,main.list .stage-note { display:none }
-.list-header,.row { display:grid; grid-template-columns:55px minmax(0,1fr) minmax(0,1.55fr) 70px 25px; gap:12px; align-items:baseline }
-.list-header { color:var(--mute); margin-bottom:10px }
-.row { text-align:left; width:100%; padding:13px 0; border-top:1px solid var(--line); font-size:clamp(16px,2.3vw,35px); line-height:1.07; letter-spacing:-.045em }
-.row:hover,.row:focus-visible,.row[aria-current="true"] { background:#e9e7e0 }
-.row span:last-child { text-align:right }
-footer { border-top:1px solid var(--line); color:var(--mute); min-height:57px }
-dialog { position:fixed; inset:0 0 0 auto; width:min(650px,100%); max-width:none; height:100%; max-height:none; margin:0; padding:0; border:none; background:var(--paper); color:var(--ink); box-shadow:-12px 0 50px #0002 }
-dialog[open] { animation:slide .42s cubic-bezier(.2,.72,.28,1) both }
-@keyframes slide { from { transform:translateX(100%) } }
-dialog::backdrop { background:#15141166 }
-.sheet-bar { position:sticky; top:0; z-index:1; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding:17px 24px; background:var(--paper) }
-.sheet { padding:clamp(22px,5vw,48px); }
-.sheet h2 { font-size:clamp(41px,6vw,78px); letter-spacing:-.075em; font-weight:600; line-height:.94; margin:12px 0 }
-.sheet h3 { font-size:clamp(20px,3vw,34px); font-weight:500; letter-spacing:-.045em; line-height:1.08; margin:0 0 22px }
-.sheet figure { margin:0; background:#dedbd3; aspect-ratio:16/10; overflow:hidden }
-.sheet img { width:100%; height:100%; object-fit:cover }
-.sheet p { font-size:18px; line-height:1.6; text-indent:2em }
-.sheet .text-link { display:inline-block; margin-top:12px; border-top:1px solid; padding-top:8px }
-@media(max-width:600px) {
-  header,footer { padding-block:14px }
-  .brand span:last-child,.stage-note { display:none }
-  main { min-height:calc(100svh - 109px) }
-  .stage { height:calc(100svh - 109px); min-height:500px }
-  .selection { top:90px }
-  .list-header,.row { grid-template-columns:26px minmax(0,1fr) minmax(0,1.4fr) 36px; gap:7px }
-  .list-header span:last-child,.row span:last-child { display:none }
-  .row .mono { font-size:10px }
-}
-@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Creative Reference Library</title>
+  <link rel="stylesheet" href="library.css">
+  <script src="library.js" defer></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="https://crl-2026.webflow.io/library" aria-label="原版 Creative Reference Library"><span class="logo">crl<sup>®</sup></span><span>Creative<br>Reference Library</span></a>
-  <nav aria-label="主导航"><a href="index.html">← 返回首页</a><button id="reset">Library<sup id="total"></sup></button><button id="about">制作说明</button></nav>
-</header>
-<main id="main">
-  <section class="stage" id="stage" aria-label="创意参考档案">
-    <div class="toolbar"><span class="mono">THE LIBRARY / 2026</span><div class="mode" role="group" aria-label="浏览模式"><button id="wheelMode" aria-pressed="true">Wheel</button><button id="listMode" aria-pressed="false">List</button></div></div>
-    <div class="selection" id="selection">
-      <div class="mono" id="meta"></div>
-      <div class="label"><h1 id="author"></h1><p id="title"></p></div>
-      <button class="open" id="open">查看条目 ↗</button>
+  <header class="masthead">
+    <h1>Creative<br>Reference Library</h1>
+    <p>Library</p>
+  </header>
+  <main class="wheel" aria-label="Image wheel" tabindex="0">
+    <div class="cards"></div>
+  </main>
+  <footer class="controls">
+    <div class="wheel-tools">
+      <p class="counter" aria-hidden="true">01</p>
+      <button class="gallery-toggle" type="button" aria-label="打开图库" title="打开图库"><span aria-hidden="true"></span></button>
     </div>
-    <div class="cards" id="cards"></div>
-    <span class="stage-note mono">滚动或拖动转盘</span>
-    <div class="controls"><button class="round" id="prev" aria-label="上一条">←</button><span class="mono" id="count"></span><button class="round" id="next" aria-label="下一条">→</button></div>
-  </section>
-  <section id="list" aria-label="档案列表" hidden>
-    <div class="list-header mono" aria-hidden="true"><span>No.</span><span>Creator</span><span>Reference</span><span>Year</span><span>↗</span></div>
-    <div id="rows"></div>
-  </section>
-</main>
-<footer class="mono"><span>CRL / 交互复刻</span><a href="https://crl-2026.webflow.io/library">原始档案 ↗</a></footer>
-<dialog id="panel" aria-labelledby="panel-title">
-  <div class="sheet-bar"><span class="mono" id="sheet-meta"></span><button class="round" id="close" aria-label="关闭详情" autofocus>×</button></div>
-  <div class="sheet" id="sheet"></div>
-</dialog>
-<script src="crl-motion.js"></script>
+    <button class="add-photos" type="button" aria-label="Add photos" title="Add photos"></button>
+    <input class="photo-input" type="file" accept="image/*" multiple hidden>
+    <p class="upload-message" hidden></p>
+    <p class="visually-hidden" role="status"></p>
+  </footer>
+  <dialog class="gallery" lang="zh-CN" aria-labelledby="gallery-heading">
+    <header class="gallery-header">
+      <button class="gallery-back" type="button" aria-label="返回转盘">‹</button>
+      <h2 id="gallery-heading">图库</h2>
+      <span class="gallery-count"></span>
+    </header>
+    <div class="gallery-body">
+      <p class="gallery-empty" hidden>导入照片后，它们会出现在这里。</p>
+      <div class="gallery-grid"></div>
+    </div>
+  </dialog>
+  <dialog class="photo-detail" lang="zh-CN" aria-labelledby="detail-heading">
+    <div class="detail-layout">
+      <figure class="detail-preview">
+        <div class="book-running-head" aria-hidden="true"><span>PHOTOGRAPH FILE</span><span>PLATE I</span></div>
+        <div class="photo-mount"><img alt=""></div>
+        <figcaption class="book-folio" aria-hidden="true"><span>01</span><span>PHOTOGRAPH</span></figcaption>
+      </figure>
+      <form class="detail-info">
+        <div class="book-running-head" aria-hidden="true"><span>ARCHIVE NOTES</span><span>RECORD II</span></div>
+        <div class="detail-letter">
+          <header class="detail-header">
+            <h2 id="detail-heading">照片档案</h2>
+            <button class="detail-close" type="button" aria-label="关闭">×</button>
+          </header>
+          <label class="detail-name">名称<input name="title" required maxlength="160"></label>
+          <dl class="detail-facts"><div><dt>像素尺寸</dt><dd class="detail-dimensions"></dd></div></dl>
+          <label>来源<input name="source" maxlength="500" placeholder="链接、作者或出处"></label>
+          <label>描述<textarea name="description" rows="4" maxlength="4000" placeholder="写下与这张照片有关的内容"></textarea></label>
+          <footer class="detail-actions">
+            <p class="detail-message" role="status"></p>
+            <div class="detail-buttons">
+              <button class="detail-delete" type="button">删除</button>
+              <button class="detail-save" type="submit">保存</button>
+            </div>
+          </footer>
+        </div>
+        <div class="book-folio" aria-hidden="true"><span>CATALOGUE</span><span>02</span></div>
+      </form>
+    </div>
+  </dialog>
 </body>
 </html>
