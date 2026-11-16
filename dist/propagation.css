@@ -37,10 +37,14 @@
   background: #292a27;
   color: #f7f4ed;
   text-align: left;
-  cursor: pointer;
-  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
   box-shadow: 5px 9px 14px #211f2340;
 }
+.graph-node[aria-expanded="true"] { z-index: 1; }
+.graph-node.is-dragging { cursor: grabbing; z-index: 2; }
 .graph-node::before { content: ""; position: absolute; width: 36%; height: 4px; top: -5px; left: 32%; background: #24231f; }
 .graph-node[aria-expanded="true"], .graph-node:hover { box-shadow: 0 0 0 2px #dc8d39, 5px 9px 14px #211f2340; }
 .node-image {
@@ -55,13 +59,12 @@
 .node-label { display: block; padding: 6px 3px 3px; font-size: clamp(10px, 1vw, 13px); line-height: 1.2; }
 .record {
   position: fixed;
-  right: clamp(12px, 3vw, 42px);
-  bottom: clamp(12px, 3vw, 42px);
-  width: min(400px, calc(100% - 24px));
+  width: min(300px, calc(100% - 24px));
   max-height: 65dvh;
+  overscroll-behavior: contain;
   overflow: auto;
   z-index: 3;
-  padding: 16px 20px 19px;
+  padding: 10px 14px 13px;
   background: var(--paper);
   border: 1px solid #262522;
   box-shadow: 6px 9px 0 #26252237;
@@ -69,8 +72,8 @@
 .record-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .record-type { margin: 0; color: #764620; }
 .record button { border: 0; background: none; color: inherit; font: inherit; font-size: 25px; cursor: pointer; }
-.record h2 { margin: 5px 0 14px; font-size: 25px; }
-.record dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; margin: 0; font-size: 13px; line-height: 1.55; }
+.record h2 { margin: 1px 0 9px; font-size: 20px; }
+.record dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 9px; margin: 0; font-size: 12px; line-height: 1.45; }
 .record dt { font-weight: 700; }
 .record dd { margin: 0; }
 @media (max-width: 620px) {

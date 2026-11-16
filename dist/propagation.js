@@ -19,6 +19,9 @@ const nodes = [
 
 let timer;
 let selected;
+let drag;
+let ignoreClick;
+const placements = new Map();
 const buttons = nodes.map((node, index) => {
   const button = document.createElement('button');
   button.type = 'button';
@@ -36,12 +39,60 @@ const buttons = nodes.map((node, index) => {
   label.textContent = node.title;
   button.append(image, label);
   button.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch' || drag) return;
     clearTimeout(timer);
     timer = setTimeout(() => showRecord(index), 800);
   });
   button.addEventListener('pointerleave', () => clearTimeout(timer));
-  button.addEventListener('click', () => showRecord(index));
+  button.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || drag) return;
+    clearTimeout(timer);
+    ignoreClick = undefined;
+    const bounds = graph.getBoundingClientRect();
+    drag = {
+      id: event.pointerId, x: event.clientX, y: event.clientY,
+      offsetX: event.clientX - bounds.left - button.offsetLeft,
+      offsetY: event.clientY - bounds.top - button.offsetTop,
+      tilt: placements.get(index)?.[2] ?? 0, rotate: event.shiftKey, moved: false,
+    };
+    button.setPointerCapture(event.pointerId);
+  });
+  button.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      dismissRecord();
+      button.classList.add('is-dragging');
+    }
+    const bounds = graph.getBoundingClientRect();
+    if (drag.rotate) {
+      moveNode(index, button.offsetLeft, button.offsetTop, clamp(drag.tilt + dx / 3, -35, 35));
+    } else {
+      moveNode(index, event.clientX - bounds.left - drag.offsetX, event.clientY - bounds.top - drag.offsetY, drag.tilt);
+    }
+  });
+  for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    button.addEventListener(eventName, event => {
+      if (drag?.id !== event.pointerId) return;
+      if (drag.moved) ignoreClick = index;
+      drag = undefined;
+      button.classList.remove('is-dragging');
+    });
+  }
+  button.addEventListener('click', event => {
+    if (event.detail && ignoreClick === index) return;
+    showRecord(index);
+  });
+  button.addEventListener('keydown', event => {
+    const delta = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    const tilt = placements.get(index)?.[2] ?? 0;
+    moveNode(index, button.offsetLeft + delta[0], button.offsetTop + delta[1], tilt);
+  });
   nodeLayer.append(button);
   return button;
 });
@@ -59,6 +110,38 @@ function showRecord(index) {
   record.querySelector('.record-use').textContent = node.use;
   record.querySelector('.record-next').textContent = node.next;
   record.hidden = false;
+  positionRecord();
+}
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function moveNode(index, x, y, tilt) {
+  const button = buttons[index];
+  const angle = Math.abs(tilt) * Math.PI / 180;
+  const halfWidth = (button.offsetWidth * Math.cos(angle) + button.offsetHeight * Math.sin(angle)) / 2 + 6;
+  const halfHeight = (button.offsetHeight * Math.cos(angle) + button.offsetWidth * Math.sin(angle)) / 2 + 6;
+  x = clamp(x, halfWidth, width - halfWidth);
+  y = clamp(y, halfHeight, height - halfHeight);
+  placements.set(index, [x / width, y / height, tilt]);
+  paint(performance.now());
+}
+
+function positionRecord() {
+  if (selected === undefined || record.hidden) return;
+  const bounds = buttons[selected].getBoundingClientRect();
+  const padding = 12;
+  const gap = 9;
+  const viewportWidth = document.documentElement.clientWidth;
+  const viewportHeight = document.documentElement.clientHeight;
+  const above = Math.max(0, bounds.top - gap - padding);
+  const below = Math.max(0, viewportHeight - bounds.bottom - gap - padding);
+  const useAbove = above >= 100 || above >= below;
+  record.style.maxHeight = Math.min(viewportHeight * .65, useAbove ? above : below) + 'px';
+  const left = (bounds.left + bounds.right - record.offsetWidth) / 2;
+  record.style.left = clamp(left, padding, viewportWidth - record.offsetWidth - padding) + 'px';
+  record.style.top = (useAbove ? bounds.top - gap - record.offsetHeight : bounds.bottom + gap) + 'px';
 }
 
 function dismissRecord() {
@@ -81,13 +164,14 @@ const mobile = [[.22,.14],[.76,.15],[.17,.37],[.49,.31],[.81,.40],[.29,.58],[.73
 
 function paint(now) {
   const points = nodes.map((node, index) => {
-    const [x, y] = width <= 620 ? mobile[index] : [node.x, node.y];
+    const [x, y, tilt = 0] = placements.get(index) ?? (width <= 620 ? mobile[index] : [node.x, node.y]);
     const progress = reduceMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start - index * 100) / 900));
     const depth = 1 - (1 - progress) ** 3;
     const point = { x: x * width, y: (y * height + 100) * depth - 100 };
     const button = buttons[index];
     button.style.left = point.x + 'px';
     button.style.top = point.y + 'px';
+    button.style.setProperty('--tilt', tilt + 'deg');
     button.style.visibility = point.y > 12 ? 'visible' : 'hidden';
     return point;
   });
@@ -122,6 +206,7 @@ function paint(now) {
       ctx.stroke();
     });
   }
+  positionRecord();
 }
 
 function resize() {
@@ -137,6 +222,8 @@ function animate(now) {
   paint(now);
   if (!reduceMotion.matches && now - start < 900 + (nodes.length - 1) * 100) requestAnimationFrame(animate);
 }
+window.addEventListener('scroll', positionRecord, { passive: true });
+window.addEventListener('resize', positionRecord);
 resize();
 new ResizeObserver(resize).observe(graph);
 requestAnimationFrame(animate);
