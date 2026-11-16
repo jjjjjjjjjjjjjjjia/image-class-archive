@@ -593,3 +593,16 @@ body {
 .detail-link-tools { flex-wrap: wrap; }
 .detail-link-tools a { color: inherit; }
 .link-preview { position: absolute; inset: var(--mat-edge); width: calc(100% - 2 * var(--mat-edge)); height: calc(100% - 2 * var(--mat-edge)); border: 0; background: #fff; }
+
+.masthead-brand { display: grid; justify-items: start; }
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 5px;
+  color: inherit;
+  font-size: 13px;
+  text-underline-offset: .3em;
+}
+.home-link:hover { text-decoration-thickness: 2px; }
+.home-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
