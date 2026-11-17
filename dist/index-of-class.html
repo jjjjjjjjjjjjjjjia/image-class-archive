@@ -17,20 +17,36 @@
   <main>
     <div class="graph-label">
       <p>示例关系图</p>
-      <p>拖动照片调整位置 · 从照片下方的连接点拉线</p>
+      <p>向下滚动继续展开 · 从节点下方的连接点拉线</p>
       <div class="graph-tools" role="group" aria-label="关系图工具">
         <button class="zoom-out" type="button" aria-label="缩小">−</button>
         <button class="zoom-reset" type="button" aria-label="恢复原始大小">100%</button>
         <button class="zoom-in" type="button" aria-label="放大">+</button>
+        <button class="add-node" type="button" aria-haspopup="dialog">＋ 添加照片或笔记</button>
         <button class="undo-link" type="button" disabled>撤销连线</button>
       </div>
     </div>
-    <div class="graph-viewport">
+    <div class="graph-viewport" tabindex="0" aria-label="可滚动的传播画布">
       <section class="graph" aria-label="影像传播关系图">
         <canvas aria-hidden="true"></canvas>
         <div class="graph-nodes"></div>
       </section>
     </div>
+    <dialog class="node-editor" aria-labelledby="node-editor-title">
+      <form>
+        <div class="record-top">
+          <h2 id="node-editor-title">添加照片或笔记</h2>
+          <button type="button" class="node-cancel" aria-label="关闭">×</button>
+        </div>
+        <label>名称<input name="title" required maxlength="80"></label>
+        <label>照片（选填）<input name="photo" type="file" accept="image/*"></label>
+        <label>出现时点<input name="time" maxlength="120"></label>
+        <label>用途或研究笔记<textarea name="note" rows="3" maxlength="1200"></textarea></label>
+        <label>衍生方向<input name="next" maxlength="240"></label>
+        <button type="submit">添加到画布</button>
+        <p class="node-error" role="status"></p>
+      </form>
+    </dialog>
     <p class="link-status" role="status"></p>
     <section class="record" id="record" aria-label="传播记录" hidden>
       <div class="record-top">

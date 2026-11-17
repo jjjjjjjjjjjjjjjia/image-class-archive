@@ -7,6 +7,8 @@ const undoLink = document.querySelector('.undo-link');
 const linkStatus = document.querySelector('.link-status');
 const canvas = graph.querySelector('canvas');
 const ctx = canvas.getContext('2d');
+const wireColor = '#35332e';
+const wireWidth = () => width <= 620 ? 5 : 8;
 const nodeLayer = graph.querySelector('.graph-nodes');
 const record = document.querySelector('.record');
 const close = record.querySelector('button');
@@ -35,17 +37,27 @@ let linkStart;
 let linkPointer;
 let portDrag;
 let skipPortClick;
-const buttons = nodes.map((node, index) => {
+function createNode(node, index) {
   const button = document.createElement('button');
   button.type = 'button';
   button.dataset.node = index;
   button.className = node.tall ? 'graph-node tall' : 'graph-node';
   button.setAttribute('aria-controls', 'record');
   button.setAttribute('aria-expanded', 'false');
-  const image = document.createElement('span');
+  const image = document.createElement(node.image ? 'img' : 'span');
   image.className = 'node-image';
   image.setAttribute('aria-hidden', 'true');
-  image.style.setProperty('--crop', node.crop);
+  if (node.image) {
+    image.classList.add('node-import');
+    image.src = node.image;
+    image.alt = '';
+    image.draggable = false;
+  } else if (node.note) {
+    image.classList.add('node-note');
+    image.textContent = node.use || node.title;
+  } else {
+    image.style.setProperty('--crop', node.crop);
+  }
   if (node.zoom) image.style.setProperty('--zoom', node.zoom);
   if (node.tint) image.style.setProperty('--tint', node.tint);
   const label = document.createElement('span');
@@ -110,8 +122,9 @@ const buttons = nodes.map((node, index) => {
   });
   nodeLayer.append(button);
   return button;
-});
+}
 
+const buttons = nodes.map(createNode);
 const ports = nodes.map((node, index) => [-1, 1].map(side => createPort(node, index, side)));
 
 function showRecord(index) {
@@ -122,7 +135,7 @@ function showRecord(index) {
   buttons[index].setAttribute('aria-expanded', 'true');
   record.querySelector('h2').textContent = node.title;
   record.querySelector('.record-type').textContent = node.type;
-  record.querySelector('.record-from').textContent = node.parents.map(parent => nodes[parent].title).join('、') || '原始影像采集';
+  record.querySelector('.record-from').textContent = node.parents.map(parent => nodes[parent].title).join('、') || (node.userAdded ? '手动添加' : '原始影像采集');
   record.querySelector('.record-time').textContent = node.time;
   record.querySelector('.record-use').textContent = node.use;
   record.querySelector('.record-next').textContent = node.next;
@@ -146,7 +159,7 @@ function moveNode(index, x, y, tilt) {
   const halfHeight = (button.offsetHeight * Math.cos(angle) + button.offsetWidth * Math.sin(angle)) / 2 + 24;
   x = clamp(x, halfWidth, width - halfWidth);
   y = clamp(y, halfHeight, height - halfHeight);
-  placements.set(index, [x / width, y / height, tilt]);
+  placements.set(index, [x / width, y / baseHeight, tilt]);
   paint(performance.now());
 }
 
@@ -184,14 +197,18 @@ document.addEventListener('keydown', event => {
 const start = performance.now();
 let height;
 let width;
+let baseHeight;
+let sections = 2;
+let canvasHeight;
+let pixelScale;
 const mobile = [[.22,.14],[.76,.15],[.17,.37],[.49,.31],[.81,.40],[.29,.58],[.73,.65],[.47,.85]];
 
 function paint(now) {
   const points = nodes.map((node, index) => {
-    const [x, y, tilt = 0] = placements.get(index) ?? (width <= 620 ? mobile[index] : [node.x, node.y]);
-    const progress = reduceMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start - index * 100) / 900));
+    const [x, y, tilt = 0] = placements.get(index) ?? (width <= 620 && mobile[index] ? mobile[index] : [node.x, node.y]);
+    const progress = reduceMotion.matches || node.userAdded ? 1 : Math.min(1, Math.max(0, (now - start - index * 100) / 900));
     const depth = 1 - (1 - progress) ** 3;
-    const point = { x: x * width, y: (y * height + 100) * depth - 100, tilt };
+    const point = { x: x * width, y: (y * baseHeight + 100) * depth - 100, tilt };
     const button = buttons[index];
     button.style.left = point.x + 'px';
     button.style.top = point.y + 'px';
@@ -201,13 +218,17 @@ function paint(now) {
   });
 
   if (ctx) {
-    ctx.clearRect(0, 0, width, height);
+    const origin = viewport.scrollTop / zoom;
+    canvas.style.top = origin + "px";
+    ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, -origin * pixelScale);
+    ctx.clearRect(0, origin, width, canvasHeight);
     ctx.lineCap = 'round';
     points.forEach((point, index) => {
-      ctx.strokeStyle = '#35332e';
+      ctx.strokeStyle = wireColor;
       ctx.lineWidth = 1.25;
       ctx.beginPath();
-      ctx.moveTo(point.x, 0);
+      const sectionTop = Math.floor(Math.max(0, point.y) / baseHeight) * baseHeight;
+      ctx.moveTo(point.x, sectionTop);
       ctx.lineTo(point.x, point.y);
       ctx.stroke();
       if (point.y < 12) return;
@@ -215,7 +236,7 @@ function paint(now) {
       for (const parent of nodes[index].parents) {
         const a = points[parent];
         const dy = (point.y - a.y) * .68;
-        ctx.lineWidth = width <= 620 ? 5 : 8;
+        ctx.lineWidth = wireWidth();
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.bezierCurveTo(a.x, a.y + dy, point.x, point.y - dy, point.x, point.y);
@@ -226,7 +247,7 @@ function paint(now) {
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(point.x + 7, point.y);
-      ctx.bezierCurveTo(point.x + 45, point.y + 45, point.x - 26, height * .89, point.x + 10, height * .95);
+      ctx.bezierCurveTo(point.x + 45, point.y + 45, point.x - 26, sectionTop + baseHeight * .89, point.x + 10, sectionTop + baseHeight * .95);
       ctx.stroke();
     });
   }
@@ -237,12 +258,32 @@ function paint(now) {
 function resize() {
   width = viewport.clientWidth;
   graph.style.width = width + "px";
-  height = graph.clientHeight;
-  const scale = Math.min(devicePixelRatio || 1, 2);
-  canvas.width = Math.round(width * scale);
-  canvas.height = Math.round(height * scale);
-  if (ctx) ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  baseHeight = Math.max(width <= 620 ? 760 : 670, viewport.clientHeight);
+  sizeGraph();
+  canvasHeight = Math.ceil(viewport.clientHeight / zoom) + 2;
+  pixelScale = Math.min((devicePixelRatio || 1) * Math.max(1, zoom), 2);
+  canvas.width = Math.round(width * pixelScale);
+  canvas.height = Math.round(canvasHeight * pixelScale);
+  canvas.style.height = canvasHeight + "px";
   paint(performance.now());
+}
+
+function sizeGraph() {
+  height = Math.max(sections * baseHeight, Math.ceil(viewport.clientHeight / zoom) + baseHeight);
+  graph.style.height = height + 'px';
+}
+
+let scrollFrame;
+function onGraphScroll() {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(now => {
+    scrollFrame = undefined;
+    if (viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight < 320) {
+      sections = Math.ceil(height / baseHeight) + 1;
+      sizeGraph();
+    }
+    paint(now);
+  });
 }
 
 function animate(now) {
@@ -268,6 +309,7 @@ graph.addEventListener("pointermove", event => {
 });
 resize();
 new ResizeObserver(resize).observe(viewport);
+viewport.addEventListener("scroll", onGraphScroll, { passive: true });
 requestAnimationFrame(animate);
 
 
@@ -277,12 +319,15 @@ function graphPoint(event) {
 }
 
 function setZoom(next) {
+  const anchor = (viewport.scrollTop + viewport.clientHeight / 2) / zoom;
   zoom = clamp(Math.round(next * 10) / 10, .5, 1.5);
   graph.style.zoom = zoom;
   zoomReset.textContent = Math.round(zoom * 100) + '%';
   zoomOut.disabled = zoom <= .5;
   zoomIn.disabled = zoom >= 1.5;
   resize();
+  viewport.scrollTop = Math.max(0, anchor * zoom - viewport.clientHeight / 2);
+  paint(performance.now());
 }
 
 function beginLink(port) {
@@ -391,7 +436,7 @@ function portPosition(port, points) {
   const { x, y, tilt } = points[port.index];
   const node = buttons[port.index];
   const angle = tilt * Math.PI / 180;
-  const dx = node.offsetWidth * port.side * .30;
+  const dx = node.offsetWidth * port.side * .13;
   const dy = node.offsetHeight / 2 + 10;
   return {
     x: x + dx * Math.cos(angle) - dy * Math.sin(angle),
@@ -418,17 +463,82 @@ function paintPorts(points) {
     }
   }
   if (!ctx) return;
-  ctx.strokeStyle = '#8a552d';
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = wireColor;
+  ctx.lineWidth = wireWidth();
   for (const [from, to] of addedLinks) drawLink(portPosition(from, points), portPosition(to, points));
 
   const preview = linkStart ?? hintPort;
   if (!preview) return;
   const from = portPosition(preview, points);
   const to = linkStart && linkPointer ? linkPointer : { x: from.x + preview.side * 28, y: from.y + 24 };
-  ctx.strokeStyle = '#8a552d99';
+  ctx.strokeStyle = '#35332e77';
   ctx.lineWidth = 2;
   ctx.setLineDash([5, 5]);
   drawLink(from, to);
   ctx.setLineDash([]);
 }
+
+const editor = document.querySelector('.node-editor');
+const editorForm = editor.querySelector('form');
+const editorError = editor.querySelector('.node-error');
+const submitNode = editorForm.querySelector('[type="submit"]');
+
+document.querySelector('.add-node').addEventListener('click', () => {
+  cancelLink();
+  dismissRecord();
+  editor.showModal();
+});
+editor.querySelector('.node-cancel').addEventListener('click', () => editor.close());
+
+editorForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submitNode.disabled) return;
+  const data = new FormData(editorForm);
+  const title = data.get('title').trim();
+  if (!title) {
+    editorError.textContent = '请输入名称。';
+    return;
+  }
+  const photo = data.get('photo');
+  let image;
+  submitNode.disabled = true;
+  editorError.textContent = '';
+  if (photo.size) {
+    image = URL.createObjectURL(photo);
+    const check = new Image();
+    check.src = image;
+    try {
+      await check.decode();
+    } catch {
+      URL.revokeObjectURL(image);
+      submitNode.disabled = false;
+      editorError.textContent = '无法读取此照片，请选择其他图片。';
+      return;
+    }
+  }
+  if (!editor.open) {
+    if (image) URL.revokeObjectURL(image);
+    submitNode.disabled = false;
+    return;
+  }
+
+  const index = nodes.length;
+  const node = {
+    title, image, note: !image, userAdded: true, parents: [],
+    type: image ? '新增照片' : '研究笔记',
+    time: data.get('time').trim() || '待补充',
+    use: data.get('note').trim() || '待补充',
+    next: data.get('next').trim() || '待补充',
+  };
+  const columns = width <= 620 ? [.27, .73] : [.22, .5, .78];
+  const y = (viewport.scrollTop + viewport.clientHeight * .55) / zoom;
+  const x = columns[(index - mobile.length) % columns.length] * width;
+  nodes.push(node);
+  buttons.push(createNode(node, index));
+  ports.push([-1, 1].map(side => createPort(node, index, side)));
+  moveNode(index, x, y, 0);
+  editorForm.reset();
+  submitNode.disabled = false;
+  editor.close();
+  buttons[index].focus({ preventScroll: true });
+});
