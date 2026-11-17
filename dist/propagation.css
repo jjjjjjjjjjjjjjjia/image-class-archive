@@ -201,9 +201,9 @@
   image-rendering: pixelated;
 }
 .photo-adjuster {
-  width: min(450px, calc(100vw - 24px));
+  width: min(1000px, calc(100vw - 32px));
   max-height: calc(100dvh - 24px);
-  margin: auto clamp(12px, 3vw, 40px) auto auto;
+  margin: auto;
   padding: 16px;
   border: 1px solid #6e685a;
   background: #f3eee1;
@@ -213,10 +213,19 @@
 .photo-adjuster::backdrop { background: #26231c29; }
 .photo-adjuster h2 { margin: 0; font-size: 19px; }
 .photo-adjuster form, .adjust-params, .adjust-next { display: grid; gap: 8px; }
+.photo-adjuster form { gap: 12px; }
+.adjust-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(12px, 2vw, 22px);
+}
+.adjust-sidebar { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.adjust-sidebar .adjust-actions { margin-top: auto; }
 .adjust-preview {
   display: grid;
   place-items: center;
-  height: clamp(100px, 25dvh, 230px);
+  align-self: start;
+  height: clamp(270px, 48dvh, 425px);
   overflow: hidden;
   background: repeating-conic-gradient(#c9c5ba 0% 25%, #dedacf 0% 50%) 0 0 / 16px 16px;
 }
@@ -251,7 +260,6 @@
 .adjust-history p { margin: 2px 0; overflow-wrap: anywhere; }
 
 .photo-adjuster {
-  width: min(482px, calc(100vw - 20px));
   color-scheme: dark;
   border-color: #42413e;
   border-radius: 15px;
@@ -264,7 +272,7 @@
 .adjust-toolstrip {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: max(60px, 17%);
+  grid-template-columns: repeat(8, minmax(54px, 1fr));
   gap: 5px;
   overflow-x: auto;
   padding: 3px 3px 7px;
@@ -365,8 +373,12 @@
 .photo-adjuster button, .photo-adjuster textarea, .photo-adjuster select { border-color: #66625a; background: #292929; }
 .adjust-actions button[type="submit"] { border-color: #ffd65d; background: #ffd65d; color: #171717; font-weight: 700; }
 .adjust-status { color: #ffb59f; }
+@media (max-width: 620px) {
+  .photo-adjuster { width: calc(100vw - 20px); }
+  .adjust-layout { grid-template-columns: minmax(0, 1fr); }
+  .adjust-preview { height: clamp(130px, 34dvh, 270px); }
+}
 @media (max-width: 420px) {
-  .adjust-toolstrip { grid-auto-columns: 53px; }
   .adjust-icon { width: 37px; height: 37px; font-size: 20px; }
   .photo-adjuster { padding: 12px; margin-inline: auto; }
 }

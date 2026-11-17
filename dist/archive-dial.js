@@ -1,17 +1,23 @@
 const canvas = document.querySelector(".dial canvas");
+const dial = canvas.parentElement;
+const toggle = dial.querySelector(".dial-toggle");
 const context = canvas.getContext("2d");
 const inscription = "IMAGE / CLASS ARCHIVE   ·   SPACE / LABOR / CONSUMPTION   ·   ";
 
 function drawDial() {
-  const { width, height } = canvas.getBoundingClientRect();
+  const { width, height } = dial.getBoundingClientRect();
+  if (!width || !height) return;
+  const size = Math.ceil(Math.hypot(width, height)) + 4;
+  canvas.style.width = size + "px";
+  canvas.style.height = size + "px";
   const scale = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(width * scale);
-  canvas.height = Math.round(height * scale);
+  canvas.width = Math.round(size * scale);
+  canvas.height = canvas.width;
   context.setTransform(scale, 0, 0, scale, 0, 0);
-  context.translate(width * .51, height * .50);
+  context.translate(size / 2, size / 2);
 
   const spacing = Math.max(14, Math.min(width, height) / 35);
-  const outerEdge = Math.hypot(width * .52, height * .51) + spacing;
+  const outerEdge = size / 2 + spacing;
   const fontSize = Math.min(18, spacing * .7);
   context.font = `${fontSize}px "IBM Plex Mono", "Courier New", monospace`;
   context.textAlign = "center";
@@ -46,6 +52,11 @@ function drawDial() {
 
 if (context) {
   drawDial();
-  new ResizeObserver(drawDial).observe(canvas);
+  new ResizeObserver(drawDial).observe(dial);
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    const paused = dial.classList.toggle("is-paused");
+    toggle.textContent = paused ? "继续动画" : "暂停动画";
+  });
 }
 
