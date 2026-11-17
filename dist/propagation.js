@@ -14,16 +14,29 @@ const record = document.querySelector('.record');
 const close = record.querySelector('button');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-const nodes = [
-  { title: '住宅原片', x: .25, y: .17, crop: 'left 37%', type: '原始记录', time: '拍摄时', use: '用整幅画面记录楼栋、窗格和住宅之间的距离。', next: '衍生出社交转发与窗格裁切两个版本。', parents: [] },
-  { title: '拱廊原片', x: .72, y: .16, crop: 'right 32%', tint: '#6e8e9a96', type: '原始记录', time: '另一处地点的同批采集', use: '保留柱廊、入口与通行空间的关系。', next: '进入建筑专题，也为后续对照提供素材。', parents: [] },
-  { title: '社交转发', x: .16, y: .40, crop: '6% 52%', tall: true, zoom: '270%', tint: '#74864c91', type: '转载', time: '原片发布后', use: '转发者在居住密度讨论中引用原片，并加上自己的图注。', next: '图注改变了观看重点，后来成为居住议题的配图。', parents: [0] },
-  { title: '窗格局部', x: .44, y: .36, crop: '12% 30%', zoom: '305%', tint: '#b879407e', type: '裁切', time: '第一轮再编辑时', use: '将重复窗格放大，突出建筑外观的秩序。', next: '作为局部图加入居住议题与最终传播对照。', parents: [0] },
-  { title: '建筑专题', x: .79, y: .39, crop: 'right 62%', tall: true, zoom: '255%', tint: '#618ab196', type: '编辑选图', time: '专题整理时', use: '编辑选用拱廊作为「公共入口」一节的题图。', next: '用于和住宅图像比较不同空间的通行方式。', parents: [1] },
-  { title: '居住议题', x: .27, y: .62, crop: 'left 75%', zoom: '220%', tint: '#9d6f8e8a', type: '语境转换', time: '形成主题讨论后', use: '把转发图注与窗格局部并排，呈现同一画面被赋予的两种意义。', next: '并入传播对照，保留图像的来路。', parents: [2, 3] },
-  { title: '空间准入', x: .69, y: .64, crop: '96% 45%', zoom: '295%', tint: '#a6975280', type: '并置解读', time: '专题与讨论交汇时', use: '对照拱廊入口与居住空间，提出「谁可以进入」的问题。', next: '作为传播对照中的一个观察角度。', parents: [4, 5] },
-  { title: '传播对照', x: .47, y: .86, crop: 'center 47%', zoom: '105%', tint: '#82788662', type: '归档对照', time: '阶段性归档时', use: '将裁切、转发与专题再利用放回原始影像链，便于检索每次变化。', next: '可继续追踪新的转载、编辑和使用场景。', parents: [3, 5, 6] },
+const frameLayout = [
+  { x: .25, y: .17, parents: [] },
+  { x: .72, y: .16, parents: [] },
+  { x: .16, y: .40, tall: true, parents: [0] },
+  { x: .44, y: .36, parents: [0] },
+  { x: .79, y: .39, tall: true, parents: [1] },
+  { x: .27, y: .62, parents: [2, 3] },
+  { x: .69, y: .64, parents: [4, 5] },
+  { x: .47, y: .86, parents: [3, 5, 6] },
 ];
+
+function blankFrame(layout, index) {
+  return {
+    ...layout,
+    title: '画框 ' + String(index + 1).padStart(2, '0'),
+    type: '空画框',
+    time: '—',
+    use: '导入的照片会自动显示在空画框中。',
+    next: '—',
+  };
+}
+
+const nodes = frameLayout.map(blankFrame);
 
 let timer;
 let selected;
@@ -42,6 +55,8 @@ function createNode(node, index) {
   button.type = 'button';
   button.dataset.node = index;
   button.className = node.tall ? 'graph-node tall' : 'graph-node';
+  button.classList.toggle("is-empty", !node.image && !node.note);
+  button.setAttribute("aria-label", node.title);
   button.setAttribute('aria-controls', 'record');
   button.setAttribute('aria-expanded', 'false');
   const image = document.createElement(node.image ? 'img' : 'span');
@@ -55,11 +70,7 @@ function createNode(node, index) {
   } else if (node.note) {
     image.classList.add('node-note');
     image.textContent = node.use || node.title;
-  } else {
-    image.style.setProperty('--crop', node.crop);
   }
-  if (node.zoom) image.style.setProperty('--zoom', node.zoom);
-  if (node.tint) image.style.setProperty('--tint', node.tint);
   const label = document.createElement('span');
   label.className = 'node-label';
   label.textContent = node.title;
@@ -135,10 +146,14 @@ function showRecord(index) {
   buttons[index].setAttribute('aria-expanded', 'true');
   record.querySelector('h2').textContent = node.title;
   record.querySelector('.record-type').textContent = node.type;
-  record.querySelector('.record-from').textContent = node.parents.map(parent => nodes[parent].title).join('、') || (node.userAdded ? '手动添加' : '原始影像采集');
+  record.querySelector('.record-from').textContent = node.parents.map(parent => nodes[parent].title).join('、') || (node.archived ? '影像档案' : node.userAdded ? '手动添加' : '待导入');
   record.querySelector('.record-time').textContent = node.time;
   record.querySelector('.record-use').textContent = node.use;
   record.querySelector('.record-next').textContent = node.next;
+  const source = record.querySelector('.record-source');
+  source.textContent = node.source || '';
+  source.hidden = !node.source;
+  record.querySelector('.record-source-label').hidden = source.hidden;
   const links = addedLinks.filter(([a, b]) => a.index === index || b.index === index);
   const related = record.querySelector(".record-links");
   related.textContent = links.map(([a, b]) => nodes[a.index === index ? b.index : a.index].title).join("、");
@@ -247,7 +262,9 @@ function paint(now) {
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(point.x + 7, point.y);
-      ctx.bezierCurveTo(point.x + 45, point.y + 45, point.x - 26, sectionTop + baseHeight * .89, point.x + 10, sectionTop + baseHeight * .95);
+      ctx.bezierCurveTo(point.x + 32, point.y + 65, point.x - 14, point.y + 122, point.x + 10, point.y + 175);
+      ctx.bezierCurveTo(point.x + 15, point.y + 190, point.x + 10, point.y + 203, point.x + 10, point.y + 225);
+      ctx.lineTo(point.x + 10, height);
       ctx.stroke();
     });
   }
@@ -377,7 +394,7 @@ function createPort(node, index, side) {
   button.className = 'graph-port';
   button.dataset.node = index;
   button.dataset.side = side;
-  button.setAttribute('aria-label', node.title + (side < 0 ? '左下连接点' : '右下连接点'));
+  labelPort(port, node.title);
   button.addEventListener('pointerenter', () => {
     hintPort = port;
     clearTimeout(timer);
@@ -542,3 +559,147 @@ editorForm.addEventListener('submit', async event => {
   editor.close();
   buttons[index].focus({ preventScroll: true });
 });
+
+function labelPort(port, title) {
+  port.button.setAttribute('aria-label', title + (port.side < 0 ? '左下连接点' : '右下连接点'));
+}
+
+const frameSlots = frameLayout.map((_, index) => index);
+const archiveSlots = new Map();
+let readingArchive = false;
+
+function readArchivePhotos() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('library-wheel');
+    request.onupgradeneeded = () => request.transaction.abort();
+    request.onerror = () => {
+      if (request.error?.name === 'AbortError') resolve([]);
+      else reject(request.error);
+    };
+    request.onsuccess = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains('photos')) {
+        db.close();
+        resolve([]);
+        return;
+      }
+      const hasDetails = db.objectStoreNames.contains('details');
+      const transaction = db.transaction(hasDetails ? ['photos', 'details'] : ['photos']);
+      const photos = transaction.objectStore('photos');
+      const keys = photos.getAllKeys();
+      const files = photos.getAll();
+      const details = hasDetails ? transaction.objectStore('details') : null;
+      const detailKeys = details?.getAllKeys();
+      const detailValues = details?.getAll();
+      transaction.onabort = () => {
+        db.close();
+        reject(transaction.error);
+      };
+      transaction.oncomplete = () => {
+        db.close();
+        const byKey = new Map(detailKeys?.result.map((key, index) => [key, detailValues.result[index]]));
+        resolve(keys.result.flatMap((key, index) => {
+          const file = files.result[index];
+          if (file instanceof Blob) return [{ key, file, details: byKey.get(key) }];
+          if (!file?.webUrl) return [];
+          const url = URL.parse(file.webUrl);
+          if (!url || !['https:', 'http:'].includes(url.protocol) || !/\.(avif|gif|jpe?g|png|webp|svg|bmp|ico)$/i.test(url.pathname)) return [];
+          return [{ key, url: url.href, name: file.name, details: byKey.get(key) }];
+        }));
+      };
+    };
+  });
+}
+
+function extendFrames() {
+  const index = nodes.length;
+  const extra = frameSlots.length - frameLayout.length;
+  const y = 1.22 + Math.floor(extra / 3) * .34;
+  const frame = blankFrame({ x: [.22, .50, .78][extra % 3], y, parents: [], userAdded: true }, index);
+  nodes.push(frame);
+  buttons.push(createNode(frame, index));
+  ports.push([-1, 1].map(side => createPort(frame, index, side)));
+  frameSlots.push(index);
+  sections = Math.max(sections, Math.ceil(y + .5));
+  sizeGraph();
+  return index;
+}
+
+function updateArchiveFrame(index, entry) {
+  const old = nodes[index];
+  const button = buttons[index];
+  const { x, y, tall, parents, userAdded } = old;
+  const node = blankFrame({ x, y, tall, parents, userAdded }, index);
+  if (entry) {
+    const details = entry.details;
+    node.image = entry.file ? URL.createObjectURL(entry.file) : entry.url;
+    node.archived = true;
+    node.title = details?.title || entry.name || entry.file?.name || node.title;
+    node.type = '影像档案';
+    node.use = details?.description || '—';
+    node.source = details?.source;
+  }
+  const image = document.createElement(entry ? 'img' : 'span');
+  image.className = entry ? 'node-image node-import' : 'node-image';
+  image.setAttribute('aria-hidden', 'true');
+  if (entry) {
+    image.alt = '';
+    image.draggable = false;
+    image.referrerPolicy = 'no-referrer';
+    image.addEventListener('error', () => {
+      image.removeAttribute('src');
+      image.classList.remove('node-import');
+      button.classList.add('is-empty');
+    }, { once: true });
+    image.src = node.image;
+  }
+  button.querySelector('.node-image').replaceWith(image);
+  button.querySelector('.node-label').textContent = node.title;
+  button.setAttribute('aria-label', node.title);
+  button.classList.toggle('is-empty', !entry);
+  for (const port of ports[index]) labelPort(port, node.title);
+  nodes[index] = node;
+  if (old.image?.startsWith('blob:')) URL.revokeObjectURL(old.image);
+}
+
+async function syncArchive() {
+  if (readingArchive) return;
+  readingArchive = true;
+  try {
+    const entries = await readArchivePhotos();
+    const present = new Set(entries.map(entry => entry.key));
+    for (const [key, slot] of archiveSlots) {
+      if (present.has(key)) continue;
+      archiveSlots.delete(key);
+      updateArchiveFrame(slot, null);
+    }
+
+    const used = new Set(archiveSlots.values());
+    for (const entry of entries) {
+      let slot = archiveSlots.get(entry.key);
+      if (slot === undefined) {
+        const available = frameSlots.filter(index => !used.has(index));
+        if (available.length) {
+          const key = Number(entry.key) + 37;
+          const hash = Math.imul(key ^ (key >>> 16), 0x45d9f3b);
+          slot = available[(hash >>> 0) % available.length];
+        } else {
+          slot = extendFrames();
+        }
+        archiveSlots.set(entry.key, slot);
+        used.add(slot);
+      }
+      updateArchiveFrame(slot, entry);
+    }
+    if (selected !== undefined) showRecord(selected);
+    paint(performance.now());
+  } catch (error) {
+    console.warn('Unable to load archive photos', error);
+  } finally {
+    readingArchive = false;
+  }
+}
+
+window.addEventListener('pageshow', syncArchive);
+window.addEventListener('focus', syncArchive);
+syncArchive();
