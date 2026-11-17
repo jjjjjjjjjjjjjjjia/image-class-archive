@@ -142,6 +142,7 @@ function showRecord(index) {
     recordFields.elements[key].value = values[key] ?? '';
   }
   record.hidden = false;
+  photoAdjustments.showHistory(buttons[index]);
   positionRecord();
 }
 
@@ -314,6 +315,7 @@ graph.addEventListener("pointermove", event => {
 });
 resize();
 new ResizeObserver(resize).observe(viewport);
+new ResizeObserver(positionRecord).observe(record);
 viewport.addEventListener("scroll", onGraphScroll, { passive: true });
 requestAnimationFrame(animate);
 
@@ -614,7 +616,7 @@ function extendFrames() {
   return index;
 }
 
-function preparePhoto(button, image, src) {
+function preparePhoto(button, image, src, photoId) {
   image.alt = '';
   image.draggable = false;
   image.referrerPolicy = 'no-referrer';
@@ -623,6 +625,7 @@ function preparePhoto(button, image, src) {
     button.style.setProperty('--photo-ratio', image.naturalWidth / image.naturalHeight);
     button.classList.add('has-photo');
     button.classList.remove('is-empty');
+    photoAdjustments.attach(button, image, photoId);
     paint(performance.now());
   }
   image.addEventListener('load', fit, { once: true });
@@ -648,8 +651,15 @@ function updateArchiveFrame(index, entry) {
   image.className = entry ? 'node-image node-import' : 'node-image';
   image.setAttribute('aria-hidden', 'true');
   button.querySelector('.node-image').replaceWith(image);
-  if (entry) preparePhoto(button, image, node.image);
-  else button.classList.add('is-empty');
+  if (entry) {
+    const identity = entry.file
+      ? [entry.key, entry.file.name, entry.file.lastModified, entry.file.size]
+      : [entry.key, entry.url];
+    preparePhoto(button, image, node.image, JSON.stringify(identity));
+  } else {
+    photoAdjustments.detach(button);
+    button.classList.add('is-empty');
+  }
   button.setAttribute('aria-label', node.title);
   for (const port of ports[index]) labelPort(port, node.title);
   nodes[index] = node;

@@ -6,6 +6,7 @@
   <title>传播属性 | 影像阶级档案馆</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="propagation.css">
+  <script src="photo-adjustments.js" defer></script>
   <script src="propagation.js" defer></script>
 </head>
 <body class="propagation">
@@ -47,6 +48,44 @@
         <p class="node-error" role="status"></p>
       </form>
     </dialog>
+    <svg class="photo-filters" width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="tone-yellow-blue" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0 .42 1"/>
+            <feFuncG type="table" tableValues=".03 .51 1"/>
+            <feFuncB type="table" tableValues=".18 .62 .85"/>
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
+    <dialog class="photo-adjuster" aria-labelledby="photo-adjuster-title">
+      <form>
+        <div class="record-top">
+          <h2 id="photo-adjuster-title">调节照片</h2>
+          <button type="button" class="adjust-close" aria-label="关闭">×</button>
+        </div>
+        <div class="adjust-preview"><img alt="照片预览"><canvas aria-hidden="true" hidden></canvas></div>
+        <div class="adjust-params">
+          <label><span>像素比例</span><input type="range" name="pixels" min="1" max="100" step="1" value="100"><output></output></label>
+          <label><span>清晰度</span><input type="range" name="clarity" min="-50" max="50" step="5" value="0"><output></output></label>
+          <label><span>饱和度</span><input type="range" name="saturation" min="0" max="200" step="1" value="100"><output></output></label>
+          <label><span>亮度</span><input type="range" name="brightness" min="40" max="160" step="1" value="100"><output></output></label>
+          <label><span>明暗对比</span><input type="range" name="contrast" min="40" max="170" step="1" value="100"><output></output></label>
+          <label><span>透明度</span><input type="range" name="opacity" min="0" max="100" step="1" value="100"><output></output></label>
+          <label class="adjust-tone"><span>色调</span><select name="tone">
+            <option value="original">原色</option><option value="teal">蓝绿</option>
+            <option value="light-green">浅绿</option><option value="yellow-blue">黄蓝</option>
+          </select></label>
+        </div>
+        <label class="adjust-next">下一次传播预期（选填）<textarea name="next" maxlength="500" rows="2"></textarea></label>
+        <div class="adjust-actions">
+          <button type="button" class="adjust-reset">恢复原图参数</button>
+          <button type="submit">保存为本次传播</button>
+        </div>
+        <p class="adjust-status" role="status"></p>
+      </form>
+    </dialog>
     <p class="link-status" role="status"></p>
     <section class="record" id="record" aria-label="传播记录" hidden>
       <div class="record-top">
@@ -58,6 +97,8 @@
         <label>使用时间<input name="time" maxlength="120" placeholder="待填写"></label>
         <label>传播效果<textarea name="effect" maxlength="1200" rows="2" placeholder="待填写"></textarea></label>
       </form>
+      <button type="button" class="open-photo-adjust" hidden>调节照片</button>
+      <section class="adjust-history" aria-label="传播调整记录" hidden></section>
     </section>
   </main>
 </body>

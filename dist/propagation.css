@@ -190,3 +190,72 @@
 }
 .node-editor button { cursor: pointer; }
 .node-error:empty { display: none; }
+
+.photo-filters { position: absolute; pointer-events: none; }
+.node-pixels {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.photo-adjuster {
+  width: min(450px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto clamp(12px, 3vw, 40px) auto auto;
+  padding: 16px;
+  border: 1px solid #6e685a;
+  background: #f3eee1;
+  color: var(--ink);
+  box-shadow: 0 14px 44px #2a261e33;
+}
+.photo-adjuster::backdrop { background: #26231c29; }
+.photo-adjuster h2 { margin: 0; font-size: 19px; }
+.photo-adjuster form, .adjust-params, .adjust-next { display: grid; gap: 8px; }
+.adjust-preview {
+  display: grid;
+  place-items: center;
+  height: clamp(100px, 25dvh, 230px);
+  overflow: hidden;
+  background: repeating-conic-gradient(#c9c5ba 0% 25%, #dedacf 0% 50%) 0 0 / 16px 16px;
+}
+.adjust-preview img, .adjust-preview canvas {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+.adjust-preview canvas { image-rendering: pixelated; }
+.node-pixels[hidden], .adjust-preview canvas[hidden], .adjust-history[hidden], .open-photo-adjust[hidden] { display: none; }
+.adjust-params label {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr) minmax(44px, auto);
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.adjust-params input { min-width: 0; accent-color: #454435; }
+.adjust-params output { text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; }
+.adjust-tone select { grid-column: span 2; }
+.adjust-next { font-size: 12px; }
+.photo-adjuster button, .photo-adjuster textarea, .photo-adjuster select {
+  border: 1px solid #a7a08f;
+  background: #fffcf5;
+  color: inherit;
+  font: inherit;
+}
+.photo-adjuster button { padding: 5px 8px; cursor: pointer; }
+.adjust-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; }
+.adjust-actions button[type="submit"] { background: #292a27; color: #fff; }
+.adjust-status { margin: 0; color: #842b18; font-size: 12px; }
+.adjust-status:empty { display: none; }
+.record .open-photo-adjust { font-size: 11px; text-decoration: underline; text-underline-offset: 3px; margin-top: 6px; }
+.adjust-history { padding-top: 6px; margin-top: 6px; border-top: 1px solid #70695766; font-size: 11px; line-height: 1.45; }
+.adjust-history h3 { margin: 0 0 4px; font-size: 11px; }
+.adjust-history ol { margin: 0; padding-inline-start: 18px; }
+.adjust-history li + li { margin-top: 6px; }
+.adjust-history p { margin: 2px 0; overflow-wrap: anywhere; }
