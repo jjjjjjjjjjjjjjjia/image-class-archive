@@ -66,17 +66,101 @@
           <button type="button" class="adjust-close" aria-label="关闭">×</button>
         </div>
         <div class="adjust-preview"><img alt="照片预览"><canvas aria-hidden="true" hidden></canvas></div>
+        <div class="adjust-toolstrip" role="group" aria-label="选择调节参数">
+          <button type="button" class="adjust-tool" data-tool="saturation" aria-pressed="false" aria-controls="adjust-panel-saturation">
+            <span class="adjust-icon icon-saturation" aria-hidden="true"></span><span>饱和度</span>
+          </button>
+          <button type="button" class="adjust-tool" data-tool="temperature" aria-pressed="true" aria-controls="adjust-panel-temperature">
+            <span class="adjust-icon icon-temperature" aria-hidden="true"></span><span>色温</span>
+          </button>
+          <button type="button" class="adjust-tool" data-tool="tint" aria-pressed="false" aria-controls="adjust-panel-tint">
+            <span class="adjust-icon icon-tint" aria-hidden="true"></span><span>色调</span>
+          </button>
+          <button type="button" class="adjust-tool" data-tool="brightness" aria-pressed="false" aria-controls="adjust-panel-brightness">
+            <span class="adjust-icon icon-brightness" aria-hidden="true">☀</span><span>亮度</span>
+          </button>
+          <button type="button" class="adjust-tool" data-tool="contrast" aria-pressed="false" aria-controls="adjust-panel-contrast">
+            <span class="adjust-icon icon-contrast" aria-hidden="true">◐</span><span>明暗对比</span>
+          </button>
+          <button type="button" class="adjust-tool" data-tool="clarity" aria-pressed="false" aria-controls="adjust-panel-clarity">
+            <span class="adjust-icon icon-clarity" aria-hidden="true">◈</span><span>清晰度</span>
+          </button>
+          <button type="button" class="adjust-tool" data-tool="pixels" aria-pressed="false" aria-controls="adjust-panel-pixels">
+            <span class="adjust-icon icon-pixels" aria-hidden="true">▦</span><span>像素比例</span>
+          </button>
+          <button type="button" class="adjust-tool" data-tool="opacity" aria-pressed="false" aria-controls="adjust-panel-opacity">
+            <span class="adjust-icon icon-opacity" aria-hidden="true">◒</span><span>透明度</span>
+          </button>
+        </div>
         <div class="adjust-params">
-          <label><span>像素比例</span><input type="range" name="pixels" min="1" max="100" step="1" value="100"><output></output></label>
-          <label><span>清晰度</span><input type="range" name="clarity" min="-50" max="50" step="5" value="0"><output></output></label>
-          <label><span>饱和度</span><input type="range" name="saturation" min="0" max="200" step="1" value="100"><output></output></label>
-          <label><span>亮度</span><input type="range" name="brightness" min="40" max="160" step="1" value="100"><output></output></label>
-          <label><span>明暗对比</span><input type="range" name="contrast" min="40" max="170" step="1" value="100"><output></output></label>
-          <label><span>透明度</span><input type="range" name="opacity" min="0" max="100" step="1" value="100"><output></output></label>
-          <label class="adjust-tone"><span>色调</span><select name="tone">
-            <option value="original">原色</option><option value="teal">蓝绿</option>
-            <option value="light-green">浅绿</option><option value="yellow-blue">黄蓝</option>
-          </select></label>
+          <section class="adjust-param" id="adjust-panel-saturation" aria-label="饱和度" hidden>
+            <div class="adjust-param-head"><label for="adjust-saturation">饱和度</label><output for="adjust-saturation"></output></div>
+            <div class="adjust-ruler ruler-saturation">
+              <div class="adjust-bars" aria-hidden="true"></div>
+              <input type="range" id="adjust-saturation" name="saturation" min="0" max="200" step="1" value="100">
+            </div>
+            <div class="adjust-endpoints" aria-hidden="true"><span>低饱和</span><span>高饱和</span></div>
+          </section>
+          <section class="adjust-param" id="adjust-panel-temperature" aria-label="色温">
+            <div class="adjust-param-head"><label for="adjust-temperature">色温</label><output for="adjust-temperature"></output></div>
+            <div class="adjust-ruler ruler-temperature">
+              <div class="adjust-bars" aria-hidden="true"></div>
+              <input type="range" id="adjust-temperature" name="temperature" min="-100" max="100" step="1" value="0">
+            </div>
+            <div class="adjust-endpoints" aria-hidden="true"><span>偏冷</span><span>偏暖</span></div>
+          </section>
+          <section class="adjust-param" id="adjust-panel-tint" aria-label="色调" hidden>
+            <div class="adjust-param-head"><label for="adjust-tint">色调</label><output for="adjust-tint"></output></div>
+            <div class="adjust-ruler ruler-tint">
+              <div class="adjust-bars" aria-hidden="true"></div>
+              <input type="range" id="adjust-tint" name="tint" min="-100" max="100" step="1" value="0">
+            </div>
+            <div class="adjust-endpoints" aria-hidden="true"><span>偏绿</span><span>偏洋红</span></div>
+            <label class="adjust-tone">色调预设<select name="tone">
+              <option value="original">原色</option><option value="teal">蓝绿</option>
+              <option value="light-green">浅绿</option><option value="yellow-blue">黄蓝</option>
+            </select></label>
+          </section>
+          <section class="adjust-param" id="adjust-panel-brightness" aria-label="亮度" hidden>
+            <div class="adjust-param-head"><label for="adjust-brightness">亮度</label><output for="adjust-brightness"></output></div>
+            <div class="adjust-ruler ruler-brightness">
+              <div class="adjust-bars" aria-hidden="true"></div>
+              <input type="range" id="adjust-brightness" name="brightness" min="40" max="160" step="1" value="100">
+            </div>
+            <div class="adjust-endpoints" aria-hidden="true"><span>偏暗</span><span>偏亮</span></div>
+          </section>
+          <section class="adjust-param" id="adjust-panel-contrast" aria-label="明暗对比" hidden>
+            <div class="adjust-param-head"><label for="adjust-contrast">明暗对比</label><output for="adjust-contrast"></output></div>
+            <div class="adjust-ruler ruler-contrast">
+              <div class="adjust-bars" aria-hidden="true"></div>
+              <input type="range" id="adjust-contrast" name="contrast" min="40" max="170" step="1" value="100">
+            </div>
+            <div class="adjust-endpoints" aria-hidden="true"><span>柔和</span><span>强烈</span></div>
+          </section>
+          <section class="adjust-param" id="adjust-panel-clarity" aria-label="清晰度" hidden>
+            <div class="adjust-param-head"><label for="adjust-clarity">清晰度</label><output for="adjust-clarity"></output></div>
+            <div class="adjust-ruler ruler-clarity">
+              <div class="adjust-bars" aria-hidden="true"></div>
+              <input type="range" id="adjust-clarity" name="clarity" min="-50" max="50" step="5" value="0">
+            </div>
+            <div class="adjust-endpoints" aria-hidden="true"><span>柔化</span><span>锐化</span></div>
+          </section>
+          <section class="adjust-param" id="adjust-panel-pixels" aria-label="像素比例" hidden>
+            <div class="adjust-param-head"><label for="adjust-pixels">像素比例</label><output for="adjust-pixels"></output></div>
+            <div class="adjust-ruler ruler-pixels">
+              <div class="adjust-bars" aria-hidden="true"></div>
+              <input type="range" id="adjust-pixels" name="pixels" min="1" max="100" step="1" value="100">
+            </div>
+            <div class="adjust-endpoints" aria-hidden="true"><span>低像素</span><span>原始像素</span></div>
+          </section>
+          <section class="adjust-param" id="adjust-panel-opacity" aria-label="透明度" hidden>
+            <div class="adjust-param-head"><label for="adjust-opacity">透明度</label><output for="adjust-opacity"></output></div>
+            <div class="adjust-ruler ruler-opacity">
+              <div class="adjust-bars" aria-hidden="true"></div>
+              <input type="range" id="adjust-opacity" name="opacity" min="0" max="100" step="1" value="100">
+            </div>
+            <div class="adjust-endpoints" aria-hidden="true"><span>透明</span><span>不透明</span></div>
+          </section>
         </div>
         <label class="adjust-next">下一次传播预期（选填）<textarea name="next" maxlength="500" rows="2"></textarea></label>
         <div class="adjust-actions">

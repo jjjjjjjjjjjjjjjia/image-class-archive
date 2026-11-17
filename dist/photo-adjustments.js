@@ -8,11 +8,12 @@ const photoAdjustments = (() => {
   const openFromRecord = document.querySelector('.open-photo-adjust');
   const original = {
     pixels: 100, clarity: 0, saturation: 100, brightness: 100,
-    contrast: 100, opacity: 100, tone: 'original',
+    contrast: 100, opacity: 100, tone: 'original', temperature: 0, tint: 0,
   };
   const labels = {
     pixels: '像素比例', clarity: '清晰度', saturation: '饱和度',
-    brightness: '亮度', contrast: '明暗对比', opacity: '透明度', tone: '色调',
+    brightness: '亮度', contrast: '明暗对比', opacity: '透明度',
+    tone: '色调预设', temperature: '色温', tint: '色调',
   };
   const tones = {
     original: ['原色', ''],
@@ -21,10 +22,40 @@ const photoAdjustments = (() => {
     'yellow-blue': ['黄蓝', 'url(#tone-yellow-blue)'],
   };
   const models = new WeakMap();
+  const filterDefs = document.querySelector('.photo-filters defs');
+  const colorCorrections = new WeakMap();
+  let colorFilterCount = 0;
   const archiveEdits = new Map();
   let editing;
   let recordButton;
   let previewFrame;
+
+  const rulers = new Map();
+  const toolButtons = [...form.querySelectorAll('.adjust-tool')];
+  for (const button of toolButtons) {
+    const key = button.dataset.tool;
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    const input = form.elements[key];
+    const min = Number(input.min);
+    const max = Number(input.max);
+    const neutral = Math.round((original[key] - min) / (max - min) * 40);
+    const bars = panel.querySelector('.adjust-bars');
+    const ticks = Array.from({ length: 41 }, (_, index) => {
+      const tick = document.createElement('span');
+      tick.style.setProperty('--tick-height', (index % 10 === 0 ? 25 : index % 5 === 0 ? 19 : 12) + 'px');
+      tick.classList.toggle('is-neutral', index === neutral);
+      return tick;
+    });
+    bars.append(...ticks);
+    rulers.set(key, { min, max, ticks, panel, output: panel.querySelector('output') });
+    button.addEventListener('click', () => {
+      for (const other of toolButtons) {
+        const selected = other === button;
+        other.setAttribute('aria-pressed', String(selected));
+        rulers.get(other.dataset.tool).panel.hidden = !selected;
+      }
+    });
+  }
 
   function readHistory(id) {
     if (!id) return [];
@@ -42,7 +73,7 @@ const photoAdjustments = (() => {
   }
 
   function savedParams(model) {
-    return model.history.at(-1)?.params ?? original;
+    return { ...original, ...model.history.at(-1)?.params };
   }
 
   function sizeAt(image, percent) {
@@ -65,15 +96,60 @@ const photoAdjustments = (() => {
       kernel.setAttribute('preserveAlpha', 'true');
       kernel.setAttribute('kernelMatrix', [0, -amount, 0, -amount, 1 + 4 * amount, -amount, 0, -amount, 0].join(' '));
       filter.append(kernel);
-      dialog.previousElementSibling.querySelector('defs').append(filter);
+      filterDefs.append(filter);
     }
     return 'url(#' + id + ')';
+  }
+
+
+  function colorFilter(source, temperature, tint) {
+    if (!temperature && !tint) return '';
+    let correction = colorCorrections.get(source);
+    if (!correction) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const filter = document.createElementNS(ns, 'filter');
+      const transfer = document.createElementNS(ns, 'feComponentTransfer');
+      filter.id = 'photo-color-' + (++colorFilterCount);
+      filter.setAttribute('color-interpolation-filters', 'sRGB');
+      const channels = ['R', 'G', 'B'].map(channel => {
+        const curve = document.createElementNS(ns, 'feFunc' + channel);
+        curve.setAttribute('type', 'linear');
+        transfer.append(curve);
+        return curve;
+      });
+      filter.append(transfer);
+      filterDefs.append(filter);
+      correction = { filter, channels };
+      colorCorrections.set(source, correction);
+    }
+    const warmth = temperature / 100;
+    const magenta = tint / 100;
+    const slopes = [
+      1 + warmth * .20 + magenta * .09,
+      1 - magenta * .20,
+      1 - warmth * .22 + magenta * .10,
+    ];
+    correction.channels.forEach((curve, i) => curve.setAttribute('slope', slopes[i].toFixed(4)));
+    return 'url(#' + correction.filter.id + ')';
+  }
+
+  function updateRulers(params, image) {
+    for (const [key, ruler] of rulers) {
+      const value = params[key];
+      const index = Math.round((value - ruler.min) / (ruler.max - ruler.min) * (ruler.ticks.length - 1));
+      ruler.active?.classList.remove('is-active');
+      ruler.active = ruler.ticks[index];
+      ruler.active?.classList.add('is-active');
+      ruler.output.textContent = format(key, value);
+      if (key === 'pixels') ruler.output.title = sizeAt(image, value).join(' × ') + ' px';
+    }
   }
 
   function applyPreview(image, canvas, source, params) {
     const filters = [
       clarityFilter(params.clarity),
       tones[params.tone][1],
+      colorFilter(source, params.temperature, params.tint),
       'saturate(' + params.saturation + '%)',
       'brightness(' + params.brightness + '%)',
       'contrast(' + params.contrast + '%)',
@@ -108,6 +184,7 @@ const photoAdjustments = (() => {
     if (!model) return;
     if (editing === model) dialog.close();
     model.canvas.remove();
+    colorCorrections.get(model.image)?.filter.remove();
     models.delete(button);
   }
 
@@ -128,7 +205,7 @@ const photoAdjustments = (() => {
 
   function format(key, value) {
     if (key === 'tone') return tones[value][0];
-    if (key === 'clarity') return (value > 0 ? '+' : '') + value;
+    if (['clarity', 'temperature', 'tint'].includes(key)) return (value > 0 ? '+' : '') + value;
     return value + '%';
   }
 
@@ -185,12 +262,7 @@ const photoAdjustments = (() => {
     const { image, canvas } = editing;
     applyPreview(image, canvas, image, params);
     applyPreview(preview, previewCanvas, image, params);
-    for (const key of Object.keys(original)) {
-      if (key === 'tone') continue;
-      const output = form.elements[key].parentElement.querySelector('output');
-      output.textContent = key === 'pixels' ? params.pixels + '%' : format(key, params[key]);
-      if (key === 'pixels') output.title = sizeAt(image, params.pixels).join(' × ') + ' px';
-    }
+    updateRulers(params, image);
   }
 
   function openAdjuster(button) {
