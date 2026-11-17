@@ -33,8 +33,10 @@
 .graph-nodes { position: absolute; inset: 0; }
 .graph-node {
   position: absolute;
+  --frame-width: clamp(110px, 15vw, 232px);
   display: grid;
-  width: clamp(110px, 15vw, 232px);
+  grid-template-columns: minmax(0, 1fr);
+  width: var(--frame-width);
   padding: 4px;
   border: 1px solid #24231f;
   border-radius: 2px;
@@ -56,11 +58,9 @@
   display: block;
   min-width: 0;
 }
-.graph-node.tall { width: clamp(92px, 11vw, 174px); }
-.tall .node-image { aspect-ratio: .89; }
-.graph-node.is-empty { background: none; border: 4px solid #292a27; padding: 0; }
-.graph-node.is-empty .node-label { display: none; }
-.node-label { display: block; padding: 6px 3px 3px; font-size: clamp(10px, 1vw, 13px); line-height: 1.2; }
+.graph-node.tall { --frame-width: clamp(92px, 11vw, 174px); }
+.graph-node.has-photo { width: min(var(--frame-width), calc(290px * var(--photo-ratio, 1.55) + 10px)); }
+.graph-node.is-empty { display: none; }
 .record {
   position: fixed;
   width: min(220px, calc(100% - 24px));
@@ -69,22 +69,32 @@
   overflow: auto;
   z-index: 3;
   padding: 8px 10px 10px;
-  background: rgba(244, 241, 232, .69);
-  backdrop-filter: blur(14px) saturate(.84);
+  background: rgba(246, 243, 235, .32);
+  backdrop-filter: blur(9px) saturate(.85);
+  -webkit-backdrop-filter: blur(9px) saturate(.85);
   border: 1px solid #fff9;
   box-shadow: 0 0 0 1px #524a3a54, 0 9px 24px #26252232;
 }
 .record-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.record-type { margin: 0; color: #764620; }
 .record button { border: 0; background: none; color: inherit; font: inherit; font-size: 25px; cursor: pointer; }
-.record h2 { margin: 1px 0 9px; font-size: 16px; }
-.record dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 6px; margin: 0; font-size: 11px; line-height: 1.45; }
-.record dt { font-weight: 700; }
-.record dd { margin: 0; }
+.record-top span { font-size: 11px; font-weight: 700; }
+.record-fields, .record-fields label { display: grid; gap: 4px; }
+.record-fields { gap: 6px; }
+.record-fields label { grid-template-columns: 54px minmax(0, 1fr); align-items: start; font-size: 11px; font-weight: 700; }
+.record-fields input, .record-fields textarea {
+  min-width: 0;
+  padding: 3px 5px;
+  border: 1px solid #4c463655;
+  background: #fff3;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+.record-fields textarea { resize: vertical; }
 @media (max-width: 620px) {
   .propagation-header .mono { display: none; }
   .propagation-header { grid-template-columns: 1fr auto; }
-  .graph-node, .graph-node.tall { width: clamp(72px, 26vw, 132px); }
+  .graph-node, .graph-node.tall { --frame-width: clamp(72px, 26vw, 132px); }
 }
 
 
@@ -147,7 +157,7 @@
 @media (pointer: coarse) { .graph-port::after { opacity: .75; } }
 
 .node-import, .node-note { width: 100%; background: #ddd6c5; }
-.node-import { object-fit: cover; }
+.node-import { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
 .node-note {
   display: -webkit-box;
   overflow: hidden;
@@ -180,4 +190,3 @@
 }
 .node-editor button { cursor: pointer; }
 .node-error:empty { display: none; }
-.record dd { overflow-wrap: anywhere; }

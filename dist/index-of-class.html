@@ -40,9 +40,9 @@
         </div>
         <label>名称<input name="title" required maxlength="80"></label>
         <label>照片（选填）<input name="photo" type="file" accept="image/*"></label>
-        <label>出现时点<input name="time" maxlength="120"></label>
-        <label>用途或研究笔记<textarea name="note" rows="3" maxlength="1200"></textarea></label>
-        <label>衍生方向<input name="next" maxlength="240"></label>
+        <label>使用者<input name="user" maxlength="100"></label>
+        <label>使用时间<input name="time" maxlength="120"></label>
+        <label>传播效果或观察笔记<textarea name="note" rows="3" maxlength="1200"></textarea></label>
         <button type="submit">添加到画布</button>
         <p class="node-error" role="status"></p>
       </form>
@@ -50,18 +50,14 @@
     <p class="link-status" role="status"></p>
     <section class="record" id="record" aria-label="传播记录" hidden>
       <div class="record-top">
-        <p class="record-type mono"></p>
+        <span>传播记录</span>
         <button type="button" aria-label="关闭传播记录">×</button>
       </div>
-      <h2></h2>
-      <dl>
-        <dt>承接来源</dt><dd class="record-from"></dd>
-        <dt>出现时点</dt><dd class="record-time"></dd>
-        <dt>后续用途</dt><dd class="record-use"></dd>
-        <dt>衍生方向</dt><dd class="record-next"></dd>
-        <dt class="record-source-label" hidden>原始出处</dt><dd class="record-source" hidden></dd>
-        <dt class="record-links-label" hidden>新增关联</dt><dd class="record-links" hidden></dd>
-      </dl>
+      <form class="record-fields">
+        <label>使用者<input name="user" maxlength="100" placeholder="待填写"></label>
+        <label>使用时间<input name="time" maxlength="120" placeholder="待填写"></label>
+        <label>传播效果<textarea name="effect" maxlength="1200" rows="2" placeholder="待填写"></textarea></label>
+      </form>
     </section>
   </main>
 </body>

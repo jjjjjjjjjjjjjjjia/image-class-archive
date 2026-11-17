@@ -12,6 +12,8 @@ const wireWidth = () => width <= 620 ? 5 : 8;
 const nodeLayer = graph.querySelector('.graph-nodes');
 const record = document.querySelector('.record');
 const close = record.querySelector('button');
+const recordFields = record.querySelector('.record-fields');
+const usageNotes = new Map();
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const frameLayout = [
@@ -29,10 +31,6 @@ function blankFrame(layout, index) {
   return {
     ...layout,
     title: '画框 ' + String(index + 1).padStart(2, '0'),
-    type: '空画框',
-    time: '—',
-    use: '导入的照片会自动显示在空画框中。',
-    next: '—',
   };
 }
 
@@ -64,17 +62,12 @@ function createNode(node, index) {
   image.setAttribute('aria-hidden', 'true');
   if (node.image) {
     image.classList.add('node-import');
-    image.src = node.image;
-    image.alt = '';
-    image.draggable = false;
+    preparePhoto(button, image, node.image);
   } else if (node.note) {
     image.classList.add('node-note');
-    image.textContent = node.use || node.title;
+    image.textContent = node.effect || node.title;
   }
-  const label = document.createElement('span');
-  label.className = 'node-label';
-  label.textContent = node.title;
-  button.append(image, label);
+  button.append(image);
   button.addEventListener('pointerenter', event => {
     if (event.pointerType === 'touch' || drag || linkStart) return;
     clearTimeout(timer);
@@ -140,25 +133,14 @@ const ports = nodes.map((node, index) => [-1, 1].map(side => createPort(node, in
 
 function showRecord(index) {
   clearTimeout(timer);
+  if (buttons[index].classList.contains('is-empty')) return;
   if (selected !== undefined) buttons[selected].setAttribute('aria-expanded', 'false');
   selected = index;
-  const node = nodes[index];
   buttons[index].setAttribute('aria-expanded', 'true');
-  record.querySelector('h2').textContent = node.title;
-  record.querySelector('.record-type').textContent = node.type;
-  record.querySelector('.record-from').textContent = node.parents.map(parent => nodes[parent].title).join('、') || (node.archived ? '影像档案' : node.userAdded ? '手动添加' : '待导入');
-  record.querySelector('.record-time').textContent = node.time;
-  record.querySelector('.record-use').textContent = node.use;
-  record.querySelector('.record-next').textContent = node.next;
-  const source = record.querySelector('.record-source');
-  source.textContent = node.source || '';
-  source.hidden = !node.source;
-  record.querySelector('.record-source-label').hidden = source.hidden;
-  const links = addedLinks.filter(([a, b]) => a.index === index || b.index === index);
-  const related = record.querySelector(".record-links");
-  related.textContent = links.map(([a, b]) => nodes[a.index === index ? b.index : a.index].title).join("、");
-  related.hidden = !links.length;
-  record.querySelector(".record-links-label").hidden = related.hidden;
+  const values = usageNotes.get(index) ?? nodes[index];
+  for (const key of ['user', 'time', 'effect']) {
+    recordFields.elements[key].value = values[key] ?? '';
+  }
   record.hidden = false;
   positionRecord();
 }
@@ -203,6 +185,11 @@ function dismissRecord() {
   record.hidden = true;
 }
 close.addEventListener('click', dismissRecord);
+recordFields.addEventListener('submit', event => event.preventDefault());
+recordFields.addEventListener('input', () => {
+  if (selected === undefined) return;
+  usageNotes.set(selected, Object.fromEntries(['user', 'time', 'effect'].map(key => [key, recordFields.elements[key].value])));
+});
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
   cancelLink();
@@ -223,12 +210,13 @@ function paint(now) {
     const [x, y, tilt = 0] = placements.get(index) ?? (width <= 620 && mobile[index] ? mobile[index] : [node.x, node.y]);
     const progress = reduceMotion.matches || node.userAdded ? 1 : Math.min(1, Math.max(0, (now - start - index * 100) / 900));
     const depth = 1 - (1 - progress) ** 3;
-    const point = { x: x * width, y: (y * baseHeight + 100) * depth - 100, tilt };
+    const point = { x: x * width, y: (y * baseHeight + 100) * depth - 100, tilt, visible: false };
     const button = buttons[index];
     button.style.left = point.x + 'px';
     button.style.top = point.y + 'px';
     button.style.setProperty('--tilt', tilt + 'deg');
-    button.style.visibility = point.y > 12 ? 'visible' : 'hidden';
+    point.visible = point.y > 12 && !button.classList.contains('is-empty');
+    button.style.visibility = point.visible ? 'visible' : 'hidden';
     return point;
   });
 
@@ -239,6 +227,7 @@ function paint(now) {
     ctx.clearRect(0, origin, width, canvasHeight);
     ctx.lineCap = 'round';
     points.forEach((point, index) => {
+      if (!point.visible) return;
       ctx.strokeStyle = wireColor;
       ctx.lineWidth = 1.25;
       ctx.beginPath();
@@ -246,10 +235,9 @@ function paint(now) {
       ctx.moveTo(point.x, sectionTop);
       ctx.lineTo(point.x, point.y);
       ctx.stroke();
-      if (point.y < 12) return;
-
       for (const parent of nodes[index].parents) {
         const a = points[parent];
+        if (!a.visible) continue;
         const dy = (point.y - a.y) * .68;
         ctx.lineWidth = wireWidth();
         ctx.beginPath();
@@ -475,14 +463,16 @@ function paintPorts(points) {
       const { x, y } = portPosition(port, points);
       port.button.style.left = x + 'px';
       port.button.style.top = y + 'px';
-      port.button.style.visibility = points[port.index].y > 12 ? 'visible' : 'hidden';
+      port.button.style.visibility = points[port.index].visible ? 'visible' : 'hidden';
       port.button.classList.toggle('is-link-start', port === linkStart);
     }
   }
   if (!ctx) return;
   ctx.strokeStyle = wireColor;
   ctx.lineWidth = wireWidth();
-  for (const [from, to] of addedLinks) drawLink(portPosition(from, points), portPosition(to, points));
+  for (const [from, to] of addedLinks) {
+    if (points[from.index].visible && points[to.index].visible) drawLink(portPosition(from, points), portPosition(to, points));
+  }
 
   const preview = linkStart ?? hintPort;
   if (!preview) return;
@@ -542,10 +532,9 @@ editorForm.addEventListener('submit', async event => {
   const index = nodes.length;
   const node = {
     title, image, note: !image, userAdded: true, parents: [],
-    type: image ? '新增照片' : '研究笔记',
-    time: data.get('time').trim() || '待补充',
-    use: data.get('note').trim() || '待补充',
-    next: data.get('next').trim() || '待补充',
+    user: data.get('user').trim(),
+    time: data.get('time').trim(),
+    effect: data.get('note').trim(),
   };
   const columns = width <= 620 ? [.27, .73] : [.22, .5, .78];
   const y = (viewport.scrollTop + viewport.clientHeight * .55) / zoom;
@@ -625,6 +614,26 @@ function extendFrames() {
   return index;
 }
 
+function preparePhoto(button, image, src) {
+  image.alt = '';
+  image.draggable = false;
+  image.referrerPolicy = 'no-referrer';
+  function fit() {
+    if (button.querySelector('.node-image') !== image || !image.naturalHeight) return;
+    button.style.setProperty('--photo-ratio', image.naturalWidth / image.naturalHeight);
+    button.classList.add('has-photo');
+    button.classList.remove('is-empty');
+    paint(performance.now());
+  }
+  image.addEventListener('load', fit, { once: true });
+  image.addEventListener('error', () => {
+    if (button.querySelector('.node-image') !== image) return;
+    button.classList.add('is-empty');
+    if (selected === Number(button.dataset.node)) dismissRecord();
+    paint(performance.now());
+  }, { once: true });
+  image.src = src;
+}
 function updateArchiveFrame(index, entry) {
   const old = nodes[index];
   const button = buttons[index];
@@ -633,30 +642,15 @@ function updateArchiveFrame(index, entry) {
   if (entry) {
     const details = entry.details;
     node.image = entry.file ? URL.createObjectURL(entry.file) : entry.url;
-    node.archived = true;
     node.title = details?.title || entry.name || entry.file?.name || node.title;
-    node.type = '影像档案';
-    node.use = details?.description || '—';
-    node.source = details?.source;
   }
   const image = document.createElement(entry ? 'img' : 'span');
   image.className = entry ? 'node-image node-import' : 'node-image';
   image.setAttribute('aria-hidden', 'true');
-  if (entry) {
-    image.alt = '';
-    image.draggable = false;
-    image.referrerPolicy = 'no-referrer';
-    image.addEventListener('error', () => {
-      image.removeAttribute('src');
-      image.classList.remove('node-import');
-      button.classList.add('is-empty');
-    }, { once: true });
-    image.src = node.image;
-  }
   button.querySelector('.node-image').replaceWith(image);
-  button.querySelector('.node-label').textContent = node.title;
+  if (entry) preparePhoto(button, image, node.image);
+  else button.classList.add('is-empty');
   button.setAttribute('aria-label', node.title);
-  button.classList.toggle('is-empty', !entry);
   for (const port of ports[index]) labelPort(port, node.title);
   nodes[index] = node;
   if (old.image?.startsWith('blob:')) URL.revokeObjectURL(old.image);
@@ -671,6 +665,13 @@ async function syncArchive() {
     for (const [key, slot] of archiveSlots) {
       if (present.has(key)) continue;
       archiveSlots.delete(key);
+      usageNotes.delete(slot);
+      if (selected === slot) dismissRecord();
+      if (linkStart?.index === slot || hintPort?.index === slot) cancelLink();
+      for (let index = addedLinks.length - 1; index >= 0; index--) {
+        if (addedLinks[index].some(port => port.index === slot)) addedLinks.splice(index, 1);
+      }
+      undoLink.disabled = !addedLinks.length;
       updateArchiveFrame(slot, null);
     }
 
