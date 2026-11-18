@@ -1,193 +1,543 @@
-<!doctype html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="en" class="external-refer">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>传播属性 | 影像阶级档案馆</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="propagation.css">
-  <script src="photo-adjustments.js" defer></script>
-  <script src="propagation.js" defer></script>
+
+	
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<title>传播属性 | 影像阶级档案馆</title>
+	<meta name="description" content="Andrew Trousdale is a researcher and designer. His initiatives and projects bridge positive psychology, human-computer interaction, and the creative arts.">
+	<meta name="viewport" content="width=device-width">
+
+	<link rel="icon" type="image/png" href="/propagation-assets/assets/img/favicon.png">
+	<link rel="stylesheet" href="/propagation-assets/assets/css/app.css">
+
+	<meta property="og:title" content="Andrew Trousdale">
+	<meta name="twitter:title" content="Andrew Trousdale">
+	<meta property="og:type" content="website">
+	<meta name="twitter:card" content="summary_large_image">
+	
+	<meta name="twitter:description" content="Andrew Trousdale is a researcher and designer. His initiatives and projects bridge positive psychology, human-computer interaction, and the creative arts.">
+	<meta property="og:description" content="Andrew Trousdale is a researcher and designer. His initiatives and projects bridge positive psychology, human-computer interaction, and the creative arts.">
+	<meta name="twitter:image" content="/propagation-assets/m/afaf51cf359a7617.jpg">
+	<meta property="og:image" content="/propagation-assets/m/afaf51cf359a7617.jpg">
+
+<style>
+    .archive-return {
+      position: fixed;
+      z-index: 1000;
+      top: max(12px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      padding: 7px 10px;
+      border: 1px solid #242421;
+      border-radius: 4px;
+      background: #f4f4ee;
+      color: #242421;
+      font: 13px/1.3 system-ui, sans-serif;
+      text-decoration: none;
+    }
+    .archive-return:hover, .archive-return:focus-visible {
+      background: #242421;
+      color: #fff;
+    }
+  </style>
 </head>
-<body class="propagation">
-  <header class="propagation-header">
-    <a href="index.html">← 返回首页</a>
-    <h1>传播属性</h1>
-    <span class="mono" lang="en">IMAGE / CLASS ARCHIVE</span>
-  </header>
-  <main>
-    <div class="graph-label">
-      <p>影像档案联动</p>
-      <p>从影像档案导入照片 · 向下滚动继续展开</p>
-      <div class="graph-tools" role="group" aria-label="关系图工具">
-        <button class="zoom-out" type="button" aria-label="缩小">−</button>
-        <button class="zoom-reset" type="button" aria-label="恢复原始大小">100%</button>
-        <button class="zoom-in" type="button" aria-label="放大">+</button>
-        <button class="add-node" type="button" aria-haspopup="dialog">＋ 添加照片或笔记</button>
-        <button class="undo-link" type="button" disabled>撤销连线</button>
-      </div>
-    </div>
-    <div class="graph-viewport" tabindex="0" aria-label="可滚动的传播画布">
-      <section class="graph" aria-label="影像传播关系图">
-        <canvas aria-hidden="true"></canvas>
-        <div class="graph-nodes"></div>
-      </section>
-    </div>
-    <dialog class="node-editor" aria-labelledby="node-editor-title">
-      <form>
-        <div class="record-top">
-          <h2 id="node-editor-title">添加照片或笔记</h2>
-          <button type="button" class="node-cancel" aria-label="关闭">×</button>
-        </div>
-        <label>名称<input name="title" required maxlength="80"></label>
-        <label>照片（选填）<input name="photo" type="file" accept="image/*"></label>
-        <label>使用者<input name="user" maxlength="100"></label>
-        <label>使用时间<input name="time" maxlength="120"></label>
-        <label>传播效果或观察笔记<textarea name="note" rows="3" maxlength="1200"></textarea></label>
-        <button type="submit">添加到画布</button>
-        <p class="node-error" role="status"></p>
-      </form>
-    </dialog>
-    <svg class="photo-filters" width="0" height="0" aria-hidden="true">
-      <defs>
-        <filter id="tone-yellow-blue" color-interpolation-filters="sRGB">
-          <feComponentTransfer>
-            <feFuncR type="table" tableValues="0 .42 1"/>
-            <feFuncG type="table" tableValues=".03 .51 1"/>
-            <feFuncB type="table" tableValues=".18 .62 .85"/>
-          </feComponentTransfer>
-        </filter>
-      </defs>
-    </svg>
-    <dialog class="photo-adjuster" aria-labelledby="photo-adjuster-title">
-      <form>
-        <div class="record-top">
-          <h2 id="photo-adjuster-title">调节照片</h2>
-          <button type="button" class="adjust-close" aria-label="关闭">×</button>
-        </div>
-        <div class="adjust-layout">
-          <div class="adjust-preview"><img alt="照片预览"><canvas aria-hidden="true" hidden></canvas></div>
-          <div class="adjust-sidebar">
-            <div class="adjust-toolstrip" role="group" aria-label="选择调节参数">
-              <button type="button" class="adjust-tool" data-tool="saturation" aria-pressed="false" aria-controls="adjust-panel-saturation">
-                <span class="adjust-icon icon-saturation" aria-hidden="true"></span><span>饱和度</span>
-              </button>
-              <button type="button" class="adjust-tool" data-tool="temperature" aria-pressed="true" aria-controls="adjust-panel-temperature">
-                <span class="adjust-icon icon-temperature" aria-hidden="true"></span><span>色温</span>
-              </button>
-              <button type="button" class="adjust-tool" data-tool="tint" aria-pressed="false" aria-controls="adjust-panel-tint">
-                <span class="adjust-icon icon-tint" aria-hidden="true"></span><span>色调</span>
-              </button>
-              <button type="button" class="adjust-tool" data-tool="brightness" aria-pressed="false" aria-controls="adjust-panel-brightness">
-                <span class="adjust-icon icon-brightness" aria-hidden="true">☀</span><span>亮度</span>
-              </button>
-              <button type="button" class="adjust-tool" data-tool="contrast" aria-pressed="false" aria-controls="adjust-panel-contrast">
-                <span class="adjust-icon icon-contrast" aria-hidden="true">◐</span><span>明暗对比</span>
-              </button>
-              <button type="button" class="adjust-tool" data-tool="clarity" aria-pressed="false" aria-controls="adjust-panel-clarity">
-                <span class="adjust-icon icon-clarity" aria-hidden="true">◈</span><span>清晰度</span>
-              </button>
-              <button type="button" class="adjust-tool" data-tool="pixels" aria-pressed="false" aria-controls="adjust-panel-pixels">
-                <span class="adjust-icon icon-pixels" aria-hidden="true">▦</span><span>像素比例</span>
-              </button>
-              <button type="button" class="adjust-tool" data-tool="opacity" aria-pressed="false" aria-controls="adjust-panel-opacity">
-                <span class="adjust-icon icon-opacity" aria-hidden="true">◒</span><span>透明度</span>
-              </button>
-            </div>
-            <div class="adjust-params">
-              <section class="adjust-param" id="adjust-panel-saturation" aria-label="饱和度" hidden>
-                <div class="adjust-param-head"><label for="adjust-saturation">饱和度</label><output for="adjust-saturation"></output></div>
-                <div class="adjust-ruler ruler-saturation">
-                  <div class="adjust-bars" aria-hidden="true"></div>
-                  <input type="range" id="adjust-saturation" name="saturation" min="0" max="200" step="1" value="100">
-                </div>
-                <div class="adjust-endpoints" aria-hidden="true"><span>低饱和</span><span>高饱和</span></div>
-              </section>
-              <section class="adjust-param" id="adjust-panel-temperature" aria-label="色温">
-                <div class="adjust-param-head"><label for="adjust-temperature">色温</label><output for="adjust-temperature"></output></div>
-                <div class="adjust-ruler ruler-temperature">
-                  <div class="adjust-bars" aria-hidden="true"></div>
-                  <input type="range" id="adjust-temperature" name="temperature" min="-100" max="100" step="1" value="0">
-                </div>
-                <div class="adjust-endpoints" aria-hidden="true"><span>偏冷</span><span>偏暖</span></div>
-              </section>
-              <section class="adjust-param" id="adjust-panel-tint" aria-label="色调" hidden>
-                <div class="adjust-param-head"><label for="adjust-tint">色调</label><output for="adjust-tint"></output></div>
-                <div class="adjust-ruler ruler-tint">
-                  <div class="adjust-bars" aria-hidden="true"></div>
-                  <input type="range" id="adjust-tint" name="tint" min="-100" max="100" step="1" value="0">
-                </div>
-                <div class="adjust-endpoints" aria-hidden="true"><span>偏绿</span><span>偏洋红</span></div>
-                <label class="adjust-tone">色调预设<select name="tone">
-                  <option value="original">原色</option><option value="teal">蓝绿</option>
-                  <option value="light-green">浅绿</option><option value="yellow-blue">黄蓝</option>
-                </select></label>
-              </section>
-              <section class="adjust-param" id="adjust-panel-brightness" aria-label="亮度" hidden>
-                <div class="adjust-param-head"><label for="adjust-brightness">亮度</label><output for="adjust-brightness"></output></div>
-                <div class="adjust-ruler ruler-brightness">
-                  <div class="adjust-bars" aria-hidden="true"></div>
-                  <input type="range" id="adjust-brightness" name="brightness" min="40" max="160" step="1" value="100">
-                </div>
-                <div class="adjust-endpoints" aria-hidden="true"><span>偏暗</span><span>偏亮</span></div>
-              </section>
-              <section class="adjust-param" id="adjust-panel-contrast" aria-label="明暗对比" hidden>
-                <div class="adjust-param-head"><label for="adjust-contrast">明暗对比</label><output for="adjust-contrast"></output></div>
-                <div class="adjust-ruler ruler-contrast">
-                  <div class="adjust-bars" aria-hidden="true"></div>
-                  <input type="range" id="adjust-contrast" name="contrast" min="40" max="170" step="1" value="100">
-                </div>
-                <div class="adjust-endpoints" aria-hidden="true"><span>柔和</span><span>强烈</span></div>
-              </section>
-              <section class="adjust-param" id="adjust-panel-clarity" aria-label="清晰度" hidden>
-                <div class="adjust-param-head"><label for="adjust-clarity">清晰度</label><output for="adjust-clarity"></output></div>
-                <div class="adjust-ruler ruler-clarity">
-                  <div class="adjust-bars" aria-hidden="true"></div>
-                  <input type="range" id="adjust-clarity" name="clarity" min="-50" max="50" step="5" value="0">
-                </div>
-                <div class="adjust-endpoints" aria-hidden="true"><span>柔化</span><span>锐化</span></div>
-              </section>
-              <section class="adjust-param" id="adjust-panel-pixels" aria-label="像素比例" hidden>
-                <div class="adjust-param-head"><label for="adjust-pixels">像素比例</label><output for="adjust-pixels"></output></div>
-                <div class="adjust-ruler ruler-pixels">
-                  <div class="adjust-bars" aria-hidden="true"></div>
-                  <input type="range" id="adjust-pixels" name="pixels" min="1" max="100" step="1" value="100">
-                </div>
-                <div class="adjust-endpoints" aria-hidden="true"><span>低像素</span><span>原始像素</span></div>
-              </section>
-              <section class="adjust-param" id="adjust-panel-opacity" aria-label="透明度" hidden>
-                <div class="adjust-param-head"><label for="adjust-opacity">透明度</label><output for="adjust-opacity"></output></div>
-                <div class="adjust-ruler ruler-opacity">
-                  <div class="adjust-bars" aria-hidden="true"></div>
-                  <input type="range" id="adjust-opacity" name="opacity" min="0" max="100" step="1" value="100">
-                </div>
-                <div class="adjust-endpoints" aria-hidden="true"><span>透明</span><span>不透明</span></div>
-              </section>
-            </div>
-            <label class="adjust-next">下一次传播预期（选填）<textarea name="next" maxlength="500" rows="2"></textarea></label>
-            <div class="adjust-actions">
-              <button type="button" class="adjust-reset">恢复原图参数</button>
-              <button type="submit">保存为本次传播</button>
-            </div>
-            <p class="adjust-status" role="status"></p>
-          </div>
-        </div>
-      </form>
-    </dialog>
-    <p class="link-status" role="status"></p>
-    <section class="record" id="record" aria-label="传播记录" hidden>
-      <div class="record-top">
-        <span>传播记录</span>
-        <button type="button" aria-label="关闭传播记录">×</button>
-      </div>
-      <form class="record-fields">
-        <label>使用者<input name="user" maxlength="100" placeholder="待填写"></label>
-        <label>使用时间<input name="time" maxlength="120" placeholder="待填写"></label>
-        <label>传播效果<textarea name="effect" maxlength="1200" rows="2" placeholder="待填写"></textarea></label>
-      </form>
-      <button type="button" class="open-photo-adjust" hidden>调节照片</button>
-      <section class="adjust-history" aria-label="传播调整记录" hidden></section>
-    </section>
-  </main>
+
+
+<body data-basepath="https://andrewtrousdale.com" data-uri="home" data-uuid="page://6Sgh3cdGNbs0VrKe">
+<a class="archive-return" href="/" lang="zh-CN">← 返回首页</a>
+<main id="app">
+
+	<section class="map-container">
+		<svg width="960" height="600" class="map-lines"></svg>
+	</section>
+
+	<div class="page">
+
+		<div class="page-container">
+
+			<button class="header-content">
+
+				<div class="page-titles">
+					
+					<div class="page-titles-type">
+						<span class="tab-icon icon-home"></span>
+						<span class="tab-title">Index</span>
+						<span class="tab-indicator index-indicator"></span>
+					</div>
+					
+				</div>
+
+			</button>
+
+			<div class="main-content">
+
+				<div class="main-content-inner">
+
+				<div class="page-index tabs group">
+
+					<div class="page-tab tab-open">
+
+						<div class="tab-titles">
+							<span class="tab-icon icon-home"></span>
+							<span class="tab-title">Index</span>
+							<span class="tab-indicator"></span>
+						</div>
+
+						<div class="tab-content">
+							<p>Andrew Trousdale is a researcher and designer. His initiatives and projects bridge positive psychology, human-computer interaction, and the creative arts — <a href="#nodes/information" data-uri="nodes/information" class="index-link">more information</a>.</p>
+
+													</div>
+
+					</div>
+
+					
+												<div class="page-tab">
+								<div class="tab-titles">
+									<span class="tab-icon icon-initiative"></span>
+									<span class="tab-title">Initiatives</span>
+									<span class="tab-indicator"></span>
+								</div>
+								<div class="tab-content">
+						
+									
+									
+									
+																			<p class="tab-description">Concrete actions or projects aimed at implementing ideas that bridge technical, psychological, moral, and aesthetic dimensions.</p>
+															
+									<ul class="list">
+																						<li class="year-group">
+													Currently												</li>
+																							<li>
+												<a href="#nodes/social-intervention/apossible" data-uri="nodes/social-intervention/apossible" class="index-link">
+													<span class="item-id highlighted">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>APOSSIBLE</h2>
+														<h3>Research Lab &amp; Creative Studio</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/social-intervention/apossible/applied-experiments" data-uri="nodes/social-intervention/apossible/applied-experiments" class="index-link">
+													<span class="item-id ">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Applied Experiments</h2>
+														<h3>Prototyping &lsquo;Friction&rsquo;</h3>
+													</span>
+												</a>
+											</li>
+																						<li class="year-group">
+													2024												</li>
+																							<li>
+												<a href="#nodes/positive-psychology/seeinghappy" data-uri="nodes/positive-psychology/seeinghappy" class="index-link">
+													<span class="item-id ">
+														<span>2024</span>
+													</span>
+													<span class="item-title">
+														<h2>SeeingHappy</h2>
+														<h3>Phototherapy Nonprofit</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/social-intervention/nia-ai" data-uri="nodes/social-intervention/nia-ai" class="index-link">
+													<span class="item-id ">
+														<span>2024</span>
+													</span>
+													<span class="item-title">
+														<h2>nia.ai</h2>
+														<h3>AI Wellbeing Startup</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/social-intervention/apossible/rhizome-7-7" data-uri="nodes/social-intervention/apossible/rhizome-7-7" class="index-link">
+													<span class="item-id ">
+														<span>2024</span>
+													</span>
+													<span class="item-title">
+														<h2>Rhizome 7&times;7</h2>
+														<h3>Art-Tech Research Partnership</h3>
+													</span>
+												</a>
+											</li>
+																						<li class="year-group">
+													2022												</li>
+																							<li>
+												<a href="#nodes/social-intervention/the-festival-of-urgent-reinventions" data-uri="nodes/social-intervention/the-festival-of-urgent-reinventions" class="index-link">
+													<span class="item-id ">
+														<span>2022</span>
+													</span>
+													<span class="item-title">
+														<h2>The Festival of Urgent Reinventions</h2>
+														<h3>Distributed Hackathon</h3>
+													</span>
+												</a>
+											</li>
+																			</ul>
+								</div>
+							</div>
+														<div class="page-tab">
+								<div class="tab-titles">
+									<span class="tab-icon icon-research"></span>
+									<span class="tab-title">Research</span>
+									<span class="tab-indicator"></span>
+								</div>
+								<div class="tab-content">
+						
+																			<p class="tab-description">Systematic investigations into the relationship between humans and technology, focusing on its effects on human fulfillment and virtues.</p>
+									
+									
+									
+															
+									<ul class="list">
+																						<li class="year-group">
+													Currently												</li>
+																							<li>
+												<a href="#nodes/positive-psychology/agency-technology-progress" data-uri="nodes/positive-psychology/agency-technology-progress" class="index-link">
+													<span class="item-id ">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Agency, Technology &amp; Progress</h2>
+														<h3>NLP Psychology Research</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/positive-psychology/character-development" data-uri="nodes/positive-psychology/character-development" class="index-link">
+													<span class="item-id ">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Character Development</h2>
+														<h3>Therepeutic Personal Robot</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/positive-psychology/friction" data-uri="nodes/positive-psychology/friction" class="index-link">
+													<span class="item-id highlighted">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Friction Paper</h2>
+														<h3>Open Research Paper</h3>
+													</span>
+												</a>
+											</li>
+																						<li class="year-group">
+													2024												</li>
+																							<li>
+												<a href="#nodes/interactive-machines/primary-assembly" data-uri="nodes/interactive-machines/primary-assembly" class="index-link">
+													<span class="item-id ">
+														<span>2024</span>
+													</span>
+													<span class="item-title">
+														<h2>Primary Assembly</h2>
+														<h3>Realtime Musical EEG Interface</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/positive-psychology/personal-narratives" data-uri="nodes/positive-psychology/personal-narratives" class="index-link">
+													<span class="item-id ">
+														<span>2024</span>
+													</span>
+													<span class="item-title">
+														<h2>Personal Narratives</h2>
+														<h3>AI-Based Research Tool</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/interactive-machines/generative-ai-and-intrinsic-creativity" data-uri="nodes/interactive-machines/generative-ai-and-intrinsic-creativity" class="index-link">
+													<span class="item-id ">
+														<span>2024</span>
+													</span>
+													<span class="item-title">
+														<h2>Generative AI and Intrinsic Creativity</h2>
+														<h3>Applied Research for ml5.js</h3>
+													</span>
+												</a>
+											</li>
+																			</ul>
+								</div>
+							</div>
+														<div class="page-tab">
+								<div class="tab-titles">
+									<span class="tab-icon icon-artifact"></span>
+									<span class="tab-title">Artifacts</span>
+									<span class="tab-indicator"></span>
+								</div>
+								<div class="tab-content">
+						
+									
+																			<p class="tab-description">Tangible creations or products that reflect the integration of technology with human values, designed to enhance human experience.</p>
+									
+									
+															
+									<ul class="list">
+																						<li class="year-group">
+													Currently												</li>
+																							<li>
+												<a href="#nodes/interactive-machines/rising-river" data-uri="nodes/interactive-machines/rising-river" class="index-link">
+													<span class="item-id highlighted">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Rising River</h2>
+														<h3>Therapeutic AI Video Game</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/social-intervention/apossible/reference-index" data-uri="nodes/social-intervention/apossible/reference-index" class="index-link">
+													<span class="item-id highlighted">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Reference Index</h2>
+														<h3>Slow Technology Database</h3>
+													</span>
+												</a>
+											</li>
+																						<li class="year-group">
+													2024												</li>
+																							<li>
+												<a href="#nodes/interactive-machines/programatic-sketches/cognition-study" data-uri="nodes/interactive-machines/programatic-sketches/cognition-study" class="index-link">
+													<span class="item-id ">
+														<span>2024</span>
+													</span>
+													<span class="item-title">
+														<h2>Cognition Study no. 2</h2>
+														<h3>Interactive Software</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/interactive-machines/programatic-sketches/cognition-study-no-1" data-uri="nodes/interactive-machines/programatic-sketches/cognition-study-no-1" class="index-link">
+													<span class="item-id ">
+														<span>2024</span>
+													</span>
+													<span class="item-title">
+														<h2>Cognition Study no. 1</h2>
+														<h3>Interactive Software</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/interactive-machines/programatic-sketches/perception-study-no-1" data-uri="nodes/interactive-machines/programatic-sketches/perception-study-no-1" class="index-link">
+													<span class="item-id ">
+														<span>2024</span>
+													</span>
+													<span class="item-title">
+														<h2>Perception Study no. 1</h2>
+														<h3>Interactive Software</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/interactive-machines/programatic-sketches/motion-study-no-1" data-uri="nodes/interactive-machines/programatic-sketches/motion-study-no-1" class="index-link">
+													<span class="item-id ">
+														<span>2024</span>
+													</span>
+													<span class="item-title">
+														<h2>Motion Study no. 1</h2>
+														<h3>Interactive Software</h3>
+													</span>
+												</a>
+											</li>
+																						<li class="year-group">
+													2023												</li>
+																							<li>
+												<a href="#nodes/interactive-machines/programatic-sketches/persistence-of-vision" data-uri="nodes/interactive-machines/programatic-sketches/persistence-of-vision" class="index-link">
+													<span class="item-id ">
+														<span>2023</span>
+													</span>
+													<span class="item-title">
+														<h2>Motion Study no. 2</h2>
+														<h3>Interactive Software</h3>
+													</span>
+												</a>
+											</li>
+																						<li class="year-group">
+													2021												</li>
+																							<li>
+												<a href="#nodes/human-expression/evolutionary-systems/happiness-as-emergence" data-uri="nodes/human-expression/evolutionary-systems/happiness-as-emergence" class="index-link">
+													<span class="item-id ">
+														<span>2021</span>
+													</span>
+													<span class="item-title">
+														<h2>Happiness as Emergence</h2>
+														<h3>Master&#039;s Thesis Paper</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/human-expression/evolutionary-systems/burn-topographies" data-uri="nodes/human-expression/evolutionary-systems/burn-topographies" class="index-link">
+													<span class="item-id ">
+														<span>2021</span>
+													</span>
+													<span class="item-title">
+														<h2>Burn Topographies</h2>
+														<h3>Photographic Study</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/human-expression/evolutionary-systems/formation" data-uri="nodes/human-expression/evolutionary-systems/formation" class="index-link">
+													<span class="item-id ">
+														<span>2021</span>
+													</span>
+													<span class="item-title">
+														<h2>Formation</h2>
+														<h3>Photographic Study</h3>
+													</span>
+												</a>
+											</li>
+																						<li class="year-group">
+													2019												</li>
+																							<li>
+												<a href="#nodes/human-expression/land-of-high-passes" data-uri="nodes/human-expression/land-of-high-passes" class="index-link">
+													<span class="item-id ">
+														<span>2019</span>
+													</span>
+													<span class="item-title">
+														<h2>Land of High Passes</h2>
+														<h3>Photographic Study</h3>
+													</span>
+												</a>
+											</li>
+																			</ul>
+								</div>
+							</div>
+														<div class="page-tab">
+								<div class="tab-titles">
+									<span class="tab-icon icon-path"></span>
+									<span class="tab-title">Paths</span>
+									<span class="tab-indicator"></span>
+								</div>
+								<div class="tab-content">
+						
+									
+									
+																			<p class="tab-description">A collection of ideas or approaches that converge into a unified direction of thought.</p>
+									
+															
+									<ul class="list">
+																						<li class="year-group">
+													Currently												</li>
+																							<li>
+												<a href="#nodes/human-expression" data-uri="nodes/human-expression" class="index-link">
+													<span class="item-id ">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Human Expression</h2>
+														<h3>Area of Interest</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/human-expression/evolutionary-systems" data-uri="nodes/human-expression/evolutionary-systems" class="index-link">
+													<span class="item-id ">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Evolutionary Systems</h2>
+														<h3>Area of Interest</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/human-expression/evolutionary-systems/computational-evolution" data-uri="nodes/human-expression/evolutionary-systems/computational-evolution" class="index-link">
+													<span class="item-id ">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Computational Evolution</h2>
+														<h3>Generative Art</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/interactive-machines" data-uri="nodes/interactive-machines" class="index-link">
+													<span class="item-id ">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Interactive Machines</h2>
+														<h3>Area of Practice</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/interactive-machines/programatic-sketches" data-uri="nodes/interactive-machines/programatic-sketches" class="index-link">
+													<span class="item-id ">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Programatic Sketches</h2>
+														<h3>Interactive Experiments</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/positive-psychology" data-uri="nodes/positive-psychology" class="index-link">
+													<span class="item-id ">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Positive Psychology</h2>
+														<h3>Area of Research</h3>
+													</span>
+												</a>
+											</li>
+																					<li>
+												<a href="#nodes/social-intervention" data-uri="nodes/social-intervention" class="index-link">
+													<span class="item-id ">
+														<span>Currently</span>
+													</span>
+													<span class="item-title">
+														<h2>Social Intervention</h2>
+														<h3>Area of Practice</h3>
+													</span>
+												</a>
+											</li>
+																			</ul>
+								</div>
+							</div>
+							
+					</div>
+
+				</div>
+			</div>
+			
+		</div>
+
+		
+
+
+
+		
+
+
+
+	</div>
+
+	
+
+
+</main>
+
+
+
+<script>document.body.dataset.basepath = location.origin</script>
+<script src="/propagation-assets/assets/js/app.min.js"></script>
 </body>
 </html>
