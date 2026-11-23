@@ -1,27 +1,5 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>影像档案 | 影像阶级档案馆</title>
-<link rel="stylesheet" href="image-library/design.css">
-</head>
-<body >
-<header>
- <div class="identity"><h1>影像档案</h1><span>IMAGE / CLASS ARCHIVE</span></div>
- <a class="home-link" href="https://image-class-archive.orange-moon-8299.chatgpt.site/">← 返回首页</a>
-</header>
-<main aria-label="二维照片档案">
- <div class="shelf-label"><span class="shelf-title">照片索引</span><span class="count">等待导入照片</span></div>
- <div class="photo-grid"></div>
-</main>
-<div class="library-dock"><button class="book-trigger" aria-label="打开照片档案书" aria-expanded="false" aria-controls="library-window"><span class="book-icon" aria-hidden="true"></span></button>
-<section id="library-window" class="file-window" aria-label="原版浏览窗口">
- <div class="window-bar"><button class="expand-window">▢　浏览文件</button><button class="close-window" aria-label="收起文件窗口">−</button></div>
- <div class="original-viewport"><iframe src="image-library/original/index.html" title="原版 Creative Reference Library"></iframe><button class="window-cover" aria-label="展开原版浏览窗口"></button></div>
-</section></div>
-<footer><span class="caption">影像尺寸随照片比例变化</span><div class="actions"><button class="settings">Settings</button><button class="add" aria-label="导入照片">＋</button></div></footer>
-<input type="file" accept="image/*" multiple hidden>
-<dialog class="settings-dialog"><form method="dialog"><div class="dialog-top"><h2>Settings</h2><button aria-label="关闭设置">×</button></div></form><button class="web-settings">收藏网页或图片链接 ↗</button><p>选择照片可打开原版浏览窗口。</p></dialog>
-<p class="notice" role="status"></p>
-<script src="image-library/samples.js"></script><script src="image-library/design.js"></script>
-</body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>影像档案 | 影像阶级档案馆</title><meta name="description" content="开放影像档案与可延伸的关键词关联网络。"><meta property="og:title" content="影像档案 · 影像阶级档案馆"><meta property="og:description" content="从照片出发，探索内容、传播与概念的联系。"><link rel="stylesheet" href="archive/ui.css"><script src="archive/gallery.js" defer></script></head><body><header><a class="brand" href="index.html">影像阶级档案馆</a><nav aria-label="主导航"><a href="images.html" aria-current="page">Part One / 影像档案</a><a href="index-of-class.html" >Part Two / 信息传播</a></nav></header><main>
+<div class="page-top"><div><p class="eyebrow">PART ONE / VISUAL REFERENCE LIBRARY</p><h1>影像档案</h1><p class="lead">从一张照片开始。跨越街道、居住、劳动与自然的开放视觉参考，保留图像本身的比例，也保留它的出处。</p></div><span id="result-count" class="count" role="status">读取档案…</span></div>
+<div class="toolbar"><div class="filters" aria-label="主题筛选"></div><input id="search" type="search" placeholder="搜索关键词、标题或馆藏描述" aria-label="搜索照片"></div><div class="grid" aria-label="照片档案"></div><p id="empty" class="empty" hidden>没有找到符合条件的照片，试试其他关键词。</p><div class="more"><button id="more" hidden>加载更多照片</button></div>
+<footer class="footnote">公共档案 · 120 张照片随网站保存，跨设备可见。来源：<a href="https://www.loc.gov/free-to-use/" target="_blank" rel="noopener">Library of Congress / Free to Use and Reuse</a>。照片涵盖不同历史时期；界面采用黑白配色，保留照片原有色彩。<p>内容关键词依据馆藏标题与来源描述整理。标题及描述保留原文，作者、日期与权利说明请查看每张照片的来源记录。</p><a href="image-library/original/index.html">打开原有本机收藏工具</a>（该工具的数据仍仅保存在当前浏览器）</footer>
+<dialog aria-labelledby="title"><div class="detail-bar"><span id="photo-id" class="count"></span><div><button id="prev" aria-label="上一张照片">上一张</button> <button id="next" aria-label="下一张照片">下一张</button> <button id="close">关闭</button></div></div><div class="detail-body"><div class="detail-image"><img id="full" alt=""></div><section class="detail-info"><p class="eyebrow">IMAGE / INFORMATION</p><h2 id="title"></h2><p id="description" lang="en"></p><p class="label">内容关键词 / 馆藏描述索引</p><div id="tags" class="tags"></div><p class="reader-note">点击关键词，进入信息传播网络。关键词是索引线索，不代表对人物身份或阶级的判断。</p><p class="label">出处 / RIGHTS & CONTEXT</p><p>Library of Congress · Free to Use and Reuse<br>作者及拍摄时间见原始记录。</p><p><a id="source" target="_blank" rel="noopener">查看原始馆藏记录</a> · <a id="collection" target="_blank" rel="noopener">查看所属开放专题</a></p><p class="label">传播研究</p><a id="research">以这张照片探索“弱影像”</a><p>此入口用于理论讨论；未核实的压缩、转存与传播经历不会被标为事实。</p></section></div></dialog></main></body></html>
