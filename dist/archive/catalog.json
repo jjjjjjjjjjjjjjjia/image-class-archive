@@ -36,7 +36,20 @@
         "Shops",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 249,
+        "ratio": "268:249",
+        "format": "JPEG",
+        "bytes": 66383
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised stereograph",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p002",
@@ -74,7 +87,20 @@
         "Shops",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 240,
+        "ratio": "67:60",
+        "format": "JPEG",
+        "bytes": 65742
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised stereograph",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p003",
@@ -110,7 +136,20 @@
         "Shops",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 178,
+        "ratio": "134:89",
+        "format": "JPEG",
+        "bytes": 65972
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p004",
@@ -152,7 +191,20 @@
         "Housing",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 177,
+        "ratio": "268:177",
+        "format": "JPEG",
+        "bytes": 62776
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p005",
@@ -192,7 +244,20 @@
         "Roads",
         "Architecture",
         "Mountains"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 177,
+        "ratio": "268:177",
+        "format": "JPEG",
+        "bytes": 64906
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p006",
@@ -232,7 +297,20 @@
         "Shops",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 332,
+        "ratio": "67:83",
+        "format": "JPEG",
+        "bytes": 89255
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p007",
@@ -266,7 +344,20 @@
         "Trees",
         "People",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 162,
+        "ratio": "134:81",
+        "format": "JPEG",
+        "bytes": 28609
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p008",
@@ -302,7 +393,20 @@
         "People",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 198,
+        "ratio": "134:99",
+        "format": "JPEG",
+        "bytes": 94022
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p009",
@@ -342,7 +446,20 @@
         "Roads",
         "Architecture",
         "Water"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 186,
+        "ratio": "134:93",
+        "format": "JPEG",
+        "bytes": 38042
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p010",
@@ -380,7 +497,20 @@
         "Housing",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 215,
+        "ratio": "268:215",
+        "format": "JPEG",
+        "bytes": 80671
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p011",
@@ -420,7 +550,20 @@
         "Shops",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 182,
+        "ratio": "134:91",
+        "format": "JPEG",
+        "bytes": 58010
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p012",
@@ -450,7 +593,20 @@
         "Streets",
         "Public space",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 179,
+        "ratio": "268:179",
+        "format": "JPEG",
+        "bytes": 46863
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p013",
@@ -486,7 +642,20 @@
         "Housing",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 130,
+        "ratio": "134:65",
+        "format": "JPEG",
+        "bytes": 103513
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p014",
@@ -524,7 +693,20 @@
         "Shops",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 199,
+        "ratio": "268:199",
+        "format": "JPEG",
+        "bytes": 41858
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p015",
@@ -562,7 +744,20 @@
         "People",
         "Shops",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 284,
+        "ratio": "67:71",
+        "format": "JPEG",
+        "bytes": 54153
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p016",
@@ -600,7 +795,20 @@
         "Shops",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 339,
+        "ratio": "268:339",
+        "format": "JPEG",
+        "bytes": 105582
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p017",
@@ -636,7 +844,20 @@
         "Vehicles",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 335,
+        "ratio": "4:5",
+        "format": "JPEG",
+        "bytes": 110883
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised stereograph",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p018",
@@ -672,7 +893,20 @@
         "Roads",
         "Architecture",
         "Bridges"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 381,
+        "ratio": "268:381",
+        "format": "JPEG",
+        "bytes": 120899
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p019",
@@ -710,7 +944,20 @@
         "Roads",
         "Architecture",
         "Water"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 176,
+        "ratio": "67:44",
+        "format": "JPEG",
+        "bytes": 67141
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p020",
@@ -748,7 +995,20 @@
         "Vehicles",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 217,
+        "ratio": "268:217",
+        "format": "JPEG",
+        "bytes": 43066
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p021",
@@ -780,7 +1040,20 @@
         "Public space",
         "People",
         "Shops"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 185,
+        "ratio": "268:185",
+        "format": "JPEG",
+        "bytes": 58156
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p022",
@@ -820,7 +1093,20 @@
         "Shops",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 218,
+        "ratio": "134:109",
+        "format": "JPEG",
+        "bytes": 50894
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Main Streets",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p023",
@@ -858,7 +1144,20 @@
         "Housing",
         "Roads",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 136,
+        "ratio": "67:34",
+        "format": "JPEG",
+        "bytes": 123407
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p024",
@@ -890,7 +1189,20 @@
         "Everyday life",
         "Housing",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 188,
+        "ratio": "67:47",
+        "format": "JPEG",
+        "bytes": 141313
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p025",
@@ -920,7 +1232,20 @@
         "Dwelling",
         "Everyday life",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 206,
+        "ratio": "134:103",
+        "format": "JPEG",
+        "bytes": 38598
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p026",
@@ -954,7 +1279,20 @@
         "People",
         "Housing",
         "Water"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 207,
+        "ratio": "268:207",
+        "format": "JPEG",
+        "bytes": 42821
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p027",
@@ -986,7 +1324,20 @@
         "Everyday life",
         "Housing",
         "Work"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 251,
+        "ratio": "268:251",
+        "format": "JPEG",
+        "bytes": 77832
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p028",
@@ -1018,7 +1369,20 @@
         "Everyday life",
         "Housing",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 204,
+        "ratio": "67:51",
+        "format": "JPEG",
+        "bytes": 38212
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p029",
@@ -1050,7 +1414,20 @@
         "Everyday life",
         "Windows",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 210,
+        "ratio": "134:105",
+        "format": "JPEG",
+        "bytes": 39018
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p030",
@@ -1082,7 +1459,20 @@
         "Everyday life",
         "People",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 199,
+        "ratio": "268:199",
+        "format": "JPEG",
+        "bytes": 57423
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p031",
@@ -1112,7 +1502,20 @@
         "Dwelling",
         "Everyday life",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 347,
+        "ratio": "268:347",
+        "format": "JPEG",
+        "bytes": 129695
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p032",
@@ -1148,7 +1551,20 @@
         "People",
         "Housing",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 214,
+        "ratio": "134:107",
+        "format": "JPEG",
+        "bytes": 118624
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p033",
@@ -1180,7 +1596,20 @@
         "Everyday life",
         "Trees",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 157,
+        "ratio": "268:157",
+        "format": "JPEG",
+        "bytes": 121634
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p034",
@@ -1214,7 +1643,20 @@
         "Windows",
         "Housing",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 338,
+        "ratio": "134:169",
+        "format": "JPEG",
+        "bytes": 117854
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p035",
@@ -1246,7 +1688,20 @@
         "Everyday life",
         "People",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 361,
+        "ratio": "268:361",
+        "format": "JPEG",
+        "bytes": 74597
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p036",
@@ -1280,7 +1735,20 @@
         "Trees",
         "Housing",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 187,
+        "ratio": "268:187",
+        "format": "JPEG",
+        "bytes": 92240
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p037",
@@ -1314,7 +1782,20 @@
         "People",
         "Housing",
         "Water"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 178,
+        "ratio": "134:89",
+        "format": "JPEG",
+        "bytes": 34354
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p038",
@@ -1346,7 +1827,20 @@
         "Everyday life",
         "People",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 179,
+        "ratio": "268:179",
+        "format": "JPEG",
+        "bytes": 120346
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p039",
@@ -1382,7 +1876,20 @@
         "People",
         "Housing",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 281,
+        "ratio": "268:281",
+        "format": "JPEG",
+        "bytes": 161283
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p040",
@@ -1414,7 +1921,20 @@
         "Everyday life",
         "Windows",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 249,
+        "ratio": "268:249",
+        "format": "JPEG",
+        "bytes": 137652
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p041",
@@ -1446,7 +1966,20 @@
         "Everyday life",
         "Trees",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 326,
+        "ratio": "134:163",
+        "format": "JPEG",
+        "bytes": 65501
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p042",
@@ -1478,7 +2011,20 @@
         "Everyday life",
         "Windows",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 260,
+        "ratio": "67:65",
+        "format": "JPEG",
+        "bytes": 48219
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p043",
@@ -1510,7 +2056,20 @@
         "Everyday life",
         "People",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 200,
+        "ratio": "67:50",
+        "format": "JPEG",
+        "bytes": 39143
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p044",
@@ -1542,7 +2101,20 @@
         "Everyday life",
         "People",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 203,
+        "ratio": "268:203",
+        "format": "JPEG",
+        "bytes": 47491
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Where We Live",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p045",
@@ -1572,7 +2144,20 @@
         "Work",
         "Body",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 403,
+        "ratio": "268:403",
+        "format": "JPEG",
+        "bytes": 31043
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p046",
@@ -1604,7 +2189,20 @@
         "Body",
         "People",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 179,
+        "ratio": "268:179",
+        "format": "JPEG",
+        "bytes": 25363
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p047",
@@ -1636,7 +2234,20 @@
         "Body",
         "People",
         "Portraits"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 405,
+        "ratio": "268:405",
+        "format": "JPEG",
+        "bytes": 47476
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p048",
@@ -1666,7 +2277,20 @@
         "Work",
         "Body",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 182,
+        "ratio": "134:91",
+        "format": "JPEG",
+        "bytes": 24161
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p049",
@@ -1700,7 +2324,20 @@
         "People",
         "Roads",
         "Water"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 395,
+        "ratio": "268:395",
+        "format": "JPEG",
+        "bytes": 35230
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p050",
@@ -1730,7 +2367,20 @@
         "Work",
         "Body",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 404,
+        "ratio": "67:101",
+        "format": "JPEG",
+        "bytes": 31473
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p051",
@@ -1766,7 +2416,20 @@
         "Vehicles",
         "Architecture",
         "Water"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 180,
+        "ratio": "67:45",
+        "format": "JPEG",
+        "bytes": 18263
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p052",
@@ -1800,7 +2463,20 @@
         "Snow",
         "People",
         "Portraits"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 175,
+        "ratio": "268:175",
+        "format": "JPEG",
+        "bytes": 19416
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p053",
@@ -1830,7 +2506,20 @@
         "Work",
         "Body",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 401,
+        "ratio": "268:401",
+        "format": "JPEG",
+        "bytes": 51479
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p054",
@@ -1860,7 +2549,20 @@
         "Work",
         "Body",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 177,
+        "ratio": "268:177",
+        "format": "JPEG",
+        "bytes": 28854
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p055",
@@ -1890,7 +2592,20 @@
         "Work",
         "Body",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 405,
+        "ratio": "268:405",
+        "format": "JPEG",
+        "bytes": 49028
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p056",
@@ -1920,7 +2635,20 @@
         "Work",
         "Body",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 179,
+        "ratio": "268:179",
+        "format": "JPEG",
+        "bytes": 17518
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p057",
@@ -1952,7 +2680,20 @@
         "Body",
         "People",
         "Vehicles"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 182,
+        "ratio": "134:91",
+        "format": "JPEG",
+        "bytes": 26232
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p058",
@@ -1982,7 +2723,20 @@
         "Work",
         "Body",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 400,
+        "ratio": "67:100",
+        "format": "JPEG",
+        "bytes": 39909
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p059",
@@ -2012,7 +2766,20 @@
         "Work",
         "Body",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 178,
+        "ratio": "134:89",
+        "format": "JPEG",
+        "bytes": 20612
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p060",
@@ -2044,7 +2811,20 @@
         "Body",
         "Windows",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 176,
+        "ratio": "67:44",
+        "format": "JPEG",
+        "bytes": 26739
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p061",
@@ -2080,7 +2860,20 @@
         "People",
         "Roads",
         "Portraits"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 177,
+        "ratio": "268:177",
+        "format": "JPEG",
+        "bytes": 24345
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p062",
@@ -2110,7 +2903,20 @@
         "Work",
         "Body",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 410,
+        "ratio": "134:205",
+        "format": "JPEG",
+        "bytes": 62439
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p063",
@@ -2142,7 +2948,20 @@
         "Body",
         "People",
         "Vehicles"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 180,
+        "ratio": "67:45",
+        "format": "JPEG",
+        "bytes": 25209
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p064",
@@ -2172,7 +2991,20 @@
         "Work",
         "Body",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 177,
+        "ratio": "268:177",
+        "format": "JPEG",
+        "bytes": 22819
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p065",
@@ -2202,7 +3034,20 @@
         "Work",
         "Body",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 178,
+        "ratio": "134:89",
+        "format": "JPEG",
+        "bytes": 21388
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p066",
@@ -2236,7 +3081,20 @@
         "People",
         "Housing",
         "Water"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 401,
+        "ratio": "268:401",
+        "format": "JPEG",
+        "bytes": 41220
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Work in America",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p067",
@@ -2268,7 +3126,20 @@
         "Movement",
         "People",
         "Vehicles"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 379,
+        "ratio": "268:379",
+        "format": "JPEG",
+        "bytes": 127758
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p068",
@@ -2298,7 +3169,20 @@
         "Walking",
         "Movement",
         "Snow"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 443,
+        "ratio": "268:443",
+        "format": "JPEG",
+        "bytes": 76141
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p069",
@@ -2332,7 +3216,20 @@
         "Trees",
         "People",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 177,
+        "ratio": "268:177",
+        "format": "JPEG",
+        "bytes": 69759
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p070",
@@ -2362,7 +3259,20 @@
         "Walking",
         "Movement",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 175,
+        "ratio": "268:175",
+        "format": "JPEG",
+        "bytes": 30360
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p071",
@@ -2394,7 +3304,20 @@
         "Movement",
         "People",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 276,
+        "ratio": "67:69",
+        "format": "JPEG",
+        "bytes": 49170
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p072",
@@ -2426,7 +3349,20 @@
         "Movement",
         "People",
         "Housing"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 321,
+        "ratio": "268:321",
+        "format": "JPEG",
+        "bytes": 134770
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p073",
@@ -2456,7 +3392,20 @@
         "Walking",
         "Movement",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 279,
+        "ratio": "268:279",
+        "format": "JPEG",
+        "bytes": 50271
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p074",
@@ -2492,7 +3441,20 @@
         "People",
         "Housing",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 180,
+        "ratio": "67:45",
+        "format": "JPEG",
+        "bytes": 43260
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p075",
@@ -2526,7 +3488,20 @@
         "Trees",
         "People",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 196,
+        "ratio": "67:49",
+        "format": "JPEG",
+        "bytes": 46882
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p076",
@@ -2558,7 +3533,20 @@
         "Movement",
         "People",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 245,
+        "ratio": "268:245",
+        "format": "JPEG",
+        "bytes": 84339
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p077",
@@ -2592,7 +3580,20 @@
         "Snow",
         "People",
         "Water"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 236,
+        "ratio": "67:59",
+        "format": "JPEG",
+        "bytes": 63134
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p078",
@@ -2622,7 +3623,20 @@
         "Walking",
         "Movement",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 386,
+        "ratio": "134:193",
+        "format": "JPEG",
+        "bytes": 141456
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p079",
@@ -2660,7 +3674,20 @@
         "People",
         "Roads",
         "Mountains"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 266,
+        "ratio": "134:133",
+        "format": "JPEG",
+        "bytes": 60863
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p080",
@@ -2692,7 +3719,20 @@
         "Movement",
         "Snow",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 377,
+        "ratio": "268:377",
+        "format": "JPEG",
+        "bytes": 74094
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p081",
@@ -2724,7 +3764,20 @@
         "Movement",
         "People",
         "Shops"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 176,
+        "ratio": "67:44",
+        "format": "JPEG",
+        "bytes": 102742
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p082",
@@ -2756,7 +3809,20 @@
         "Movement",
         "People",
         "Bridges"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 159,
+        "ratio": "268:159",
+        "format": "JPEG",
+        "bytes": 36054
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p083",
@@ -2788,7 +3854,20 @@
         "Movement",
         "People",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 206,
+        "ratio": "134:103",
+        "format": "JPEG",
+        "bytes": 51493
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p084",
@@ -2818,7 +3897,20 @@
         "Walking",
         "Movement",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 423,
+        "ratio": "268:423",
+        "format": "JPEG",
+        "bytes": 180371
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p085",
@@ -2850,7 +3942,20 @@
         "Movement",
         "People",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 143,
+        "ratio": "268:143",
+        "format": "JPEG",
+        "bytes": 29911
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p086",
@@ -2880,7 +3985,20 @@
         "Walking",
         "Movement",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 406,
+        "ratio": "134:203",
+        "format": "JPEG",
+        "bytes": 161935
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p087",
@@ -2910,7 +4028,20 @@
         "Walking",
         "Movement",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 186,
+        "ratio": "134:93",
+        "format": "JPEG",
+        "bytes": 66179
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p088",
@@ -2944,7 +4075,20 @@
         "Snow",
         "People",
         "Water"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 201,
+        "ratio": "4:3",
+        "format": "JPEG",
+        "bytes": 39843
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Walking",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p089",
@@ -2972,7 +4116,20 @@
       "tagsEn": [
         "Architecture",
         "Urban space"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 341,
+        "ratio": "268:341",
+        "format": "JPEG",
+        "bytes": 72829
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p090",
@@ -3000,7 +4157,20 @@
       "tagsEn": [
         "Architecture",
         "Urban space"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 454,
+        "ratio": "134:227",
+        "format": "JPEG",
+        "bytes": 87545
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p091",
@@ -3038,7 +4208,20 @@
         "Vehicles",
         "Housing",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 331,
+        "ratio": "268:331",
+        "format": "JPEG",
+        "bytes": 169263
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p092",
@@ -3072,7 +4255,20 @@
         "Trees",
         "People",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 200,
+        "ratio": "67:50",
+        "format": "JPEG",
+        "bytes": 34439
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p093",
@@ -3102,7 +4298,20 @@
         "Architecture",
         "Urban space",
         "Water"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 406,
+        "ratio": "134:203",
+        "format": "JPEG",
+        "bytes": 167424
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p094",
@@ -3134,7 +4343,20 @@
         "Urban space",
         "Snow",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 190,
+        "ratio": "134:95",
+        "format": "JPEG",
+        "bytes": 45727
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p095",
@@ -3168,7 +4390,20 @@
         "Trees",
         "People",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 359,
+        "ratio": "268:359",
+        "format": "JPEG",
+        "bytes": 127320
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p096",
@@ -3198,7 +4433,20 @@
         "Architecture",
         "Urban space",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 353,
+        "ratio": "268:353",
+        "format": "JPEG",
+        "bytes": 112039
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p097",
@@ -3228,7 +4476,20 @@
         "Architecture",
         "Urban space",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 216,
+        "ratio": "67:54",
+        "format": "JPEG",
+        "bytes": 42844
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p098",
@@ -3258,7 +4519,20 @@
         "Architecture",
         "Urban space",
         "Snow"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 480,
+        "ratio": "67:120",
+        "format": "JPEG",
+        "bytes": 163752
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p099",
@@ -3286,7 +4560,20 @@
       "tagsEn": [
         "Architecture",
         "Urban space"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 254,
+        "ratio": "134:127",
+        "format": "JPEG",
+        "bytes": 166280
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p100",
@@ -3316,7 +4603,20 @@
         "Architecture",
         "Urban space",
         "Windows"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 222,
+        "ratio": "134:111",
+        "format": "JPEG",
+        "bytes": 56526
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p101",
@@ -3350,7 +4650,20 @@
         "Trees",
         "Roads",
         "Mountains"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 354,
+        "ratio": "134:177",
+        "format": "JPEG",
+        "bytes": 93735
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p102",
@@ -3386,7 +4699,20 @@
         "Vehicles",
         "Shops",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 200,
+        "ratio": "67:50",
+        "format": "JPEG",
+        "bytes": 46777
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p103",
@@ -3422,7 +4748,20 @@
         "Trees",
         "People",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 429,
+        "ratio": "268:429",
+        "format": "JPEG",
+        "bytes": 162663
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p104",
@@ -3456,7 +4795,20 @@
         "Trees",
         "People",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 422,
+        "ratio": "134:211",
+        "format": "JPEG",
+        "bytes": 126888
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p105",
@@ -3486,7 +4838,20 @@
         "Architecture",
         "Urban space",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 348,
+        "ratio": "67:87",
+        "format": "JPEG",
+        "bytes": 88619
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p106",
@@ -3514,7 +4879,20 @@
       "tagsEn": [
         "Architecture",
         "Urban space"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 344,
+        "ratio": "67:86",
+        "format": "JPEG",
+        "bytes": 146171
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p107",
@@ -3542,7 +4920,20 @@
       "tagsEn": [
         "Architecture",
         "Urban space"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 365,
+        "ratio": "268:365",
+        "format": "JPEG",
+        "bytes": 89255
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p108",
@@ -3572,7 +4963,20 @@
         "Architecture",
         "Urban space",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 251,
+        "ratio": "268:251",
+        "format": "JPEG",
+        "bytes": 78985
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p109",
@@ -3600,7 +5004,20 @@
       "tagsEn": [
         "Architecture",
         "Urban space"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 200,
+        "ratio": "67:50",
+        "format": "JPEG",
+        "bytes": 41066
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p110",
@@ -3638,7 +5055,20 @@
         "People",
         "Vehicles",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 380,
+        "ratio": "67:95",
+        "format": "JPEG",
+        "bytes": 139567
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Skyscrapers",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p111",
@@ -3672,7 +5102,20 @@
         "Snow",
         "People",
         "Shops"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 178,
+        "ratio": "134:89",
+        "format": "JPEG",
+        "bytes": 72353
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Winter",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p112",
@@ -3702,7 +5145,20 @@
         "Nature",
         "Seasons",
         "Snow"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 180,
+        "ratio": "67:45",
+        "format": "JPEG",
+        "bytes": 56542
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Winter",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p113",
@@ -3730,7 +5186,20 @@
       "tagsEn": [
         "Nature",
         "Seasons"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 331,
+        "ratio": "268:331",
+        "format": "JPEG",
+        "bytes": 168276
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Winter",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p114",
@@ -3760,7 +5229,20 @@
         "Nature",
         "Seasons",
         "Trees"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 178,
+        "ratio": "134:89",
+        "format": "JPEG",
+        "bytes": 49636
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Winter",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p115",
@@ -3792,7 +5274,20 @@
         "Seasons",
         "Snow",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 209,
+        "ratio": "268:209",
+        "format": "JPEG",
+        "bytes": 29319
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Winter",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p116",
@@ -3824,7 +5319,20 @@
         "Seasons",
         "Snow",
         "Architecture"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 148,
+        "ratio": "67:37",
+        "format": "JPEG",
+        "bytes": 28004
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Winter",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p117",
@@ -3858,7 +5366,20 @@
         "Trees",
         "People",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 267,
+        "ratio": "268:267",
+        "format": "JPEG",
+        "bytes": 49419
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Winter",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p118",
@@ -3890,7 +5411,20 @@
         "Seasons",
         "Snow",
         "People"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 178,
+        "ratio": "134:89",
+        "format": "JPEG",
+        "bytes": 62580
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Winter",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p119",
@@ -3926,7 +5460,20 @@
         "People",
         "Housing",
         "Roads"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 239,
+        "ratio": "268:239",
+        "format": "JPEG",
+        "bytes": 44421
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Winter",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     },
     {
       "id": "p120",
@@ -3956,7 +5503,20 @@
         "Nature",
         "Seasons",
         "Snow"
-      ]
+      ],
+      "imported": {
+        "width": 268,
+        "height": 187,
+        "ratio": "268:187",
+        "format": "JPEG",
+        "bytes": 47029
+      },
+      "provenance": {
+        "provider": "Library of Congress",
+        "collection": "Winter",
+        "origin": "Digitised collection image",
+        "earlierCirculation": "Not documented in the imported record"
+      }
     }
   ],
   "nodes": [
