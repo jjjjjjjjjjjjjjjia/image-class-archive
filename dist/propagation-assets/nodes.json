@@ -3,18 +3,18 @@
   "result": {
     "title": "Image Circulation",
     "uri": "nodes",
-    "uuid": "page://archive-categories",
+    "uuid": "page://archive-keywords",
     "children": [
       {
-        "title": "Visual Mutation",
-        "uri": "nodes/visual-mutation",
-        "uuid": "page://archive-visual-mutation",
-        "summary": "Image circulation category",
+        "title": "Blur",
+        "uri": "nodes/visual-mutation/blur",
+        "uuid": "page://keyword-visual-mutation-blur",
+        "summary": "Visual Mutation",
         "role": "",
         "email": "",
         "telephone": "",
         "overview": "",
-        "description": "<dl class=\"keyword-library\" aria-label=\"Category and keyword library\"><div class=\"keyword-pair\"><dt>Visual Mutation</dt><dd>Blur, Fading, Grain, Noise, Defocus, Pixelation, Colour shift, Exposure, Compression, Afterimages</dd></div></dl>",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Visual Mutation</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/visual-mutation/blur\" href=\"#nodes/visual-mutation/blur\">Blur</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/fading\" href=\"#nodes/visual-mutation/fading\">Fading</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/grain\" href=\"#nodes/visual-mutation/grain\">Grain</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/noise\" href=\"#nodes/visual-mutation/noise\">Noise</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/defocus\" href=\"#nodes/visual-mutation/defocus\">Defocus</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/pixelation\" href=\"#nodes/visual-mutation/pixelation\">Pixelation</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/colour-shift\" href=\"#nodes/visual-mutation/colour-shift\">Colour shift</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/exposure\" href=\"#nodes/visual-mutation/exposure\">Exposure</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/compression\" href=\"#nodes/visual-mutation/compression\">Compression</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/afterimages\" href=\"#nodes/visual-mutation/afterimages\">Afterimages</a></div></section>",
         "extendedDescription": "",
         "originDate": "2026-11-24",
         "endDate": "",
@@ -32,24 +32,309 @@
         "footnotes": [],
         "connectedNodes": [
           {
-            "foreignkey": "page://archive-spatial-reconfiguration"
-          },
-          {
-            "foreignkey": "page://archive-context-migration"
+            "foreignkey": "page://keyword-visual-mutation-fading"
           }
         ],
         "children": []
       },
       {
-        "title": "Spatial Reconfiguration",
-        "uri": "nodes/spatial-reconfiguration",
-        "uuid": "page://archive-spatial-reconfiguration",
-        "summary": "Image circulation category",
+        "title": "Fading",
+        "uri": "nodes/visual-mutation/fading",
+        "uuid": "page://keyword-visual-mutation-fading",
+        "summary": "Visual Mutation",
         "role": "",
         "email": "",
         "telephone": "",
         "overview": "",
-        "description": "<dl class=\"keyword-library\" aria-label=\"Category and keyword library\"><div class=\"keyword-pair\"><dt>Spatial Reconfiguration</dt><dd>Cropping, Occlusion, Negative space, Background replacement, Local enlargement, Mirroring, Movement, Collage, Layering</dd></div></dl>",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Visual Mutation</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/visual-mutation/blur\" href=\"#nodes/visual-mutation/blur\">Blur</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/fading\" href=\"#nodes/visual-mutation/fading\">Fading</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/grain\" href=\"#nodes/visual-mutation/grain\">Grain</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/noise\" href=\"#nodes/visual-mutation/noise\">Noise</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/defocus\" href=\"#nodes/visual-mutation/defocus\">Defocus</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/pixelation\" href=\"#nodes/visual-mutation/pixelation\">Pixelation</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/colour-shift\" href=\"#nodes/visual-mutation/colour-shift\">Colour shift</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/exposure\" href=\"#nodes/visual-mutation/exposure\">Exposure</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/compression\" href=\"#nodes/visual-mutation/compression\">Compression</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/afterimages\" href=\"#nodes/visual-mutation/afterimages\">Afterimages</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "initiative",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-visual-mutation-grain"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Grain",
+        "uri": "nodes/visual-mutation/grain",
+        "uuid": "page://keyword-visual-mutation-grain",
+        "summary": "Visual Mutation",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Visual Mutation</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/visual-mutation/blur\" href=\"#nodes/visual-mutation/blur\">Blur</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/fading\" href=\"#nodes/visual-mutation/fading\">Fading</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/grain\" href=\"#nodes/visual-mutation/grain\">Grain</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/noise\" href=\"#nodes/visual-mutation/noise\">Noise</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/defocus\" href=\"#nodes/visual-mutation/defocus\">Defocus</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/pixelation\" href=\"#nodes/visual-mutation/pixelation\">Pixelation</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/colour-shift\" href=\"#nodes/visual-mutation/colour-shift\">Colour shift</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/exposure\" href=\"#nodes/visual-mutation/exposure\">Exposure</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/compression\" href=\"#nodes/visual-mutation/compression\">Compression</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/afterimages\" href=\"#nodes/visual-mutation/afterimages\">Afterimages</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "initiative",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-visual-mutation-noise"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Noise",
+        "uri": "nodes/visual-mutation/noise",
+        "uuid": "page://keyword-visual-mutation-noise",
+        "summary": "Visual Mutation",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Visual Mutation</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/visual-mutation/blur\" href=\"#nodes/visual-mutation/blur\">Blur</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/fading\" href=\"#nodes/visual-mutation/fading\">Fading</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/grain\" href=\"#nodes/visual-mutation/grain\">Grain</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/noise\" href=\"#nodes/visual-mutation/noise\">Noise</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/defocus\" href=\"#nodes/visual-mutation/defocus\">Defocus</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/pixelation\" href=\"#nodes/visual-mutation/pixelation\">Pixelation</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/colour-shift\" href=\"#nodes/visual-mutation/colour-shift\">Colour shift</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/exposure\" href=\"#nodes/visual-mutation/exposure\">Exposure</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/compression\" href=\"#nodes/visual-mutation/compression\">Compression</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/afterimages\" href=\"#nodes/visual-mutation/afterimages\">Afterimages</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "initiative",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-visual-mutation-defocus"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Defocus",
+        "uri": "nodes/visual-mutation/defocus",
+        "uuid": "page://keyword-visual-mutation-defocus",
+        "summary": "Visual Mutation",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Visual Mutation</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/visual-mutation/blur\" href=\"#nodes/visual-mutation/blur\">Blur</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/fading\" href=\"#nodes/visual-mutation/fading\">Fading</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/grain\" href=\"#nodes/visual-mutation/grain\">Grain</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/noise\" href=\"#nodes/visual-mutation/noise\">Noise</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/defocus\" href=\"#nodes/visual-mutation/defocus\">Defocus</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/pixelation\" href=\"#nodes/visual-mutation/pixelation\">Pixelation</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/colour-shift\" href=\"#nodes/visual-mutation/colour-shift\">Colour shift</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/exposure\" href=\"#nodes/visual-mutation/exposure\">Exposure</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/compression\" href=\"#nodes/visual-mutation/compression\">Compression</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/afterimages\" href=\"#nodes/visual-mutation/afterimages\">Afterimages</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "initiative",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-visual-mutation-pixelation"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Pixelation",
+        "uri": "nodes/visual-mutation/pixelation",
+        "uuid": "page://keyword-visual-mutation-pixelation",
+        "summary": "Visual Mutation",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Visual Mutation</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/visual-mutation/blur\" href=\"#nodes/visual-mutation/blur\">Blur</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/fading\" href=\"#nodes/visual-mutation/fading\">Fading</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/grain\" href=\"#nodes/visual-mutation/grain\">Grain</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/noise\" href=\"#nodes/visual-mutation/noise\">Noise</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/defocus\" href=\"#nodes/visual-mutation/defocus\">Defocus</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/pixelation\" href=\"#nodes/visual-mutation/pixelation\">Pixelation</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/colour-shift\" href=\"#nodes/visual-mutation/colour-shift\">Colour shift</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/exposure\" href=\"#nodes/visual-mutation/exposure\">Exposure</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/compression\" href=\"#nodes/visual-mutation/compression\">Compression</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/afterimages\" href=\"#nodes/visual-mutation/afterimages\">Afterimages</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "initiative",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-visual-mutation-colour-shift"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Colour shift",
+        "uri": "nodes/visual-mutation/colour-shift",
+        "uuid": "page://keyword-visual-mutation-colour-shift",
+        "summary": "Visual Mutation",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Visual Mutation</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/visual-mutation/blur\" href=\"#nodes/visual-mutation/blur\">Blur</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/fading\" href=\"#nodes/visual-mutation/fading\">Fading</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/grain\" href=\"#nodes/visual-mutation/grain\">Grain</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/noise\" href=\"#nodes/visual-mutation/noise\">Noise</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/defocus\" href=\"#nodes/visual-mutation/defocus\">Defocus</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/pixelation\" href=\"#nodes/visual-mutation/pixelation\">Pixelation</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/colour-shift\" href=\"#nodes/visual-mutation/colour-shift\">Colour shift</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/exposure\" href=\"#nodes/visual-mutation/exposure\">Exposure</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/compression\" href=\"#nodes/visual-mutation/compression\">Compression</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/afterimages\" href=\"#nodes/visual-mutation/afterimages\">Afterimages</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "initiative",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-visual-mutation-exposure"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Exposure",
+        "uri": "nodes/visual-mutation/exposure",
+        "uuid": "page://keyword-visual-mutation-exposure",
+        "summary": "Visual Mutation",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Visual Mutation</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/visual-mutation/blur\" href=\"#nodes/visual-mutation/blur\">Blur</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/fading\" href=\"#nodes/visual-mutation/fading\">Fading</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/grain\" href=\"#nodes/visual-mutation/grain\">Grain</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/noise\" href=\"#nodes/visual-mutation/noise\">Noise</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/defocus\" href=\"#nodes/visual-mutation/defocus\">Defocus</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/pixelation\" href=\"#nodes/visual-mutation/pixelation\">Pixelation</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/colour-shift\" href=\"#nodes/visual-mutation/colour-shift\">Colour shift</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/exposure\" href=\"#nodes/visual-mutation/exposure\">Exposure</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/compression\" href=\"#nodes/visual-mutation/compression\">Compression</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/afterimages\" href=\"#nodes/visual-mutation/afterimages\">Afterimages</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "initiative",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-visual-mutation-compression"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Compression",
+        "uri": "nodes/visual-mutation/compression",
+        "uuid": "page://keyword-visual-mutation-compression",
+        "summary": "Visual Mutation",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Visual Mutation</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/visual-mutation/blur\" href=\"#nodes/visual-mutation/blur\">Blur</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/fading\" href=\"#nodes/visual-mutation/fading\">Fading</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/grain\" href=\"#nodes/visual-mutation/grain\">Grain</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/noise\" href=\"#nodes/visual-mutation/noise\">Noise</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/defocus\" href=\"#nodes/visual-mutation/defocus\">Defocus</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/pixelation\" href=\"#nodes/visual-mutation/pixelation\">Pixelation</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/colour-shift\" href=\"#nodes/visual-mutation/colour-shift\">Colour shift</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/exposure\" href=\"#nodes/visual-mutation/exposure\">Exposure</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/compression\" href=\"#nodes/visual-mutation/compression\">Compression</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/afterimages\" href=\"#nodes/visual-mutation/afterimages\">Afterimages</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "initiative",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-visual-mutation-afterimages"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Afterimages",
+        "uri": "nodes/visual-mutation/afterimages",
+        "uuid": "page://keyword-visual-mutation-afterimages",
+        "summary": "Visual Mutation",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Visual Mutation</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/visual-mutation/blur\" href=\"#nodes/visual-mutation/blur\">Blur</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/fading\" href=\"#nodes/visual-mutation/fading\">Fading</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/grain\" href=\"#nodes/visual-mutation/grain\">Grain</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/noise\" href=\"#nodes/visual-mutation/noise\">Noise</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/defocus\" href=\"#nodes/visual-mutation/defocus\">Defocus</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/pixelation\" href=\"#nodes/visual-mutation/pixelation\">Pixelation</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/colour-shift\" href=\"#nodes/visual-mutation/colour-shift\">Colour shift</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/exposure\" href=\"#nodes/visual-mutation/exposure\">Exposure</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/compression\" href=\"#nodes/visual-mutation/compression\">Compression</a><a class=\"index-link\" data-uri=\"nodes/visual-mutation/afterimages\" href=\"#nodes/visual-mutation/afterimages\">Afterimages</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "initiative",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-visual-mutation-blur"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Cropping",
+        "uri": "nodes/spatial-reconfiguration/cropping",
+        "uuid": "page://keyword-spatial-reconfiguration-cropping",
+        "summary": "Spatial Reconfiguration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Spatial Reconfiguration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/cropping\" href=\"#nodes/spatial-reconfiguration/cropping\">Cropping</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/occlusion\" href=\"#nodes/spatial-reconfiguration/occlusion\">Occlusion</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/negative-space\" href=\"#nodes/spatial-reconfiguration/negative-space\">Negative space</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/background-replacement\" href=\"#nodes/spatial-reconfiguration/background-replacement\">Background replacement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/local-enlargement\" href=\"#nodes/spatial-reconfiguration/local-enlargement\">Local enlargement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/mirroring\" href=\"#nodes/spatial-reconfiguration/mirroring\">Mirroring</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/movement\" href=\"#nodes/spatial-reconfiguration/movement\">Movement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/collage\" href=\"#nodes/spatial-reconfiguration/collage\">Collage</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/layering\" href=\"#nodes/spatial-reconfiguration/layering\">Layering</a></div></section>",
         "extendedDescription": "",
         "originDate": "2026-11-24",
         "endDate": "",
@@ -67,24 +352,277 @@
         "footnotes": [],
         "connectedNodes": [
           {
-            "foreignkey": "page://archive-temporal-traces"
-          },
-          {
-            "foreignkey": "page://archive-visual-mutation"
+            "foreignkey": "page://keyword-spatial-reconfiguration-occlusion"
           }
         ],
         "children": []
       },
       {
-        "title": "Temporal Traces",
-        "uri": "nodes/temporal-traces",
-        "uuid": "page://archive-temporal-traces",
-        "summary": "Image circulation category",
+        "title": "Occlusion",
+        "uri": "nodes/spatial-reconfiguration/occlusion",
+        "uuid": "page://keyword-spatial-reconfiguration-occlusion",
+        "summary": "Spatial Reconfiguration",
         "role": "",
         "email": "",
         "telephone": "",
         "overview": "",
-        "description": "<dl class=\"keyword-library\" aria-label=\"Category and keyword library\"><div class=\"keyword-pair\"><dt>Temporal Traces</dt><dd>Ageing, Wear, Retro aesthetics, Forgetting, Remnants, Repetition, Disappearance, Freezing, Reappearance</dd></div></dl>",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Spatial Reconfiguration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/cropping\" href=\"#nodes/spatial-reconfiguration/cropping\">Cropping</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/occlusion\" href=\"#nodes/spatial-reconfiguration/occlusion\">Occlusion</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/negative-space\" href=\"#nodes/spatial-reconfiguration/negative-space\">Negative space</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/background-replacement\" href=\"#nodes/spatial-reconfiguration/background-replacement\">Background replacement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/local-enlargement\" href=\"#nodes/spatial-reconfiguration/local-enlargement\">Local enlargement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/mirroring\" href=\"#nodes/spatial-reconfiguration/mirroring\">Mirroring</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/movement\" href=\"#nodes/spatial-reconfiguration/movement\">Movement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/collage\" href=\"#nodes/spatial-reconfiguration/collage\">Collage</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/layering\" href=\"#nodes/spatial-reconfiguration/layering\">Layering</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "research",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-spatial-reconfiguration-negative-space"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Negative space",
+        "uri": "nodes/spatial-reconfiguration/negative-space",
+        "uuid": "page://keyword-spatial-reconfiguration-negative-space",
+        "summary": "Spatial Reconfiguration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Spatial Reconfiguration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/cropping\" href=\"#nodes/spatial-reconfiguration/cropping\">Cropping</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/occlusion\" href=\"#nodes/spatial-reconfiguration/occlusion\">Occlusion</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/negative-space\" href=\"#nodes/spatial-reconfiguration/negative-space\">Negative space</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/background-replacement\" href=\"#nodes/spatial-reconfiguration/background-replacement\">Background replacement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/local-enlargement\" href=\"#nodes/spatial-reconfiguration/local-enlargement\">Local enlargement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/mirroring\" href=\"#nodes/spatial-reconfiguration/mirroring\">Mirroring</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/movement\" href=\"#nodes/spatial-reconfiguration/movement\">Movement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/collage\" href=\"#nodes/spatial-reconfiguration/collage\">Collage</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/layering\" href=\"#nodes/spatial-reconfiguration/layering\">Layering</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "research",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-spatial-reconfiguration-background-replacement"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Background replacement",
+        "uri": "nodes/spatial-reconfiguration/background-replacement",
+        "uuid": "page://keyword-spatial-reconfiguration-background-replacement",
+        "summary": "Spatial Reconfiguration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Spatial Reconfiguration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/cropping\" href=\"#nodes/spatial-reconfiguration/cropping\">Cropping</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/occlusion\" href=\"#nodes/spatial-reconfiguration/occlusion\">Occlusion</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/negative-space\" href=\"#nodes/spatial-reconfiguration/negative-space\">Negative space</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/background-replacement\" href=\"#nodes/spatial-reconfiguration/background-replacement\">Background replacement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/local-enlargement\" href=\"#nodes/spatial-reconfiguration/local-enlargement\">Local enlargement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/mirroring\" href=\"#nodes/spatial-reconfiguration/mirroring\">Mirroring</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/movement\" href=\"#nodes/spatial-reconfiguration/movement\">Movement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/collage\" href=\"#nodes/spatial-reconfiguration/collage\">Collage</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/layering\" href=\"#nodes/spatial-reconfiguration/layering\">Layering</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "research",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-spatial-reconfiguration-local-enlargement"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Local enlargement",
+        "uri": "nodes/spatial-reconfiguration/local-enlargement",
+        "uuid": "page://keyword-spatial-reconfiguration-local-enlargement",
+        "summary": "Spatial Reconfiguration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Spatial Reconfiguration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/cropping\" href=\"#nodes/spatial-reconfiguration/cropping\">Cropping</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/occlusion\" href=\"#nodes/spatial-reconfiguration/occlusion\">Occlusion</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/negative-space\" href=\"#nodes/spatial-reconfiguration/negative-space\">Negative space</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/background-replacement\" href=\"#nodes/spatial-reconfiguration/background-replacement\">Background replacement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/local-enlargement\" href=\"#nodes/spatial-reconfiguration/local-enlargement\">Local enlargement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/mirroring\" href=\"#nodes/spatial-reconfiguration/mirroring\">Mirroring</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/movement\" href=\"#nodes/spatial-reconfiguration/movement\">Movement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/collage\" href=\"#nodes/spatial-reconfiguration/collage\">Collage</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/layering\" href=\"#nodes/spatial-reconfiguration/layering\">Layering</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "research",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-spatial-reconfiguration-mirroring"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Mirroring",
+        "uri": "nodes/spatial-reconfiguration/mirroring",
+        "uuid": "page://keyword-spatial-reconfiguration-mirroring",
+        "summary": "Spatial Reconfiguration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Spatial Reconfiguration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/cropping\" href=\"#nodes/spatial-reconfiguration/cropping\">Cropping</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/occlusion\" href=\"#nodes/spatial-reconfiguration/occlusion\">Occlusion</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/negative-space\" href=\"#nodes/spatial-reconfiguration/negative-space\">Negative space</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/background-replacement\" href=\"#nodes/spatial-reconfiguration/background-replacement\">Background replacement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/local-enlargement\" href=\"#nodes/spatial-reconfiguration/local-enlargement\">Local enlargement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/mirroring\" href=\"#nodes/spatial-reconfiguration/mirroring\">Mirroring</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/movement\" href=\"#nodes/spatial-reconfiguration/movement\">Movement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/collage\" href=\"#nodes/spatial-reconfiguration/collage\">Collage</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/layering\" href=\"#nodes/spatial-reconfiguration/layering\">Layering</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "research",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-spatial-reconfiguration-movement"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Movement",
+        "uri": "nodes/spatial-reconfiguration/movement",
+        "uuid": "page://keyword-spatial-reconfiguration-movement",
+        "summary": "Spatial Reconfiguration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Spatial Reconfiguration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/cropping\" href=\"#nodes/spatial-reconfiguration/cropping\">Cropping</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/occlusion\" href=\"#nodes/spatial-reconfiguration/occlusion\">Occlusion</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/negative-space\" href=\"#nodes/spatial-reconfiguration/negative-space\">Negative space</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/background-replacement\" href=\"#nodes/spatial-reconfiguration/background-replacement\">Background replacement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/local-enlargement\" href=\"#nodes/spatial-reconfiguration/local-enlargement\">Local enlargement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/mirroring\" href=\"#nodes/spatial-reconfiguration/mirroring\">Mirroring</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/movement\" href=\"#nodes/spatial-reconfiguration/movement\">Movement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/collage\" href=\"#nodes/spatial-reconfiguration/collage\">Collage</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/layering\" href=\"#nodes/spatial-reconfiguration/layering\">Layering</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "research",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-spatial-reconfiguration-collage"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Collage",
+        "uri": "nodes/spatial-reconfiguration/collage",
+        "uuid": "page://keyword-spatial-reconfiguration-collage",
+        "summary": "Spatial Reconfiguration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Spatial Reconfiguration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/cropping\" href=\"#nodes/spatial-reconfiguration/cropping\">Cropping</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/occlusion\" href=\"#nodes/spatial-reconfiguration/occlusion\">Occlusion</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/negative-space\" href=\"#nodes/spatial-reconfiguration/negative-space\">Negative space</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/background-replacement\" href=\"#nodes/spatial-reconfiguration/background-replacement\">Background replacement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/local-enlargement\" href=\"#nodes/spatial-reconfiguration/local-enlargement\">Local enlargement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/mirroring\" href=\"#nodes/spatial-reconfiguration/mirroring\">Mirroring</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/movement\" href=\"#nodes/spatial-reconfiguration/movement\">Movement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/collage\" href=\"#nodes/spatial-reconfiguration/collage\">Collage</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/layering\" href=\"#nodes/spatial-reconfiguration/layering\">Layering</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "research",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-spatial-reconfiguration-layering"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Layering",
+        "uri": "nodes/spatial-reconfiguration/layering",
+        "uuid": "page://keyword-spatial-reconfiguration-layering",
+        "summary": "Spatial Reconfiguration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Spatial Reconfiguration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/cropping\" href=\"#nodes/spatial-reconfiguration/cropping\">Cropping</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/occlusion\" href=\"#nodes/spatial-reconfiguration/occlusion\">Occlusion</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/negative-space\" href=\"#nodes/spatial-reconfiguration/negative-space\">Negative space</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/background-replacement\" href=\"#nodes/spatial-reconfiguration/background-replacement\">Background replacement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/local-enlargement\" href=\"#nodes/spatial-reconfiguration/local-enlargement\">Local enlargement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/mirroring\" href=\"#nodes/spatial-reconfiguration/mirroring\">Mirroring</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/movement\" href=\"#nodes/spatial-reconfiguration/movement\">Movement</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/collage\" href=\"#nodes/spatial-reconfiguration/collage\">Collage</a><a class=\"index-link\" data-uri=\"nodes/spatial-reconfiguration/layering\" href=\"#nodes/spatial-reconfiguration/layering\">Layering</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "research",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-spatial-reconfiguration-cropping"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Ageing",
+        "uri": "nodes/temporal-traces/ageing",
+        "uuid": "page://keyword-temporal-traces-ageing",
+        "summary": "Temporal Traces",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Temporal Traces</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/temporal-traces/ageing\" href=\"#nodes/temporal-traces/ageing\">Ageing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/wear\" href=\"#nodes/temporal-traces/wear\">Wear</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/retro-aesthetics\" href=\"#nodes/temporal-traces/retro-aesthetics\">Retro aesthetics</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/forgetting\" href=\"#nodes/temporal-traces/forgetting\">Forgetting</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/remnants\" href=\"#nodes/temporal-traces/remnants\">Remnants</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/repetition\" href=\"#nodes/temporal-traces/repetition\">Repetition</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/disappearance\" href=\"#nodes/temporal-traces/disappearance\">Disappearance</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/freezing\" href=\"#nodes/temporal-traces/freezing\">Freezing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/reappearance\" href=\"#nodes/temporal-traces/reappearance\">Reappearance</a></div></section>",
         "extendedDescription": "",
         "originDate": "2026-11-24",
         "endDate": "",
@@ -102,24 +640,277 @@
         "footnotes": [],
         "connectedNodes": [
           {
-            "foreignkey": "page://archive-emotional-intervention"
-          },
-          {
-            "foreignkey": "page://archive-spatial-reconfiguration"
+            "foreignkey": "page://keyword-temporal-traces-wear"
           }
         ],
         "children": []
       },
       {
-        "title": "Emotional Intervention",
-        "uri": "nodes/emotional-intervention",
-        "uuid": "page://archive-emotional-intervention",
-        "summary": "Image circulation category",
+        "title": "Wear",
+        "uri": "nodes/temporal-traces/wear",
+        "uuid": "page://keyword-temporal-traces-wear",
+        "summary": "Temporal Traces",
         "role": "",
         "email": "",
         "telephone": "",
         "overview": "",
-        "description": "<dl class=\"keyword-library\" aria-label=\"Category and keyword library\"><div class=\"keyword-pair\"><dt>Emotional Intervention</dt><dd>Loneliness, Oppression, Warmth, Alienation, Nostalgia, Absurdity, Anxiety, Calm, Hope</dd></div></dl>",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Temporal Traces</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/temporal-traces/ageing\" href=\"#nodes/temporal-traces/ageing\">Ageing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/wear\" href=\"#nodes/temporal-traces/wear\">Wear</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/retro-aesthetics\" href=\"#nodes/temporal-traces/retro-aesthetics\">Retro aesthetics</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/forgetting\" href=\"#nodes/temporal-traces/forgetting\">Forgetting</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/remnants\" href=\"#nodes/temporal-traces/remnants\">Remnants</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/repetition\" href=\"#nodes/temporal-traces/repetition\">Repetition</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/disappearance\" href=\"#nodes/temporal-traces/disappearance\">Disappearance</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/freezing\" href=\"#nodes/temporal-traces/freezing\">Freezing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/reappearance\" href=\"#nodes/temporal-traces/reappearance\">Reappearance</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "artifact",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-temporal-traces-retro-aesthetics"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Retro aesthetics",
+        "uri": "nodes/temporal-traces/retro-aesthetics",
+        "uuid": "page://keyword-temporal-traces-retro-aesthetics",
+        "summary": "Temporal Traces",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Temporal Traces</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/temporal-traces/ageing\" href=\"#nodes/temporal-traces/ageing\">Ageing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/wear\" href=\"#nodes/temporal-traces/wear\">Wear</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/retro-aesthetics\" href=\"#nodes/temporal-traces/retro-aesthetics\">Retro aesthetics</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/forgetting\" href=\"#nodes/temporal-traces/forgetting\">Forgetting</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/remnants\" href=\"#nodes/temporal-traces/remnants\">Remnants</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/repetition\" href=\"#nodes/temporal-traces/repetition\">Repetition</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/disappearance\" href=\"#nodes/temporal-traces/disappearance\">Disappearance</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/freezing\" href=\"#nodes/temporal-traces/freezing\">Freezing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/reappearance\" href=\"#nodes/temporal-traces/reappearance\">Reappearance</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "artifact",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-temporal-traces-forgetting"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Forgetting",
+        "uri": "nodes/temporal-traces/forgetting",
+        "uuid": "page://keyword-temporal-traces-forgetting",
+        "summary": "Temporal Traces",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Temporal Traces</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/temporal-traces/ageing\" href=\"#nodes/temporal-traces/ageing\">Ageing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/wear\" href=\"#nodes/temporal-traces/wear\">Wear</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/retro-aesthetics\" href=\"#nodes/temporal-traces/retro-aesthetics\">Retro aesthetics</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/forgetting\" href=\"#nodes/temporal-traces/forgetting\">Forgetting</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/remnants\" href=\"#nodes/temporal-traces/remnants\">Remnants</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/repetition\" href=\"#nodes/temporal-traces/repetition\">Repetition</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/disappearance\" href=\"#nodes/temporal-traces/disappearance\">Disappearance</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/freezing\" href=\"#nodes/temporal-traces/freezing\">Freezing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/reappearance\" href=\"#nodes/temporal-traces/reappearance\">Reappearance</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "artifact",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-temporal-traces-remnants"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Remnants",
+        "uri": "nodes/temporal-traces/remnants",
+        "uuid": "page://keyword-temporal-traces-remnants",
+        "summary": "Temporal Traces",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Temporal Traces</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/temporal-traces/ageing\" href=\"#nodes/temporal-traces/ageing\">Ageing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/wear\" href=\"#nodes/temporal-traces/wear\">Wear</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/retro-aesthetics\" href=\"#nodes/temporal-traces/retro-aesthetics\">Retro aesthetics</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/forgetting\" href=\"#nodes/temporal-traces/forgetting\">Forgetting</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/remnants\" href=\"#nodes/temporal-traces/remnants\">Remnants</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/repetition\" href=\"#nodes/temporal-traces/repetition\">Repetition</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/disappearance\" href=\"#nodes/temporal-traces/disappearance\">Disappearance</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/freezing\" href=\"#nodes/temporal-traces/freezing\">Freezing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/reappearance\" href=\"#nodes/temporal-traces/reappearance\">Reappearance</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "artifact",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-temporal-traces-repetition"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Repetition",
+        "uri": "nodes/temporal-traces/repetition",
+        "uuid": "page://keyword-temporal-traces-repetition",
+        "summary": "Temporal Traces",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Temporal Traces</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/temporal-traces/ageing\" href=\"#nodes/temporal-traces/ageing\">Ageing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/wear\" href=\"#nodes/temporal-traces/wear\">Wear</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/retro-aesthetics\" href=\"#nodes/temporal-traces/retro-aesthetics\">Retro aesthetics</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/forgetting\" href=\"#nodes/temporal-traces/forgetting\">Forgetting</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/remnants\" href=\"#nodes/temporal-traces/remnants\">Remnants</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/repetition\" href=\"#nodes/temporal-traces/repetition\">Repetition</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/disappearance\" href=\"#nodes/temporal-traces/disappearance\">Disappearance</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/freezing\" href=\"#nodes/temporal-traces/freezing\">Freezing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/reappearance\" href=\"#nodes/temporal-traces/reappearance\">Reappearance</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "artifact",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-temporal-traces-disappearance"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Disappearance",
+        "uri": "nodes/temporal-traces/disappearance",
+        "uuid": "page://keyword-temporal-traces-disappearance",
+        "summary": "Temporal Traces",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Temporal Traces</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/temporal-traces/ageing\" href=\"#nodes/temporal-traces/ageing\">Ageing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/wear\" href=\"#nodes/temporal-traces/wear\">Wear</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/retro-aesthetics\" href=\"#nodes/temporal-traces/retro-aesthetics\">Retro aesthetics</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/forgetting\" href=\"#nodes/temporal-traces/forgetting\">Forgetting</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/remnants\" href=\"#nodes/temporal-traces/remnants\">Remnants</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/repetition\" href=\"#nodes/temporal-traces/repetition\">Repetition</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/disappearance\" href=\"#nodes/temporal-traces/disappearance\">Disappearance</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/freezing\" href=\"#nodes/temporal-traces/freezing\">Freezing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/reappearance\" href=\"#nodes/temporal-traces/reappearance\">Reappearance</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "artifact",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-temporal-traces-freezing"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Freezing",
+        "uri": "nodes/temporal-traces/freezing",
+        "uuid": "page://keyword-temporal-traces-freezing",
+        "summary": "Temporal Traces",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Temporal Traces</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/temporal-traces/ageing\" href=\"#nodes/temporal-traces/ageing\">Ageing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/wear\" href=\"#nodes/temporal-traces/wear\">Wear</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/retro-aesthetics\" href=\"#nodes/temporal-traces/retro-aesthetics\">Retro aesthetics</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/forgetting\" href=\"#nodes/temporal-traces/forgetting\">Forgetting</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/remnants\" href=\"#nodes/temporal-traces/remnants\">Remnants</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/repetition\" href=\"#nodes/temporal-traces/repetition\">Repetition</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/disappearance\" href=\"#nodes/temporal-traces/disappearance\">Disappearance</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/freezing\" href=\"#nodes/temporal-traces/freezing\">Freezing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/reappearance\" href=\"#nodes/temporal-traces/reappearance\">Reappearance</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "artifact",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-temporal-traces-reappearance"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Reappearance",
+        "uri": "nodes/temporal-traces/reappearance",
+        "uuid": "page://keyword-temporal-traces-reappearance",
+        "summary": "Temporal Traces",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Temporal Traces</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/temporal-traces/ageing\" href=\"#nodes/temporal-traces/ageing\">Ageing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/wear\" href=\"#nodes/temporal-traces/wear\">Wear</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/retro-aesthetics\" href=\"#nodes/temporal-traces/retro-aesthetics\">Retro aesthetics</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/forgetting\" href=\"#nodes/temporal-traces/forgetting\">Forgetting</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/remnants\" href=\"#nodes/temporal-traces/remnants\">Remnants</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/repetition\" href=\"#nodes/temporal-traces/repetition\">Repetition</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/disappearance\" href=\"#nodes/temporal-traces/disappearance\">Disappearance</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/freezing\" href=\"#nodes/temporal-traces/freezing\">Freezing</a><a class=\"index-link\" data-uri=\"nodes/temporal-traces/reappearance\" href=\"#nodes/temporal-traces/reappearance\">Reappearance</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "artifact",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-temporal-traces-ageing"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Loneliness",
+        "uri": "nodes/emotional-intervention/loneliness",
+        "uuid": "page://keyword-emotional-intervention-loneliness",
+        "summary": "Emotional Intervention",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Emotional Intervention</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/loneliness\" href=\"#nodes/emotional-intervention/loneliness\">Loneliness</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/oppression\" href=\"#nodes/emotional-intervention/oppression\">Oppression</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/warmth\" href=\"#nodes/emotional-intervention/warmth\">Warmth</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/alienation\" href=\"#nodes/emotional-intervention/alienation\">Alienation</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/nostalgia\" href=\"#nodes/emotional-intervention/nostalgia\">Nostalgia</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/absurdity\" href=\"#nodes/emotional-intervention/absurdity\">Absurdity</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/anxiety\" href=\"#nodes/emotional-intervention/anxiety\">Anxiety</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/calm\" href=\"#nodes/emotional-intervention/calm\">Calm</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/hope\" href=\"#nodes/emotional-intervention/hope\">Hope</a></div></section>",
         "extendedDescription": "",
         "originDate": "2026-11-24",
         "endDate": "",
@@ -137,24 +928,277 @@
         "footnotes": [],
         "connectedNodes": [
           {
-            "foreignkey": "page://archive-information-editing"
-          },
-          {
-            "foreignkey": "page://archive-temporal-traces"
+            "foreignkey": "page://keyword-emotional-intervention-oppression"
           }
         ],
         "children": []
       },
       {
-        "title": "Information Addition & Removal",
-        "uri": "nodes/information-editing",
-        "uuid": "page://archive-information-editing",
-        "summary": "Image circulation category",
+        "title": "Oppression",
+        "uri": "nodes/emotional-intervention/oppression",
+        "uuid": "page://keyword-emotional-intervention-oppression",
+        "summary": "Emotional Intervention",
         "role": "",
         "email": "",
         "telephone": "",
         "overview": "",
-        "description": "<dl class=\"keyword-library\" aria-label=\"Category and keyword library\"><div class=\"keyword-pair\"><dt>Information Addition & Removal</dt><dd>Annotation, Handwriting, Titles, Watermarks, Deletion, Covering, Concealment, Symbols, Supplementation, Anonymisation</dd></div></dl>",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Emotional Intervention</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/loneliness\" href=\"#nodes/emotional-intervention/loneliness\">Loneliness</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/oppression\" href=\"#nodes/emotional-intervention/oppression\">Oppression</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/warmth\" href=\"#nodes/emotional-intervention/warmth\">Warmth</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/alienation\" href=\"#nodes/emotional-intervention/alienation\">Alienation</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/nostalgia\" href=\"#nodes/emotional-intervention/nostalgia\">Nostalgia</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/absurdity\" href=\"#nodes/emotional-intervention/absurdity\">Absurdity</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/anxiety\" href=\"#nodes/emotional-intervention/anxiety\">Anxiety</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/calm\" href=\"#nodes/emotional-intervention/calm\">Calm</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/hope\" href=\"#nodes/emotional-intervention/hope\">Hope</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "path",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-emotional-intervention-warmth"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Warmth",
+        "uri": "nodes/emotional-intervention/warmth",
+        "uuid": "page://keyword-emotional-intervention-warmth",
+        "summary": "Emotional Intervention",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Emotional Intervention</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/loneliness\" href=\"#nodes/emotional-intervention/loneliness\">Loneliness</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/oppression\" href=\"#nodes/emotional-intervention/oppression\">Oppression</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/warmth\" href=\"#nodes/emotional-intervention/warmth\">Warmth</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/alienation\" href=\"#nodes/emotional-intervention/alienation\">Alienation</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/nostalgia\" href=\"#nodes/emotional-intervention/nostalgia\">Nostalgia</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/absurdity\" href=\"#nodes/emotional-intervention/absurdity\">Absurdity</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/anxiety\" href=\"#nodes/emotional-intervention/anxiety\">Anxiety</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/calm\" href=\"#nodes/emotional-intervention/calm\">Calm</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/hope\" href=\"#nodes/emotional-intervention/hope\">Hope</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "path",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-emotional-intervention-alienation"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Alienation",
+        "uri": "nodes/emotional-intervention/alienation",
+        "uuid": "page://keyword-emotional-intervention-alienation",
+        "summary": "Emotional Intervention",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Emotional Intervention</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/loneliness\" href=\"#nodes/emotional-intervention/loneliness\">Loneliness</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/oppression\" href=\"#nodes/emotional-intervention/oppression\">Oppression</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/warmth\" href=\"#nodes/emotional-intervention/warmth\">Warmth</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/alienation\" href=\"#nodes/emotional-intervention/alienation\">Alienation</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/nostalgia\" href=\"#nodes/emotional-intervention/nostalgia\">Nostalgia</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/absurdity\" href=\"#nodes/emotional-intervention/absurdity\">Absurdity</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/anxiety\" href=\"#nodes/emotional-intervention/anxiety\">Anxiety</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/calm\" href=\"#nodes/emotional-intervention/calm\">Calm</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/hope\" href=\"#nodes/emotional-intervention/hope\">Hope</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "path",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-emotional-intervention-nostalgia"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Nostalgia",
+        "uri": "nodes/emotional-intervention/nostalgia",
+        "uuid": "page://keyword-emotional-intervention-nostalgia",
+        "summary": "Emotional Intervention",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Emotional Intervention</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/loneliness\" href=\"#nodes/emotional-intervention/loneliness\">Loneliness</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/oppression\" href=\"#nodes/emotional-intervention/oppression\">Oppression</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/warmth\" href=\"#nodes/emotional-intervention/warmth\">Warmth</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/alienation\" href=\"#nodes/emotional-intervention/alienation\">Alienation</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/nostalgia\" href=\"#nodes/emotional-intervention/nostalgia\">Nostalgia</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/absurdity\" href=\"#nodes/emotional-intervention/absurdity\">Absurdity</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/anxiety\" href=\"#nodes/emotional-intervention/anxiety\">Anxiety</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/calm\" href=\"#nodes/emotional-intervention/calm\">Calm</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/hope\" href=\"#nodes/emotional-intervention/hope\">Hope</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "path",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-emotional-intervention-absurdity"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Absurdity",
+        "uri": "nodes/emotional-intervention/absurdity",
+        "uuid": "page://keyword-emotional-intervention-absurdity",
+        "summary": "Emotional Intervention",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Emotional Intervention</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/loneliness\" href=\"#nodes/emotional-intervention/loneliness\">Loneliness</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/oppression\" href=\"#nodes/emotional-intervention/oppression\">Oppression</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/warmth\" href=\"#nodes/emotional-intervention/warmth\">Warmth</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/alienation\" href=\"#nodes/emotional-intervention/alienation\">Alienation</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/nostalgia\" href=\"#nodes/emotional-intervention/nostalgia\">Nostalgia</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/absurdity\" href=\"#nodes/emotional-intervention/absurdity\">Absurdity</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/anxiety\" href=\"#nodes/emotional-intervention/anxiety\">Anxiety</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/calm\" href=\"#nodes/emotional-intervention/calm\">Calm</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/hope\" href=\"#nodes/emotional-intervention/hope\">Hope</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "path",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-emotional-intervention-anxiety"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Anxiety",
+        "uri": "nodes/emotional-intervention/anxiety",
+        "uuid": "page://keyword-emotional-intervention-anxiety",
+        "summary": "Emotional Intervention",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Emotional Intervention</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/loneliness\" href=\"#nodes/emotional-intervention/loneliness\">Loneliness</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/oppression\" href=\"#nodes/emotional-intervention/oppression\">Oppression</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/warmth\" href=\"#nodes/emotional-intervention/warmth\">Warmth</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/alienation\" href=\"#nodes/emotional-intervention/alienation\">Alienation</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/nostalgia\" href=\"#nodes/emotional-intervention/nostalgia\">Nostalgia</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/absurdity\" href=\"#nodes/emotional-intervention/absurdity\">Absurdity</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/anxiety\" href=\"#nodes/emotional-intervention/anxiety\">Anxiety</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/calm\" href=\"#nodes/emotional-intervention/calm\">Calm</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/hope\" href=\"#nodes/emotional-intervention/hope\">Hope</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "path",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-emotional-intervention-calm"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Calm",
+        "uri": "nodes/emotional-intervention/calm",
+        "uuid": "page://keyword-emotional-intervention-calm",
+        "summary": "Emotional Intervention",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Emotional Intervention</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/loneliness\" href=\"#nodes/emotional-intervention/loneliness\">Loneliness</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/oppression\" href=\"#nodes/emotional-intervention/oppression\">Oppression</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/warmth\" href=\"#nodes/emotional-intervention/warmth\">Warmth</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/alienation\" href=\"#nodes/emotional-intervention/alienation\">Alienation</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/nostalgia\" href=\"#nodes/emotional-intervention/nostalgia\">Nostalgia</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/absurdity\" href=\"#nodes/emotional-intervention/absurdity\">Absurdity</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/anxiety\" href=\"#nodes/emotional-intervention/anxiety\">Anxiety</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/calm\" href=\"#nodes/emotional-intervention/calm\">Calm</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/hope\" href=\"#nodes/emotional-intervention/hope\">Hope</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "path",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-emotional-intervention-hope"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Hope",
+        "uri": "nodes/emotional-intervention/hope",
+        "uuid": "page://keyword-emotional-intervention-hope",
+        "summary": "Emotional Intervention",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Emotional Intervention</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/loneliness\" href=\"#nodes/emotional-intervention/loneliness\">Loneliness</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/oppression\" href=\"#nodes/emotional-intervention/oppression\">Oppression</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/warmth\" href=\"#nodes/emotional-intervention/warmth\">Warmth</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/alienation\" href=\"#nodes/emotional-intervention/alienation\">Alienation</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/nostalgia\" href=\"#nodes/emotional-intervention/nostalgia\">Nostalgia</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/absurdity\" href=\"#nodes/emotional-intervention/absurdity\">Absurdity</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/anxiety\" href=\"#nodes/emotional-intervention/anxiety\">Anxiety</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/calm\" href=\"#nodes/emotional-intervention/calm\">Calm</a><a class=\"index-link\" data-uri=\"nodes/emotional-intervention/hope\" href=\"#nodes/emotional-intervention/hope\">Hope</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "path",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-emotional-intervention-loneliness"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Annotation",
+        "uri": "nodes/information-editing/annotation",
+        "uuid": "page://keyword-information-editing-annotation",
+        "summary": "Information Addition & Removal",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Information Addition & Removal</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/information-editing/annotation\" href=\"#nodes/information-editing/annotation\">Annotation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/handwriting\" href=\"#nodes/information-editing/handwriting\">Handwriting</a><a class=\"index-link\" data-uri=\"nodes/information-editing/titles\" href=\"#nodes/information-editing/titles\">Titles</a><a class=\"index-link\" data-uri=\"nodes/information-editing/watermarks\" href=\"#nodes/information-editing/watermarks\">Watermarks</a><a class=\"index-link\" data-uri=\"nodes/information-editing/deletion\" href=\"#nodes/information-editing/deletion\">Deletion</a><a class=\"index-link\" data-uri=\"nodes/information-editing/covering\" href=\"#nodes/information-editing/covering\">Covering</a><a class=\"index-link\" data-uri=\"nodes/information-editing/concealment\" href=\"#nodes/information-editing/concealment\">Concealment</a><a class=\"index-link\" data-uri=\"nodes/information-editing/symbols\" href=\"#nodes/information-editing/symbols\">Symbols</a><a class=\"index-link\" data-uri=\"nodes/information-editing/supplementation\" href=\"#nodes/information-editing/supplementation\">Supplementation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/anonymisation\" href=\"#nodes/information-editing/anonymisation\">Anonymisation</a></div></section>",
         "extendedDescription": "",
         "originDate": "2026-11-24",
         "endDate": "",
@@ -172,24 +1216,309 @@
         "footnotes": [],
         "connectedNodes": [
           {
-            "foreignkey": "page://archive-context-migration"
-          },
-          {
-            "foreignkey": "page://archive-emotional-intervention"
+            "foreignkey": "page://keyword-information-editing-handwriting"
           }
         ],
         "children": []
       },
       {
-        "title": "Context Migration",
-        "uri": "nodes/context-migration",
-        "uuid": "page://archive-context-migration",
-        "summary": "Image circulation category",
+        "title": "Handwriting",
+        "uri": "nodes/information-editing/handwriting",
+        "uuid": "page://keyword-information-editing-handwriting",
+        "summary": "Information Addition & Removal",
         "role": "",
         "email": "",
         "telephone": "",
         "overview": "",
-        "description": "<dl class=\"keyword-library\" aria-label=\"Category and keyword library\"><div class=\"keyword-pair\"><dt>Context Migration</dt><dd>Personalisation, Public sharing, Archiving, Commercialisation, Virtualisation, News framing, Commemoration, Everyday integration</dd></div></dl>",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Information Addition & Removal</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/information-editing/annotation\" href=\"#nodes/information-editing/annotation\">Annotation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/handwriting\" href=\"#nodes/information-editing/handwriting\">Handwriting</a><a class=\"index-link\" data-uri=\"nodes/information-editing/titles\" href=\"#nodes/information-editing/titles\">Titles</a><a class=\"index-link\" data-uri=\"nodes/information-editing/watermarks\" href=\"#nodes/information-editing/watermarks\">Watermarks</a><a class=\"index-link\" data-uri=\"nodes/information-editing/deletion\" href=\"#nodes/information-editing/deletion\">Deletion</a><a class=\"index-link\" data-uri=\"nodes/information-editing/covering\" href=\"#nodes/information-editing/covering\">Covering</a><a class=\"index-link\" data-uri=\"nodes/information-editing/concealment\" href=\"#nodes/information-editing/concealment\">Concealment</a><a class=\"index-link\" data-uri=\"nodes/information-editing/symbols\" href=\"#nodes/information-editing/symbols\">Symbols</a><a class=\"index-link\" data-uri=\"nodes/information-editing/supplementation\" href=\"#nodes/information-editing/supplementation\">Supplementation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/anonymisation\" href=\"#nodes/information-editing/anonymisation\">Anonymisation</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "editing",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-information-editing-titles"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Titles",
+        "uri": "nodes/information-editing/titles",
+        "uuid": "page://keyword-information-editing-titles",
+        "summary": "Information Addition & Removal",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Information Addition & Removal</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/information-editing/annotation\" href=\"#nodes/information-editing/annotation\">Annotation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/handwriting\" href=\"#nodes/information-editing/handwriting\">Handwriting</a><a class=\"index-link\" data-uri=\"nodes/information-editing/titles\" href=\"#nodes/information-editing/titles\">Titles</a><a class=\"index-link\" data-uri=\"nodes/information-editing/watermarks\" href=\"#nodes/information-editing/watermarks\">Watermarks</a><a class=\"index-link\" data-uri=\"nodes/information-editing/deletion\" href=\"#nodes/information-editing/deletion\">Deletion</a><a class=\"index-link\" data-uri=\"nodes/information-editing/covering\" href=\"#nodes/information-editing/covering\">Covering</a><a class=\"index-link\" data-uri=\"nodes/information-editing/concealment\" href=\"#nodes/information-editing/concealment\">Concealment</a><a class=\"index-link\" data-uri=\"nodes/information-editing/symbols\" href=\"#nodes/information-editing/symbols\">Symbols</a><a class=\"index-link\" data-uri=\"nodes/information-editing/supplementation\" href=\"#nodes/information-editing/supplementation\">Supplementation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/anonymisation\" href=\"#nodes/information-editing/anonymisation\">Anonymisation</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "editing",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-information-editing-watermarks"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Watermarks",
+        "uri": "nodes/information-editing/watermarks",
+        "uuid": "page://keyword-information-editing-watermarks",
+        "summary": "Information Addition & Removal",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Information Addition & Removal</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/information-editing/annotation\" href=\"#nodes/information-editing/annotation\">Annotation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/handwriting\" href=\"#nodes/information-editing/handwriting\">Handwriting</a><a class=\"index-link\" data-uri=\"nodes/information-editing/titles\" href=\"#nodes/information-editing/titles\">Titles</a><a class=\"index-link\" data-uri=\"nodes/information-editing/watermarks\" href=\"#nodes/information-editing/watermarks\">Watermarks</a><a class=\"index-link\" data-uri=\"nodes/information-editing/deletion\" href=\"#nodes/information-editing/deletion\">Deletion</a><a class=\"index-link\" data-uri=\"nodes/information-editing/covering\" href=\"#nodes/information-editing/covering\">Covering</a><a class=\"index-link\" data-uri=\"nodes/information-editing/concealment\" href=\"#nodes/information-editing/concealment\">Concealment</a><a class=\"index-link\" data-uri=\"nodes/information-editing/symbols\" href=\"#nodes/information-editing/symbols\">Symbols</a><a class=\"index-link\" data-uri=\"nodes/information-editing/supplementation\" href=\"#nodes/information-editing/supplementation\">Supplementation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/anonymisation\" href=\"#nodes/information-editing/anonymisation\">Anonymisation</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "editing",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-information-editing-deletion"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Deletion",
+        "uri": "nodes/information-editing/deletion",
+        "uuid": "page://keyword-information-editing-deletion",
+        "summary": "Information Addition & Removal",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Information Addition & Removal</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/information-editing/annotation\" href=\"#nodes/information-editing/annotation\">Annotation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/handwriting\" href=\"#nodes/information-editing/handwriting\">Handwriting</a><a class=\"index-link\" data-uri=\"nodes/information-editing/titles\" href=\"#nodes/information-editing/titles\">Titles</a><a class=\"index-link\" data-uri=\"nodes/information-editing/watermarks\" href=\"#nodes/information-editing/watermarks\">Watermarks</a><a class=\"index-link\" data-uri=\"nodes/information-editing/deletion\" href=\"#nodes/information-editing/deletion\">Deletion</a><a class=\"index-link\" data-uri=\"nodes/information-editing/covering\" href=\"#nodes/information-editing/covering\">Covering</a><a class=\"index-link\" data-uri=\"nodes/information-editing/concealment\" href=\"#nodes/information-editing/concealment\">Concealment</a><a class=\"index-link\" data-uri=\"nodes/information-editing/symbols\" href=\"#nodes/information-editing/symbols\">Symbols</a><a class=\"index-link\" data-uri=\"nodes/information-editing/supplementation\" href=\"#nodes/information-editing/supplementation\">Supplementation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/anonymisation\" href=\"#nodes/information-editing/anonymisation\">Anonymisation</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "editing",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-information-editing-covering"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Covering",
+        "uri": "nodes/information-editing/covering",
+        "uuid": "page://keyword-information-editing-covering",
+        "summary": "Information Addition & Removal",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Information Addition & Removal</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/information-editing/annotation\" href=\"#nodes/information-editing/annotation\">Annotation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/handwriting\" href=\"#nodes/information-editing/handwriting\">Handwriting</a><a class=\"index-link\" data-uri=\"nodes/information-editing/titles\" href=\"#nodes/information-editing/titles\">Titles</a><a class=\"index-link\" data-uri=\"nodes/information-editing/watermarks\" href=\"#nodes/information-editing/watermarks\">Watermarks</a><a class=\"index-link\" data-uri=\"nodes/information-editing/deletion\" href=\"#nodes/information-editing/deletion\">Deletion</a><a class=\"index-link\" data-uri=\"nodes/information-editing/covering\" href=\"#nodes/information-editing/covering\">Covering</a><a class=\"index-link\" data-uri=\"nodes/information-editing/concealment\" href=\"#nodes/information-editing/concealment\">Concealment</a><a class=\"index-link\" data-uri=\"nodes/information-editing/symbols\" href=\"#nodes/information-editing/symbols\">Symbols</a><a class=\"index-link\" data-uri=\"nodes/information-editing/supplementation\" href=\"#nodes/information-editing/supplementation\">Supplementation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/anonymisation\" href=\"#nodes/information-editing/anonymisation\">Anonymisation</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "editing",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-information-editing-concealment"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Concealment",
+        "uri": "nodes/information-editing/concealment",
+        "uuid": "page://keyword-information-editing-concealment",
+        "summary": "Information Addition & Removal",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Information Addition & Removal</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/information-editing/annotation\" href=\"#nodes/information-editing/annotation\">Annotation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/handwriting\" href=\"#nodes/information-editing/handwriting\">Handwriting</a><a class=\"index-link\" data-uri=\"nodes/information-editing/titles\" href=\"#nodes/information-editing/titles\">Titles</a><a class=\"index-link\" data-uri=\"nodes/information-editing/watermarks\" href=\"#nodes/information-editing/watermarks\">Watermarks</a><a class=\"index-link\" data-uri=\"nodes/information-editing/deletion\" href=\"#nodes/information-editing/deletion\">Deletion</a><a class=\"index-link\" data-uri=\"nodes/information-editing/covering\" href=\"#nodes/information-editing/covering\">Covering</a><a class=\"index-link\" data-uri=\"nodes/information-editing/concealment\" href=\"#nodes/information-editing/concealment\">Concealment</a><a class=\"index-link\" data-uri=\"nodes/information-editing/symbols\" href=\"#nodes/information-editing/symbols\">Symbols</a><a class=\"index-link\" data-uri=\"nodes/information-editing/supplementation\" href=\"#nodes/information-editing/supplementation\">Supplementation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/anonymisation\" href=\"#nodes/information-editing/anonymisation\">Anonymisation</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "editing",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-information-editing-symbols"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Symbols",
+        "uri": "nodes/information-editing/symbols",
+        "uuid": "page://keyword-information-editing-symbols",
+        "summary": "Information Addition & Removal",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Information Addition & Removal</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/information-editing/annotation\" href=\"#nodes/information-editing/annotation\">Annotation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/handwriting\" href=\"#nodes/information-editing/handwriting\">Handwriting</a><a class=\"index-link\" data-uri=\"nodes/information-editing/titles\" href=\"#nodes/information-editing/titles\">Titles</a><a class=\"index-link\" data-uri=\"nodes/information-editing/watermarks\" href=\"#nodes/information-editing/watermarks\">Watermarks</a><a class=\"index-link\" data-uri=\"nodes/information-editing/deletion\" href=\"#nodes/information-editing/deletion\">Deletion</a><a class=\"index-link\" data-uri=\"nodes/information-editing/covering\" href=\"#nodes/information-editing/covering\">Covering</a><a class=\"index-link\" data-uri=\"nodes/information-editing/concealment\" href=\"#nodes/information-editing/concealment\">Concealment</a><a class=\"index-link\" data-uri=\"nodes/information-editing/symbols\" href=\"#nodes/information-editing/symbols\">Symbols</a><a class=\"index-link\" data-uri=\"nodes/information-editing/supplementation\" href=\"#nodes/information-editing/supplementation\">Supplementation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/anonymisation\" href=\"#nodes/information-editing/anonymisation\">Anonymisation</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "editing",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-information-editing-supplementation"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Supplementation",
+        "uri": "nodes/information-editing/supplementation",
+        "uuid": "page://keyword-information-editing-supplementation",
+        "summary": "Information Addition & Removal",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Information Addition & Removal</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/information-editing/annotation\" href=\"#nodes/information-editing/annotation\">Annotation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/handwriting\" href=\"#nodes/information-editing/handwriting\">Handwriting</a><a class=\"index-link\" data-uri=\"nodes/information-editing/titles\" href=\"#nodes/information-editing/titles\">Titles</a><a class=\"index-link\" data-uri=\"nodes/information-editing/watermarks\" href=\"#nodes/information-editing/watermarks\">Watermarks</a><a class=\"index-link\" data-uri=\"nodes/information-editing/deletion\" href=\"#nodes/information-editing/deletion\">Deletion</a><a class=\"index-link\" data-uri=\"nodes/information-editing/covering\" href=\"#nodes/information-editing/covering\">Covering</a><a class=\"index-link\" data-uri=\"nodes/information-editing/concealment\" href=\"#nodes/information-editing/concealment\">Concealment</a><a class=\"index-link\" data-uri=\"nodes/information-editing/symbols\" href=\"#nodes/information-editing/symbols\">Symbols</a><a class=\"index-link\" data-uri=\"nodes/information-editing/supplementation\" href=\"#nodes/information-editing/supplementation\">Supplementation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/anonymisation\" href=\"#nodes/information-editing/anonymisation\">Anonymisation</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "editing",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-information-editing-anonymisation"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Anonymisation",
+        "uri": "nodes/information-editing/anonymisation",
+        "uuid": "page://keyword-information-editing-anonymisation",
+        "summary": "Information Addition & Removal",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Information Addition & Removal</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/information-editing/annotation\" href=\"#nodes/information-editing/annotation\">Annotation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/handwriting\" href=\"#nodes/information-editing/handwriting\">Handwriting</a><a class=\"index-link\" data-uri=\"nodes/information-editing/titles\" href=\"#nodes/information-editing/titles\">Titles</a><a class=\"index-link\" data-uri=\"nodes/information-editing/watermarks\" href=\"#nodes/information-editing/watermarks\">Watermarks</a><a class=\"index-link\" data-uri=\"nodes/information-editing/deletion\" href=\"#nodes/information-editing/deletion\">Deletion</a><a class=\"index-link\" data-uri=\"nodes/information-editing/covering\" href=\"#nodes/information-editing/covering\">Covering</a><a class=\"index-link\" data-uri=\"nodes/information-editing/concealment\" href=\"#nodes/information-editing/concealment\">Concealment</a><a class=\"index-link\" data-uri=\"nodes/information-editing/symbols\" href=\"#nodes/information-editing/symbols\">Symbols</a><a class=\"index-link\" data-uri=\"nodes/information-editing/supplementation\" href=\"#nodes/information-editing/supplementation\">Supplementation</a><a class=\"index-link\" data-uri=\"nodes/information-editing/anonymisation\" href=\"#nodes/information-editing/anonymisation\">Anonymisation</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "editing",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-information-editing-annotation"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Personalisation",
+        "uri": "nodes/context-migration/personalisation",
+        "uuid": "page://keyword-context-migration-personalisation",
+        "summary": "Context Migration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Context Migration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/context-migration/personalisation\" href=\"#nodes/context-migration/personalisation\">Personalisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/public-sharing\" href=\"#nodes/context-migration/public-sharing\">Public sharing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/archiving\" href=\"#nodes/context-migration/archiving\">Archiving</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commercialisation\" href=\"#nodes/context-migration/commercialisation\">Commercialisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/virtualisation\" href=\"#nodes/context-migration/virtualisation\">Virtualisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/news-framing\" href=\"#nodes/context-migration/news-framing\">News framing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commemoration\" href=\"#nodes/context-migration/commemoration\">Commemoration</a><a class=\"index-link\" data-uri=\"nodes/context-migration/everyday-integration\" href=\"#nodes/context-migration/everyday-integration\">Everyday integration</a></div></section>",
         "extendedDescription": "",
         "originDate": "2026-11-24",
         "endDate": "",
@@ -207,10 +1536,231 @@
         "footnotes": [],
         "connectedNodes": [
           {
-            "foreignkey": "page://archive-visual-mutation"
-          },
+            "foreignkey": "page://keyword-context-migration-public-sharing"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Public sharing",
+        "uri": "nodes/context-migration/public-sharing",
+        "uuid": "page://keyword-context-migration-public-sharing",
+        "summary": "Context Migration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Context Migration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/context-migration/personalisation\" href=\"#nodes/context-migration/personalisation\">Personalisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/public-sharing\" href=\"#nodes/context-migration/public-sharing\">Public sharing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/archiving\" href=\"#nodes/context-migration/archiving\">Archiving</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commercialisation\" href=\"#nodes/context-migration/commercialisation\">Commercialisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/virtualisation\" href=\"#nodes/context-migration/virtualisation\">Virtualisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/news-framing\" href=\"#nodes/context-migration/news-framing\">News framing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commemoration\" href=\"#nodes/context-migration/commemoration\">Commemoration</a><a class=\"index-link\" data-uri=\"nodes/context-migration/everyday-integration\" href=\"#nodes/context-migration/everyday-integration\">Everyday integration</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "context",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
           {
-            "foreignkey": "page://archive-information-editing"
+            "foreignkey": "page://keyword-context-migration-archiving"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Archiving",
+        "uri": "nodes/context-migration/archiving",
+        "uuid": "page://keyword-context-migration-archiving",
+        "summary": "Context Migration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Context Migration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/context-migration/personalisation\" href=\"#nodes/context-migration/personalisation\">Personalisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/public-sharing\" href=\"#nodes/context-migration/public-sharing\">Public sharing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/archiving\" href=\"#nodes/context-migration/archiving\">Archiving</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commercialisation\" href=\"#nodes/context-migration/commercialisation\">Commercialisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/virtualisation\" href=\"#nodes/context-migration/virtualisation\">Virtualisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/news-framing\" href=\"#nodes/context-migration/news-framing\">News framing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commemoration\" href=\"#nodes/context-migration/commemoration\">Commemoration</a><a class=\"index-link\" data-uri=\"nodes/context-migration/everyday-integration\" href=\"#nodes/context-migration/everyday-integration\">Everyday integration</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "context",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-context-migration-commercialisation"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Commercialisation",
+        "uri": "nodes/context-migration/commercialisation",
+        "uuid": "page://keyword-context-migration-commercialisation",
+        "summary": "Context Migration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Context Migration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/context-migration/personalisation\" href=\"#nodes/context-migration/personalisation\">Personalisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/public-sharing\" href=\"#nodes/context-migration/public-sharing\">Public sharing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/archiving\" href=\"#nodes/context-migration/archiving\">Archiving</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commercialisation\" href=\"#nodes/context-migration/commercialisation\">Commercialisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/virtualisation\" href=\"#nodes/context-migration/virtualisation\">Virtualisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/news-framing\" href=\"#nodes/context-migration/news-framing\">News framing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commemoration\" href=\"#nodes/context-migration/commemoration\">Commemoration</a><a class=\"index-link\" data-uri=\"nodes/context-migration/everyday-integration\" href=\"#nodes/context-migration/everyday-integration\">Everyday integration</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "context",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-context-migration-virtualisation"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Virtualisation",
+        "uri": "nodes/context-migration/virtualisation",
+        "uuid": "page://keyword-context-migration-virtualisation",
+        "summary": "Context Migration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Context Migration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/context-migration/personalisation\" href=\"#nodes/context-migration/personalisation\">Personalisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/public-sharing\" href=\"#nodes/context-migration/public-sharing\">Public sharing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/archiving\" href=\"#nodes/context-migration/archiving\">Archiving</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commercialisation\" href=\"#nodes/context-migration/commercialisation\">Commercialisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/virtualisation\" href=\"#nodes/context-migration/virtualisation\">Virtualisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/news-framing\" href=\"#nodes/context-migration/news-framing\">News framing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commemoration\" href=\"#nodes/context-migration/commemoration\">Commemoration</a><a class=\"index-link\" data-uri=\"nodes/context-migration/everyday-integration\" href=\"#nodes/context-migration/everyday-integration\">Everyday integration</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "context",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-context-migration-news-framing"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "News framing",
+        "uri": "nodes/context-migration/news-framing",
+        "uuid": "page://keyword-context-migration-news-framing",
+        "summary": "Context Migration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Context Migration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/context-migration/personalisation\" href=\"#nodes/context-migration/personalisation\">Personalisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/public-sharing\" href=\"#nodes/context-migration/public-sharing\">Public sharing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/archiving\" href=\"#nodes/context-migration/archiving\">Archiving</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commercialisation\" href=\"#nodes/context-migration/commercialisation\">Commercialisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/virtualisation\" href=\"#nodes/context-migration/virtualisation\">Virtualisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/news-framing\" href=\"#nodes/context-migration/news-framing\">News framing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commemoration\" href=\"#nodes/context-migration/commemoration\">Commemoration</a><a class=\"index-link\" data-uri=\"nodes/context-migration/everyday-integration\" href=\"#nodes/context-migration/everyday-integration\">Everyday integration</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "context",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-context-migration-commemoration"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Commemoration",
+        "uri": "nodes/context-migration/commemoration",
+        "uuid": "page://keyword-context-migration-commemoration",
+        "summary": "Context Migration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Context Migration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/context-migration/personalisation\" href=\"#nodes/context-migration/personalisation\">Personalisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/public-sharing\" href=\"#nodes/context-migration/public-sharing\">Public sharing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/archiving\" href=\"#nodes/context-migration/archiving\">Archiving</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commercialisation\" href=\"#nodes/context-migration/commercialisation\">Commercialisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/virtualisation\" href=\"#nodes/context-migration/virtualisation\">Virtualisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/news-framing\" href=\"#nodes/context-migration/news-framing\">News framing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commemoration\" href=\"#nodes/context-migration/commemoration\">Commemoration</a><a class=\"index-link\" data-uri=\"nodes/context-migration/everyday-integration\" href=\"#nodes/context-migration/everyday-integration\">Everyday integration</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "context",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-context-migration-everyday-integration"
+          }
+        ],
+        "children": []
+      },
+      {
+        "title": "Everyday integration",
+        "uri": "nodes/context-migration/everyday-integration",
+        "uuid": "page://keyword-context-migration-everyday-integration",
+        "summary": "Context Migration",
+        "role": "",
+        "email": "",
+        "telephone": "",
+        "overview": "",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Context Migration</h3><div class=\"keyword-terms\"><a class=\"index-link\" data-uri=\"nodes/context-migration/personalisation\" href=\"#nodes/context-migration/personalisation\">Personalisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/public-sharing\" href=\"#nodes/context-migration/public-sharing\">Public sharing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/archiving\" href=\"#nodes/context-migration/archiving\">Archiving</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commercialisation\" href=\"#nodes/context-migration/commercialisation\">Commercialisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/virtualisation\" href=\"#nodes/context-migration/virtualisation\">Virtualisation</a><a class=\"index-link\" data-uri=\"nodes/context-migration/news-framing\" href=\"#nodes/context-migration/news-framing\">News framing</a><a class=\"index-link\" data-uri=\"nodes/context-migration/commemoration\" href=\"#nodes/context-migration/commemoration\">Commemoration</a><a class=\"index-link\" data-uri=\"nodes/context-migration/everyday-integration\" href=\"#nodes/context-migration/everyday-integration\">Everyday integration</a></div></section>",
+        "extendedDescription": "",
+        "originDate": "2026-11-24",
+        "endDate": "",
+        "expirationDate": "",
+        "lastUpdated": "2026-11-24",
+        "isFeatured": "true",
+        "isHighlighted": "false",
+        "isSecondary": "false",
+        "media": [],
+        "type": "context",
+        "externalLinks": [],
+        "metadata": [],
+        "education": [],
+        "recognition": [],
+        "footnotes": [],
+        "connectedNodes": [
+          {
+            "foreignkey": "page://keyword-context-migration-personalisation"
           }
         ],
         "children": []
