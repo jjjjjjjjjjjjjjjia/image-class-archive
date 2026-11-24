@@ -56,7 +56,7 @@ if (context) {
   toggle.hidden = false;
   toggle.addEventListener("click", () => {
     const paused = dial.classList.toggle("is-paused");
-    toggle.textContent = paused ? "继续动画" : "暂停动画";
+    toggle.textContent = paused ? "Resume animation" : "Pause animation";
   });
 }
 
