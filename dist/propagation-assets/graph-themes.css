@@ -1,0 +1,87 @@
+html[data-graph-theme] {
+  color-scheme: dark;
+  --graph-bg: #151515;
+  --graph-panel: #202020;
+  --graph-text: #ededeb;
+  --graph-muted: #bcb9b1;
+  --graph-border: #51504b;
+  --graph-line: #bd995f;
+  --graph-keyword: #f0d298;
+}
+html[data-graph-theme="ivory"] {
+  --graph-bg: #141414;
+  --graph-line: #aaa9a4;
+  --graph-keyword: #f2f1eb;
+}
+html[data-graph-theme="amber"] {
+  --graph-bg: #15130f;
+  --graph-panel: #211d16;
+  --graph-text: #efdfc4;
+  --graph-muted: #c5b596;
+  --graph-border: #5e5341;
+  --graph-line: #d3a760;
+  --graph-keyword: #f5d59a;
+}
+html[data-graph-theme], [data-graph-theme] body.archive-graph,
+[data-graph-theme] .archive-graph .map-container {
+  background: var(--graph-bg) !important;
+  color: var(--graph-text);
+}
+[data-graph-theme] .map-lines .link,
+[data-graph-theme] .path-draft path { stroke: var(--graph-line) !important; }
+[data-graph-theme="mixed"] .node-label h2 { color: var(--graph-text) !important; }
+[data-graph-theme]:not([data-graph-theme="mixed"]) .node-label h2,
+[data-graph-theme] .keyword-terms,
+[data-graph-theme] .explored-word { color: var(--graph-keyword) !important; }
+[data-graph-theme] .node-label h3 { color: var(--graph-muted) !important; }
+[data-graph-theme] .node-inner:not(.node-type-home),
+[data-graph-theme] .tab-icon:not(.icon-home) { filter: invert(1) !important; }
+[data-graph-theme] .home-node .node-inner { filter: none !important; }
+[data-graph-theme] .node:focus-visible { outline-color: var(--graph-keyword); }
+[data-graph-theme] :is(.archive-return,.part-navigation,.photo-switcher,.page-container,.header-content,
+ .main-content,.main-content-inner,.page-content,.page-index,.tab-content,.path-toolbar,.path-port,
+ .path-chooser,.image-info-panel,.graph-theme-picker,.keyword-banner) {
+  background: var(--graph-panel) !important;
+  color: var(--graph-text) !important;
+  border-color: var(--graph-border) !important;
+}
+[data-graph-theme] :is(.tab-title,.page-titles,.page-main-title,.path-choices h3,.image-info-top,.image-info-body h3) {
+  color: var(--graph-text) !important;
+}
+[data-graph-theme] :is(.photo-local-note,.image-info-body p,.activity-list time,.relation-legend p,.relation-controls p,.path-chooser>p) {
+  color: var(--graph-muted) !important;
+}
+[data-graph-theme] :is(.photo-switcher,.path-toolbar,.path-chooser,.image-info-panel,.graph-theme-picker) :is(button,input,select,textarea,a) {
+  color: var(--graph-text) !important;
+  background: var(--graph-panel) !important;
+  border-color: var(--graph-border) !important;
+}
+[data-graph-theme] :is(.path-chooser,.image-info-panel) button:hover { outline: 1px solid var(--graph-keyword); }
+[data-graph-theme] :is(.relation-legend,.image-info-top,.image-info-body h3,.activity-list li,.current-keyword,.tab-titles) {
+  border-color: var(--graph-border) !important;
+}
+[data-graph-theme] .legend-line { border-color: var(--graph-line); }
+[data-graph-theme] .image-info-body>img { background: var(--graph-bg); }
+[data-graph-theme] .path-port:focus-visible { outline-color: var(--graph-keyword); }
+.graph-theme-picker {
+  position: fixed;
+  left: 87px;
+  top: max(12px, env(safe-area-inset-top));
+  z-index: 1090;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 7px;
+  color: #242421;
+  background: #f4f4ee;
+  border: 1px solid #c7c7bd;
+  border-radius: 4px;
+  font: 11px/1.4 Arial,sans-serif;
+}
+.graph-theme-picker select {
+  font: inherit;
+  padding: 4px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #aaa;
+}
