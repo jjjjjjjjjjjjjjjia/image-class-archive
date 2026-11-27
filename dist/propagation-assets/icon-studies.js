@@ -62,7 +62,7 @@
       const url = 'url("data:image/svg+xml,'+encodeURIComponent(art(icon, selected))+'")';
       return '.archive-graph '+node+' .node-inner,.archive-graph .tab-icon.icon-'+id+
         '{background:'+url+' center / contain no-repeat !important;filter:none !important;opacity:1 !important}';
-    }).join('\n')+'\n.archive-graph .node .node-inner{width:24px;height:24px}.archive-graph .home-node .node-inner::before{display:none}.archive-graph .tab-icon{width:16px;height:16px}';
+    }).join('\n')+'\n.archive-graph .node .node-inner{width:24px;height:24px;background-color:var(--graph-bg,#151515) !important}.archive-graph .home-node .node-inner::before{display:none}.archive-graph .tab-icon{width:16px;height:16px}';
     document.head.append(style);
   }
   const studies = document.querySelector('[data-icon-studies]');
