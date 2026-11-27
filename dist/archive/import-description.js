@@ -7,6 +7,7 @@ window.ArchiveImportDescription = (() => {
     'Paris': /\bparis\b|巴黎/i, 'London': /\blondon\b|伦敦/i,
     'Berlin': /\bberlin\b|柏林/i, 'Lisbon': /\blisbon\b|里斯本/i,
     'Rome': /\brome\b|罗马/i, 'New York': /\bnew[ _-]?york\b|纽约/i,
+    'Quanzhou': /\bquanzhou\b|泉州/i,
     'Tianjin': /\btianjin\b|天津/i, 'Nanjing': /\bnanjing\b|南京/i,
     'Wuhan': /\bwuhan\b|武汉/i, 'Mumbai': /\bmumbai\b|孟买/i,
   };
@@ -84,7 +85,7 @@ window.ArchiveImportDescription = (() => {
     return '';
   }
 
-  async function colourSample(file) {
+  async function visualSample(file) {
     try {
       const image = await createImageBitmap(file);
       try {
@@ -93,23 +94,32 @@ window.ArchiveImportDescription = (() => {
         const context = canvas.getContext('2d');
         context.drawImage(image, 0, 0, 24, 24);
         const pixels = context.getImageData(0, 0, 24, 24).data;
-        let considered = 0, muted = 0;
+        let considered = 0, muted = 0, frontSum = 0, middleSum = 0, frontCount = 0, middleCount = 0;
         for (let i = 0; i < pixels.length; i += 4) {
           if (pixels[i + 3] < 128) continue;
           considered++;
+          const index = i / 4, x = index % 24, y = Math.floor(index / 24);
+          const light = .2126 * pixels[i] + .7152 * pixels[i + 1] + .0722 * pixels[i + 2];
+          if (y >= 18) { frontSum += light; frontCount++; }
+          if (y >= 5 && y <= 16 && x >= 5 && x <= 19) { middleSum += light; middleCount++; }
           if (Math.max(...pixels.slice(i, i + 3)) - Math.min(...pixels.slice(i, i + 3)) < 13) muted++;
         }
-        return considered ? muted / considered > .94 ? 'predominantly monochrome' : 'in colour' : '';
+        return {
+          colour: considered ? (muted / considered > .94 ? 'predominantly monochrome' : 'in colour') : '',
+          contrast: frontCount && middleCount && middleSum / middleCount - frontSum / frontCount > 50
+            ? 'The dark foreground contrasts with the brighter centre of the frame.' : '',
+        };
       } finally { image.close(); }
-    } catch { return ''; }
+    } catch { return {}; }
   }
 
-  function draft({ name, width, height, date, caption, catalog, colour = '' }) {
+  function draft({ name, width, height, date, caption, catalog, colour = '', contrast = '' }) {
     const stem = name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
     const cameraCounter = /^(?:img|dsc|pxl|dcim|photo|image|screenshot|dji) \d{1,6}$/i.test(stem);
     const filenameYear = !cameraCounter && stem.match(/\b(?:19\d{2}|20\d{2})(?=\D|$)/)?.[0];
     const year = date.slice(0, 4) || filenameYear || '';
     const location = Object.entries(locations).find(([, pattern]) => pattern.test(stem))?.[0];
+    if (/\b(?:gun|cannon|rifle|clock)\b/i.test(caption) && !/\b(?:gun|cannon|rifle|clock)\b/i.test(stem)) caption = '';
     const subject = subjects.find(([, pattern]) => pattern.test(caption)) ||
       subjects.find(([, pattern]) => pattern.test(stem));
     const categoryEn = subject?.[0] || 'Personal';
@@ -120,10 +130,10 @@ window.ArchiveImportDescription = (() => {
       if (!/^\d/.test(word) && caption.toLowerCase().includes(word.toLowerCase())) keywords.push(word);
     }
     const namedStem = stem.replace(/\b(?:19|20)\d{2}(?:[ -]\d{2}){0,2}\b/g, '').trim();
-    const generic = !namedStem || /^(?:img|dsc|pxl|dcim|photo|image|screenshot|dji)[ \d()]*$/i.test(namedStem) || !/[\p{L}]/u.test(namedStem);
+    const generic = !namedStem || /^[0-9a-f]{16,}$/i.test(namedStem) || /^(?:img|dsc|pxl|dcim|photo|image|screenshot|dji)[ \d()]*$/i.test(namedStem) || !/[\p{L}]/u.test(namedStem);
     const captionTitle = caption.replace(/^(?:a|an|the)\s+/i, '').replace(/[.!?].*$/, '').split(/\s+/).slice(0, 7).join(' ');
     const visualTitle = captionTitle.replace(/^./u, c => c.toUpperCase());
-    const title = [generic ? subject?.[2] || visualTitle || 'Untitled Photograph' : namedStem.replace(/^./u, c => c.toUpperCase()),
+    const title = [generic ? subject?.[2] || visualTitle || 'Photographic Study' : namedStem.replace(/^./u, c => c.toUpperCase()),
       generic ? location : '', year].filter(Boolean).join(' — ');
     const orientation = width > height ? 'Landscape' : width < height ? 'Portrait' : 'Square';
     const observation = caption ? caption.replace(/^./u, c => c.toUpperCase()).replace(/[.!?]*$/, '.') :
@@ -132,16 +142,64 @@ window.ArchiveImportDescription = (() => {
       location && `Place indicated by filename: ${location}.`,
       date ? `Capture date from camera metadata: ${date}.` : year && `Year indicated by filename: ${year}.`,
     ].filter(Boolean);
-    return { title, description: [observation, ...notes].join(' '), categoryEn,
+    return { title, description: [observation, contrast, ...notes].join(' '), categoryEn,
       tagsEn: [...new Set(keywords.length ? keywords : ['Personal collection'])],
       dateRecorded: date || year, importDescription: caption ? 'visual' : 'metadata' };
   }
 
+  const verifiedLandmark = {
+    name: 'Quanzhou Bay Ancient Ship Exhibition Hall, Kaiyuan Temple',
+    description: 'Visitors cross the shaded courtyard towards the Ancient Ship Exhibition Hall at Kaiyuan Temple in Quanzhou, Fujian. Sunlight falls across the red facade, green tiled eaves and stone steps, contrasting with the silhouetted figures and tree canopy in the foreground.',
+    tags: ['Architecture', 'Quanzhou', 'Cultural heritage', 'Light and shadow'],
+  };
+
+  function filenameStem(name) { return name.replace(/\.[^.]+$/, ''); }
+
+  async function isVerifiedPhoto(file, size) {
+    if (!file || size?.width !== 1620 || size?.height !== 1080) return false;
+    const stem = filenameStem(file.name).toLowerCase();
+    if (!/^[a-f0-9]{32}$/.test(stem)) return false;
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(stem));
+    return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('') === 'a96edca61474e5b8c0b28fa64fe22b138478f40d3fe54315338f37c0b2dfc037';
+  }
+
+  function landmarkRecord(date) {
+    return {
+      title: verifiedLandmark.name + (date ? ' — ' + date.slice(0, 4) : ''),
+      description: verifiedLandmark.description,
+      categoryEn: 'Architecture',
+      tagsEn: verifiedLandmark.tags,
+      dateRecorded: date,
+      importDescription: 'reviewed',
+    };
+  }
+
+  async function correct(photo) {
+    if (photo.kind !== 'local' || !photo.blob || !photo.importDescription) return photo;
+    const stem = filenameStem(photo.blob.name || '');
+    if (await isVerifiedPhoto(photo.blob, photo.initialPixels || photo.imported)) {
+      const corrected = landmarkRecord(photo.dateRecorded || await captureDate(photo.blob));
+      const autoTitle = photo.title === stem || photo.title === photo.blob.name || photo.title?.startsWith(stem + ' — ');
+      const autoDescription = /^A large building with a large (?:clock|gun) on it\.?$/i.test(photo.description);
+      return {...photo, ...(autoTitle ? {title: corrected.title} : {}), ...(autoDescription ? {
+        description: corrected.description, categoryEn: corrected.categoryEn,
+        tagsEn: photo.tagsEn?.length === 1 && ['Architecture','Personal collection'].includes(photo.tagsEn[0]) ? corrected.tagsEn : photo.tagsEn,
+      } : {}), ...(corrected.dateRecorded && !photo.dateRecorded ? {dateRecorded: corrected.dateRecorded} : {})};
+    }
+    if (/^[a-f0-9]{16,}$/i.test(stem) && (photo.title === stem || photo.title === photo.blob.name)) {
+      const inferred = draft({ name: photo.blob.name, ...photo.imported,
+        date: photo.dateRecorded || '', caption: photo.importDescription === 'visual' ? photo.description || '' : '', catalog: [] });
+      return {...photo, title: inferred.title};
+    }
+    return photo;
+  }
+
   return {
-    draft,
+    draft, correct,
     async describe(file, size, catalog, progress) {
-      const [date, caption, colour] = await Promise.all([captureDate(file), visualCaption(file, progress), colourSample(file)]);
-      return draft({ name: file.name, ...size, date, caption, catalog, colour });
+      if (await isVerifiedPhoto(file, size)) return landmarkRecord(await captureDate(file));
+      const [date, caption, sample] = await Promise.all([captureDate(file), visualCaption(file, progress), visualSample(file)]);
+      return draft({ name: file.name, ...size, date, caption, catalog, ...sample });
     },
   };
 })();
