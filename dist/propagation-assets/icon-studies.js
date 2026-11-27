@@ -1,0 +1,61 @@
+(() => {
+  const icons = [
+    ['home','Source Image',
+      'M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 5 M16 9h.01',
+      'M2 4h20v16H2V4zm2 2v11l5-5 4 4 3-3 4 4V6H4zm12 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z',
+      'M4 4h7m2 0h7v7m0 2v7h-7m-2 0H4v-7m0-2V4m3 12 4-4 3 3 3-3'],
+    ['initiative','Visual Mutation',
+      'M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+      'M1 12s4.4-7 11-7 11 7 11 7-4.4 7-11 7S1 12 1 12zm7 0a4 4 0 1 0 8 0 4 4 0 0 0-8 0z',
+      'M3 17h5V7H3v10zm7-2h5V5h-5v10zm7 4h4v-8h-4v8z'],
+    ['research','Spatial Reconfiguration',
+      'M6 2v16h16 M2 6h16v16 M9 15l6-6',
+      'M4 2h3v15h15v3H4V2zm-2 2h18v18h-3V7H2V4z',
+      'M3 3h7v7H3z M14 14h7v7h-7z M14 3h7v7 M3 14v7h7 M8 16l8-8'],
+    ['artifact','Temporal Traces',
+      'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l4 2',
+      'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 4h2v5.5l4 2-1 1.8-5-2.5V6z',
+      'M5 4h14M5 20h14 M7 4v3l5 5 5-5V4 M7 20v-3l5-5 5 5v3'],
+    ['path','Emotional Intervention',
+      'M12 20 4.5 13a4.4 4.4 0 0 1 6.4-6l1.1 1.2L13.1 7a4.4 4.4 0 0 1 6.4 6z',
+      'M12 21 3.8 13.2A5.1 5.1 0 0 1 12 7.1a5.1 5.1 0 0 1 8.2 6.1L12 21z',
+      'M2 12h5l2-5 4 10 2-5h7'],
+    ['editing','Information Addition & Removal',
+      'M3 5h18v14H3z M8 8v6m-3-3h6m3 4h5',
+      'M2 4h20v16H2V4zm5 3v3H4v2h3v3h2v-3h3v-2H9V7H7zm7 7v2h6v-2h-6z',
+      'M4 8h8m-4-4v8m5 4h7 M3 20h18'],
+    ['context','Context Migration',
+      'M3 7h15m-4-4 4 4-4 4 M21 17H6m4-4-4 4 4 4',
+      'M2 5h13V2l7 5-7 5V9H2V5zm20 14H9v3l-7-5 7-5v3h13v4z',
+      'M3 5h6v6H3z M15 13h6v6h-6z M12 8h6v3m-5 6H6v-3'],
+  ];
+  const sets = [['outline','01 · Outline'],['solid','02 · Solid'],['diagram','03 · Minimal line']];
+  function art(path, solid) {
+    const paint = solid ? 'fill="#fff" fill-rule="evenodd"' : 'fill="none" stroke="#fff" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path '+paint+' d="'+path+'"/></svg>';
+  }
+  const selected = sets.findIndex(([id])=>new URLSearchParams(location.search).get('icons')===id);
+  if(selected>=0) {
+    const style=document.createElement('style');
+    style.textContent=icons.map(([id,,...paths])=>{
+      const node=id==='home'?'.home-node':'.node-type-'+id;
+      const url='url("data:image/svg+xml,'+encodeURIComponent(art(paths[selected],selected===1))+'")';
+      return '.archive-graph '+node+' .node-inner,.archive-graph .tab-icon.icon-'+id+
+        '{background:'+url+' center / contain no-repeat !important;filter:none !important;opacity:1 !important}';
+    }).join('\n')+'\n.archive-graph .node .node-inner{width:24px;height:24px}.archive-graph .home-node .node-inner::before{display:none}.archive-graph .tab-icon{width:16px;height:16px}';
+    document.head.append(style);
+  }
+  const studies = document.querySelector('[data-icon-studies]');
+  if (!studies) return;
+  for (const [index,[id,name]] of sets.entries()) {
+    const card=document.createElement('section');
+    const heading=document.createElement('h2');heading.textContent=name;card.append(heading);
+    const list=document.createElement('ul');
+    for(const [,label,...paths] of icons) {
+      const row=document.createElement('li');row.insertAdjacentHTML('afterbegin',art(paths[index],index===1));
+      const text=document.createElement('span');text.textContent=label;row.append(text);list.append(row);
+    }
+    const link=document.createElement('a');link.href='index-of-class?icons='+id;link.textContent='Preview on the map ↗';
+    card.append(list,link);studies.append(card);
+  }
+})();

@@ -20,7 +20,7 @@ const galleryGrid = gallery.querySelector('.gallery-grid');
 
 function renderGallery() {
   const entries = [...photos].sort(([left], [right]) => left - right);
-  gallery.querySelector('.gallery-count').textContent = entries.length + ' 张';
+  gallery.querySelector('.gallery-count').textContent = entries.length + ' images';
   gallery.querySelector('.gallery-empty').hidden = entries.length > 0;
   const prints = entries.map(([index, photo]) => {
     const button = document.createElement('button');
@@ -73,7 +73,7 @@ function closeLinkPreview() {
   linkPreview.hidden = true;
   linkPreview.removeAttribute("src");
   previewLink.setAttribute("aria-expanded", "false");
-  previewLink.textContent = "在相框中预览";
+  previewLink.textContent = "Preview in Frame";
 }
 
 previewLink.addEventListener("click", () => {
@@ -81,7 +81,7 @@ previewLink.addEventListener("click", () => {
   linkPreview.src = openLink.href;
   linkPreview.hidden = false;
   previewLink.setAttribute("aria-expanded", "true");
-  previewLink.textContent = "收起网页预览";
+  previewLink.textContent = "Hide Web Preview";
 });
 
 function showPhoto(index) {
@@ -94,7 +94,7 @@ function showPhoto(index) {
   detailPhoto.alt = entry?.title || photo.alt;
   detailForm.elements.title.value = entry?.title ?? (photo.dataset.webUrl ? photo.alt : photo.alt.replace(/\.[^.]+$/, ''));
   const webUrl = photo.dataset.webUrl;
-  detail.querySelector('#detail-heading').textContent = webUrl ? '网页档案' : '照片档案';
+  detail.querySelector('#detail-heading').textContent = webUrl ? 'Web Record' : 'Photo Record';
   linkTools.hidden = !webUrl;
   if (webUrl) openLink.href = webUrl;
   else openLink.removeAttribute("href");
@@ -144,9 +144,9 @@ deleteDetail.addEventListener('click', async () => {
     } else {
       wheel.focus({ preventScroll: true });
     }
-    status.textContent = '已删除照片';
+    status.textContent = 'Photo deleted';
   } catch {
-    detailMessage.textContent = '删除失败，请重试。';
+    detailMessage.textContent = 'Could not delete the photo. Try again.';
   } finally {
     saveDetail.disabled = false;
     deleteDetail.disabled = false;
@@ -158,7 +158,7 @@ detailForm.addEventListener('submit', async (event) => {
   if (saveDetail.disabled) return;
   const title = detailForm.elements.title.value.trim();
   if (!title) {
-    detailMessage.textContent = '请输入照片名称。';
+    detailMessage.textContent = 'Enter a photo name.';
     detailForm.elements.title.focus();
     return;
   }
@@ -174,7 +174,7 @@ detailForm.addEventListener('submit', async (event) => {
   if (thumbnail) thumbnail.alt = title;
   saveDetail.disabled = true;
   deleteDetail.disabled = true;
-  let message = '已保存';
+  let message = 'Saved';
   try {
     const db = await savedPhotos;
     if (!db) throw new Error('Storage unavailable');
@@ -185,7 +185,7 @@ detailForm.addEventListener('submit', async (event) => {
       transaction.objectStore('details').put(entry, index);
     });
   } catch {
-    message = '已在本次会话更新。浏览器存储暂不可用。';
+    message = 'Updated for this session. Browser storage is unavailable.';
   } finally {
     saveDetail.disabled = false;
     deleteDetail.disabled = false;
@@ -537,12 +537,12 @@ linkForm.addEventListener('submit', async event => {
 
   const url = URL.parse(linkForm.elements.url.value.trim());
   if (!url || !['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
-    linkMessage.textContent = '请输入有效的 HTTP 或 HTTPS 链接。';
+    linkMessage.textContent = 'Enter a valid HTTP or HTTPS URL.';
     return;
   }
 
   submit.disabled = true;
-  linkMessage.textContent = '正在添加…';
+  linkMessage.textContent = 'Adding…';
   try {
     const record = { webUrl: url.href, name: linkForm.elements.title.value.trim() || url.hostname };
     const db = await savedPhotos;
@@ -565,7 +565,7 @@ linkForm.addEventListener('submit', async event => {
     settings.close();
     wheel.focus({ preventScroll: true });
   } catch {
-    linkMessage.textContent = '链接未保存，请重试。';
+    linkMessage.textContent = 'Could not save the link. Try again.';
   } finally {
     submit.disabled = false;
   }
