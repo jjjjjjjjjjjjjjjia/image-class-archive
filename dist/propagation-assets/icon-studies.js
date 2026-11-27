@@ -30,16 +30,36 @@
       'M3 5h6v6H3z M15 13h6v6h-6z M12 8h6v3m-5 6H6v-3'],
   ];
   const sets = [['outline','01 · Outline'],['solid','02 · Solid'],['diagram','03 · Minimal line']];
-  function art(path, solid) {
-    const paint = solid ? 'fill="#fff" fill-rule="evenodd"' : 'fill="none" stroke="#fff" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"';
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path '+paint+' d="'+path+'"/></svg>';
+  const selectedIcons = {
+    home: { version: 1 },
+    initiative: { version: 1 },
+    research: { version: 2, path: 'M3 3h7v7H3z M14 14h7v7h-7z M14 3h7v7 M3 14v7h7 M10 14l4-4' },
+    artifact: { version: 2 },
+    path: { version: 2 },
+    editing: { version: 1 },
+    context: { version: 2, path: 'M12 8h6v3 M13 17H6v-3', filled: 'M2 4h8v8H2z M14 12h8v8h-8z' },
+  };
+
+  function art([id,,...paths], index) {
+    const choice = index === sets.length ? selectedIcons[id] : { version: index };
+    const path = choice.path || paths[choice.version];
+    const stroke = index === sets.length ? '2.2' : '1.65';
+    const paint = choice.version === 1
+      ? 'fill="#fff" fill-rule="evenodd"'
+      : 'fill="none" stroke="#fff" stroke-width="'+stroke+'" stroke-linejoin="round" stroke-linecap="round"';
+    const filled = choice.filled ? '<path fill="#fff" d="'+choice.filled+'"/>' : '';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path '+paint+' d="'+path+'"/>'+filled+'</svg>';
   }
-  const selected = sets.findIndex(([id])=>new URLSearchParams(location.search).get('icons')===id);
-  if(selected>=0) {
-    const style=document.createElement('style');
-    style.textContent=icons.map(([id,,...paths])=>{
-      const node=id==='home'?'.home-node':'.node-type-'+id;
-      const url='url("data:image/svg+xml,'+encodeURIComponent(art(paths[selected],selected===1))+'")';
+
+  if (document.body.classList.contains('archive-graph')) {
+    const option = new URLSearchParams(location.search).get('icons');
+    const preview = sets.findIndex(([id])=>id===option);
+    const selected = preview < 0 ? sets.length : preview;
+    const style = document.createElement('style');
+    style.textContent = icons.map(icon => {
+      const [id] = icon;
+      const node = id === 'home' ? '.home-node' : '.node-type-'+id;
+      const url = 'url("data:image/svg+xml,'+encodeURIComponent(art(icon, selected))+'")';
       return '.archive-graph '+node+' .node-inner,.archive-graph .tab-icon.icon-'+id+
         '{background:'+url+' center / contain no-repeat !important;filter:none !important;opacity:1 !important}';
     }).join('\n')+'\n.archive-graph .node .node-inner{width:24px;height:24px}.archive-graph .home-node .node-inner::before{display:none}.archive-graph .tab-icon{width:16px;height:16px}';
@@ -47,15 +67,19 @@
   }
   const studies = document.querySelector('[data-icon-studies]');
   if (!studies) return;
-  for (const [index,[id,name]] of sets.entries()) {
+  const options = [...sets, ['', 'Selected · Solid and line']];
+  for (const index of [sets.length, 0, 1, 2]) {
+    const [id,name] = options[index];
     const card=document.createElement('section');
+    if (index === sets.length) card.className='selected-icon-study';
     const heading=document.createElement('h2');heading.textContent=name;card.append(heading);
     const list=document.createElement('ul');
-    for(const [,label,...paths] of icons) {
-      const row=document.createElement('li');row.insertAdjacentHTML('afterbegin',art(paths[index],index===1));
+    for(const icon of icons) {
+      const [,label] = icon;
+      const row=document.createElement('li');row.insertAdjacentHTML('afterbegin',art(icon,index));
       const text=document.createElement('span');text.textContent=label;row.append(text);list.append(row);
     }
-    const link=document.createElement('a');link.href='index-of-class?icons='+id;link.textContent='Preview on the map ↗';
+    const link=document.createElement('a');link.href=id?'index-of-class?icons='+id:'index-of-class';link.textContent=id?'Preview on the map ↗':'Open the map ↗';
     card.append(list,link);studies.append(card);
   }
 })();
