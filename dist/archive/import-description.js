@@ -12,6 +12,7 @@ window.ArchiveImportDescription = (() => {
     'Wuhan': /\bwuhan\b|武汉/i, 'Mumbai': /\bmumbai\b|孟买/i,
   };
   const subjects = [
+    ['Maritime', /\b(ship|boat|ferry|sailboat|vessel|barge|yacht)s?\b|船/i, 'Maritime Study'],
     ['Housing', /\b(apartment|housing|residential|houses?|estate)s?\b/i, 'Residential Scene'],
     ['Architecture', /\b(building|architecture|facade|church|temple|tower|bridge)s?\b/i, 'Architectural Study'],
     ['Landscape', /\b(mountain|landscape|river|coast|forest|beach|lake|countryside)s?\b/i, 'Landscape Study'],
@@ -113,12 +114,15 @@ window.ArchiveImportDescription = (() => {
     } catch { return {}; }
   }
 
-  function draft({ name, width, height, date, caption, catalog, colour = '', contrast = '' }) {
+  function draft({ name, width, height, date, caption, catalog, colour = '', contrast = '', gps = null }) {
     const stem = name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
     const cameraCounter = /^(?:img|dsc|pxl|dcim|photo|image|screenshot|dji) \d{1,6}$/i.test(stem);
     const filenameYear = !cameraCounter && stem.match(/\b(?:19\d{2}|20\d{2})(?=\D|$)/)?.[0];
     const year = date.slice(0, 4) || filenameYear || '';
-    const location = Object.entries(locations).find(([, pattern]) => pattern.test(stem))?.[0];
+    const namedPlace = Object.entries(locations).find(([, pattern]) => pattern.test(stem))?.[0];
+    const imagePlace = Object.entries(locations).find(([, pattern]) => pattern.test(caption))?.[0];
+    const location = namedPlace || imagePlace;
+    const place = location && {name:location, source:namedPlace?'filename clue':'image estimate'};
     if (/\b(?:gun|cannon|rifle|clock)\b/i.test(caption) && !/\b(?:gun|cannon|rifle|clock)\b/i.test(stem)) caption = '';
     const subject = subjects.find(([, pattern]) => pattern.test(caption)) ||
       subjects.find(([, pattern]) => pattern.test(stem));
@@ -139,12 +143,13 @@ window.ArchiveImportDescription = (() => {
     const observation = caption ? caption.replace(/^./u, c => c.toUpperCase()).replace(/[.!?]*$/, '.') :
       `${orientation}-format photograph${colour ? ', ' + colour : ''}${subject ? ', catalogued under ' + categoryEn.toLowerCase() : ''}.`;
     const notes = [
-      location && `Place indicated by filename: ${location}.`,
+      location && `Place clue (${place.source}): ${location}.`,
       date ? `Capture date from camera metadata: ${date}.` : year && `Year indicated by filename: ${year}.`,
     ].filter(Boolean);
     return { title, description: [observation, contrast, ...notes].join(' '), categoryEn,
       tagsEn: [...new Set(keywords.length ? keywords : ['Personal collection'])],
-      dateRecorded: date || year, importDescription: caption ? 'visual' : 'metadata' };
+      dateRecorded: date || year, importDescription: caption ? 'visual' : 'metadata',
+      analysis: ArchiveImageAnalysis.classify(caption, stem, {colour, contrast}, place, gps) };
   }
 
   const verifiedLandmark = {
@@ -197,9 +202,13 @@ window.ArchiveImportDescription = (() => {
   return {
     draft, correct,
     async describe(file, size, catalog, progress) {
-      if (await isVerifiedPhoto(file, size)) return landmarkRecord(await captureDate(file));
-      const [date, caption, sample] = await Promise.all([captureDate(file), visualCaption(file, progress), visualSample(file)]);
-      return draft({ name: file.name, ...size, date, caption, catalog, ...sample });
+      const gps = ArchiveImageAnalysis.coordinates(file);
+      if (await isVerifiedPhoto(file, size)) {
+        const record = landmarkRecord(await captureDate(file));
+        return {...record, analysis: ArchiveImageAnalysis.classify(record.description, '', {}, {name:'Quanzhou, Fujian', source:'matched archive reference'}, await gps)};
+      }
+      const [date, caption, sample, capturedLocation] = await Promise.all([captureDate(file), visualCaption(file, progress), visualSample(file), gps]);
+      return draft({ name: file.name, ...size, date, caption, catalog, ...sample, gps: capturedLocation });
     },
   };
 })();
