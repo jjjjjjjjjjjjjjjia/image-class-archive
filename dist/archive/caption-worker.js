@@ -12,7 +12,7 @@ self.onmessage = async ({ data }) => {
       revision: '918fd8579b3bda533eb09955c1ab5ac25bafaf7a',
     });
     const caption = await model;
-    const result = await caption(image, { max_new_tokens: 32, num_beams: 2 });
+    const result = await caption(image, { max_new_tokens: 24, num_beams: 1 });
     self.postMessage({ id, caption: result[0]?.generated_text || '' });
   } catch {
     self.postMessage({ id, caption: '' });

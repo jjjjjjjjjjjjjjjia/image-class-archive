@@ -12,12 +12,14 @@ window.ArchiveImportDescription = (() => {
     'Wuhan': /\bwuhan\b|武汉/i, 'Mumbai': /\bmumbai\b|孟买/i,
   };
   const subjects = [
-    ['Maritime', /\b(ship|boat|ferry|sailboat|vessel|barge|yacht)s?\b|船/i, 'Maritime Study'],
+    ['Sky', /\b(sky|cloudscape|clouds?)\b/i, 'Open Sky'],
+    ['Rain', /\b(rain|rainy|raindrops?|wet glass|rain streaks?)\b/i, 'Rain on the Glass'],
+    ['Maritime', /\b(ship|boat|ferry|sailboat|vessel|barge|yacht)s?\b|船/i, 'At the Waterline'],
     ['Housing', /\b(apartment|housing|residential|houses?|estate)s?\b/i, 'Residential Scene'],
-    ['Architecture', /\b(building|architecture|facade|church|temple|tower|bridge)s?\b/i, 'Architectural Study'],
-    ['Landscape', /\b(mountain|landscape|river|coast|forest|beach|lake|countryside)s?\b/i, 'Landscape Study'],
+    ['Architecture', /\b(building|architecture|facade|church|temple|tower|bridge)s?\b/i, 'Built Lines'],
+    ['Landscape', /\b(mountain|landscape|river|coast|forest|beach|lake|countryside)s?\b/i, 'Beyond the Horizon'],
     ['Street life', /\b(street|market|sidewalk|pedestrian|traffic)s?\b/i, 'Street Scene'],
-    ['Portraits', /\b(portrait|face|headshot|selfie)s?\b/i, 'Portrait Study'],
+    ['Portraits', /\b(portrait|face|headshot|selfie)s?\b/i, 'A Passing Face'],
   ];
   let worker, sequence = 0, unavailable = false;
 
@@ -130,6 +132,7 @@ window.ArchiveImportDescription = (() => {
     const vocabulary = new Set(catalog.filter(photo => photo.categoryEn === categoryEn)
       .flatMap(photo => photo.tagsEn || []));
     const keywords = [subject?.[0], location].filter(Boolean);
+    if (categoryEn==='Rain' && /\b(window|pane|glass|droplets?|raindrops?)\b/i.test(caption+' '+stem)) keywords.push('Rain Streaks','Surface Texture','Weather');
     for (const word of vocabulary) {
       if (!/^\d/.test(word) && caption.toLowerCase().includes(word.toLowerCase())) keywords.push(word);
     }
@@ -137,7 +140,7 @@ window.ArchiveImportDescription = (() => {
     const generic = !namedStem || /^[0-9a-f]{16,}$/i.test(namedStem) || /^(?:img|dsc|pxl|dcim|photo|image|screenshot|dji)[ \d()]*$/i.test(namedStem) || !/[\p{L}]/u.test(namedStem);
     const captionTitle = caption.replace(/^(?:a|an|the)\s+/i, '').replace(/[.!?].*$/, '').split(/\s+/).slice(0, 7).join(' ');
     const visualTitle = captionTitle.replace(/^./u, c => c.toUpperCase());
-    const title = [generic ? subject?.[2] || visualTitle || 'Photographic Study' : namedStem.replace(/^./u, c => c.toUpperCase()),
+    const title = [generic ? subject?.[2] || visualTitle || 'An Unnamed Frame' : namedStem.replace(/^./u, c => c.toUpperCase()),
       generic ? location : '', year].filter(Boolean).join(' — ');
     const orientation = width > height ? 'Landscape' : width < height ? 'Portrait' : 'Square';
     const observation = caption ? caption.replace(/^./u, c => c.toUpperCase()).replace(/[.!?]*$/, '.') :
@@ -147,7 +150,7 @@ window.ArchiveImportDescription = (() => {
       date ? `Capture date from camera metadata: ${date}.` : year && `Year indicated by filename: ${year}.`,
     ].filter(Boolean);
     return { title, description: [observation, contrast, ...notes].join(' '), categoryEn,
-      tagsEn: [...new Set(keywords.length ? keywords : ['Personal collection'])],
+      tagsEn: [...new Set(keywords.length ? keywords : ['Subject pending'])],
       dateRecorded: date || year, importDescription: caption ? 'visual' : 'metadata',
       analysis: ArchiveImageAnalysis.classify(caption, stem, {colour, contrast}, place, gps) };
   }
@@ -179,9 +182,48 @@ window.ArchiveImportDescription = (() => {
     };
   }
 
+
+  function reviewedArtwork(name) {
+    const stem = filenameStem(name).trim();
+    if (/^(?:3[-–_]1|3[-–_]6[-–_]2)$/i.test(stem)) {
+      return {
+        title: 'Sky',
+        description: 'Two people lead an ox through a rural scene in China. The original landscape frame was rotated upright, turning the scene into a near-symmetrical composition and making its contours read like a vertical mountain range. Exact site unconfirmed.',
+        categoryEn: 'Sky',
+        tagsEn: ['Sky', 'Rotation', 'Symmetry', 'Rural Scene'],
+        importDescription: 'reviewed',
+        analysis: ArchiveImageAnalysis.classify('', '', {}, {name:'China', source:'artist supplied'}, null),
+      };
+    }
+    if (stem === '3654') {
+      return {
+        title: 'When the Glass Rains',
+        description: 'A rain-darkened scene recedes behind what looks like a window. Processed streaks and scattered points gather across the surface, suggesting droplets while giving the frame a grainy, unsettled rhythm.',
+        categoryEn: 'Rain',
+        tagsEn: ['Rain', 'Window', 'Surface Texture', 'Point Texture'],
+        importDescription: 'reviewed',
+        analysis: {subject:'Scene',subjectSource:'artist supplied',observations:['Window-like surface','Processed point texture']},
+      };
+    }
+  }
+
+  function preserveManualFields(photo, patch) {
+    const manual = new Set(photo.manualFields || []);
+    for (const event of window.RecordArchive?.history(photo.id) || []) {
+      if (event.action !== 'Information updated') continue;
+      const fields = {'Image name':'title','Description':'description','Keywords':'tagsEn'};
+      manual.add(fields[event.detail?.split(': ')[0]]);
+    }
+    return {...photo,...Object.fromEntries(Object.entries(patch).filter(([key])=>!manual.has(key)))};
+  }
+
   async function correct(photo) {
     if (photo.kind !== 'local' || !photo.blob || !photo.importDescription) return photo;
     const stem = filenameStem(photo.blob.name || '');
+    const reviewed = reviewedArtwork(stem) || (photo.title?.trim().toLowerCase()==='sky' && /mountain range/i.test(photo.description||'') ? reviewedArtwork('3-1') : null);
+    if (reviewed) return preserveManualFields(photo, reviewed);
+    const title = photo.title?.replace(/\b(?:Photographic|Photo|Landscape|Architectural|Maritime|Portrait) Study\b/i, value => ({'photographic':'An Unnamed Frame','photo':'An Unnamed Frame','landscape':'Beyond the Horizon','architectural':'Built Lines','maritime':'At the Waterline','portrait':'A Passing Face'})[value.split(' ')[0].toLowerCase()]);
+    photo = preserveManualFields(photo, {title});
     if (await isVerifiedPhoto(photo.blob, photo.initialPixels || photo.imported)) {
       const corrected = landmarkRecord(photo.dateRecorded || await captureDate(photo.blob));
       const autoTitle = photo.title === stem || photo.title === photo.blob.name || photo.title?.startsWith(stem + ' — ');
@@ -201,7 +243,14 @@ window.ArchiveImportDescription = (() => {
 
   return {
     draft, correct,
+    async quick(file, size, catalog) {
+      const date = await captureDate(file);
+      const reviewed = reviewedArtwork(file.name);
+      return reviewed ? {...reviewed,dateRecorded:date} : draft({name:file.name,...size,date,caption:'',catalog});
+    },
     async describe(file, size, catalog, progress) {
+      const reviewed = reviewedArtwork(file.name);
+      if (reviewed) return {...reviewed,dateRecorded:await captureDate(file)};
       const gps = ArchiveImageAnalysis.coordinates(file);
       if (await isVerifiedPhoto(file, size)) {
         const record = landmarkRecord(await captureDate(file));
