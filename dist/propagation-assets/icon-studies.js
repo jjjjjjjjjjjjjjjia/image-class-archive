@@ -30,10 +30,14 @@
       'M3 5h6v6H3z M15 13h6v6h-6z M12 8h6v3m-5 6H6v-3'],
   ];
   const sets = [['outline','01 · Outline'],['solid','02 · Solid'],['diagram','03 · Minimal line']];
+  const partitionIcon = {
+    version: 1,
+    path: 'M2 2h20v20H2z M4 4h5.3v16H4z M10.7 10.7H20V20h-9.3z',
+  };
   const selectedIcons = {
     home: { version: 1 },
     initiative: { version: 1 },
-    research: { version: 2, path: 'M3 3h7v7H3z M14 14h7v7h-7z M14 3h7v7 M3 14v7h7 M10 14l4-4' },
+    research: partitionIcon,
     artifact: { version: 2 },
     path: { version: 2 },
     editing: { version: 1 },
@@ -43,11 +47,11 @@
   const spatialOptions = [
     { id:'crop', name:'A · Crop frame', path:'M7 2v15h15 M2 7h15v15' },
     { id:'perspective', name:'B · Perspective plane', path:'M3 18 7 5h14l-4 13z M5 12h14 M14 5l-4 13' },
-    { id:'partition', name:'C · Spatial partition', path:'M3 3h18v18H3z M10 3v18 M10 10h11' }
+    { id:'partition', name:'C · Spatial partition', ...partitionIcon }
   ];
 
   function art([id,,...paths], index, spatial) {
-    const choice = id==='research' && spatial ? {version:2,path:spatial.path} : index === sets.length ? selectedIcons[id] : { version: index };
+    const choice = id==='research' && spatial ? {version:spatial.version ?? 2,path:spatial.path} : index === sets.length ? selectedIcons[id] : { version: index };
     const path = choice.path || paths[choice.version];
     const stroke = index === sets.length ? '2.2' : '1.65';
     const paint = choice.version === 1
