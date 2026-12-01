@@ -94,3 +94,33 @@ html[data-graph-theme], [data-graph-theme] body.archive-graph,
   .archive-graph .main-content { max-height: 38dvh; }
   .archive-graph .main-content-inner { padding-inline: 8px; }
 }
+
+.archive-graph .graph-source-only .root-node .node-label h3 { visibility: hidden; }
+.archive-graph .graph-arrival .node:not(.root-node) {
+  animation: graph-node-arrival 320ms ease-out both;
+}
+@keyframes graph-node-arrival {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.archive-graph .page { width: min(270px, calc(100vw - 24px)); }
+.archive-graph .main-content {
+  max-height: min(70dvh, 660px);
+  scrollbar-width: none;
+}
+.archive-graph .main-content::-webkit-scrollbar { display: none; }
+@media (max-width: 768px) {
+  .archive-graph .page { width: min(215px, calc(100vw - 24px)); }
+  .archive-graph .main-content { max-height: 48dvh; }
+}
+
+.archive-graph:not([data-noise-preview="available"]) [data-noise-compare] { display: none; }
+.archive-graph .node-hover-photo canvas { display: block; width: 100%; height: auto; }
+.archive-graph .image-compare > :is(img,.noise-canvas) {
+  display: block;
+  width: 100%;
+  max-height: 42dvh;
+  object-fit: contain;
+}
+.archive-graph .image-compare > [hidden] { display: none; }

@@ -25,17 +25,22 @@
     started = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const pause = 140, duration = 590;
+    const subtitleAt = 200, pause = 460, duration = 590;
     const start = performance.now() + pause;
-    graph.classList.add('graph-intro');
+    graph.classList.add('graph-intro', 'graph-source-only');
     progress = 0;
     redraw();
     function animate(now) {
+      if (now >= start - pause + subtitleAt) graph.classList.remove('graph-source-only');
       const time = Math.max(0, Math.min(1, (now - start) / duration));
       progress = time * time * (3 - 2 * time);
       redraw();
       if (time < 1) requestAnimationFrame(animate);
-      else graph.classList.remove('graph-intro');
+      else {
+        graph.classList.add('graph-arrival');
+        graph.classList.remove('graph-intro');
+        setTimeout(() => graph.classList.remove('graph-arrival'), 340);
+      }
     }
     requestAnimationFrame(animate);
   }

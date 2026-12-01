@@ -10,7 +10,7 @@
         "uri": "nodes/visual-mutation",
         "uuid": "page://category-visual-mutation",
         "summary": "",
-        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Visual Mutation</h3><div class=\"keyword-terms\"><span>Blur</span><span>Fading</span><span>Grain</span><span>Noise</span><span>Defocus</span><span>Pixelation</span><span>Colour shift</span><span>Exposure</span><span>Compression</span><span>Afterimages</span></div></section>",
+        "description": "<section class=\"keyword-section\"><h3 class=\"keyword-banner\">Visual Mutation</h3><button type=\"button\" class=\"context-compare-button\" data-noise-compare>Noise</button><div class=\"keyword-terms\"><span>Blur</span><span>Fading</span><span>Grain</span><span>Noise</span><span>Defocus</span><span>Pixelation</span><span>Colour shift</span><span>Exposure</span><span>Compression</span><span>Afterimages</span></div></section>",
         "originDate": "2026-11-24",
         "endDate": "",
         "expirationDate": "",
