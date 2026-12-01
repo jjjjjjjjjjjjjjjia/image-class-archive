@@ -39,7 +39,7 @@
       else {
         graph.classList.add('graph-arrival');
         graph.classList.remove('graph-intro');
-        setTimeout(() => graph.classList.remove('graph-arrival'), 340);
+        setTimeout(() => graph.classList.remove('graph-arrival'), 470);
       }
     }
     requestAnimationFrame(animate);
