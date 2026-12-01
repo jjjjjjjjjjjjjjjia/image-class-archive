@@ -40,8 +40,14 @@
     context: { version: 2, path: 'M12 8h6v3 M13 17H6v-3', filled: 'M2 4h8v8H2z M14 12h8v8h-8z' },
   };
 
-  function art([id,,...paths], index) {
-    const choice = index === sets.length ? selectedIcons[id] : { version: index };
+  const spatialOptions = [
+    { id:'crop', name:'A · Crop frame', path:'M7 2v15h15 M2 7h15v15' },
+    { id:'perspective', name:'B · Perspective plane', path:'M3 18 7 5h14l-4 13z M5 12h14 M14 5l-4 13' },
+    { id:'partition', name:'C · Spatial partition', path:'M3 3h18v18H3z M10 3v18 M10 10h11' }
+  ];
+
+  function art([id,,...paths], index, spatial) {
+    const choice = id==='research' && spatial ? {version:2,path:spatial.path} : index === sets.length ? selectedIcons[id] : { version: index };
     const path = choice.path || paths[choice.version];
     const stroke = index === sets.length ? '2.2' : '1.65';
     const paint = choice.version === 1
@@ -52,20 +58,45 @@
   }
 
   if (document.body.classList.contains('archive-graph')) {
-    const option = new URLSearchParams(location.search).get('icons');
+    const params = new URLSearchParams(location.search);
+    const option = params.get('icons');
+    const spatial = spatialOptions.find(option=>option.id===params.get('spatial'));
     const preview = sets.findIndex(([id])=>id===option);
     const selected = preview < 0 ? sets.length : preview;
     const style = document.createElement('style');
     style.textContent = icons.map(icon => {
       const [id] = icon;
       const node = id === 'home' ? '.home-node' : '.node-type-'+id;
-      const url = 'url("data:image/svg+xml,'+encodeURIComponent(art(icon, selected))+'")';
+      const url = 'url("data:image/svg+xml,'+encodeURIComponent(art(icon, selected, spatial))+'")';
       return '.archive-graph '+node+' .node-inner,.archive-graph .tab-icon.icon-'+id+
         '{background:'+url+' center / contain no-repeat !important;filter:none !important;opacity:1 !important}';
     }).join('\n')+'\n.archive-graph .node .node-inner{width:24px;height:24px;background-color:var(--graph-bg,#151515) !important}.archive-graph .home-node .node-inner::before{display:none}.archive-graph .tab-icon{width:16px;height:16px}';
     document.head.append(style);
   }
-  const studies = document.querySelector('[data-icon-studies]');
+  const spatialStudies=document.querySelector('[data-spatial-studies]');
+  if (spatialStudies) {
+    const comparedIcons=icons.filter(([id])=>id==='research'||id==='context');
+    for (const option of spatialOptions) {
+      const card=document.createElement('section');
+      const heading=document.createElement('h2');
+      heading.textContent=option.name;
+      const examples=document.createElement('ul');
+      for(const icon of comparedIcons) {
+        const row=document.createElement('li');
+        row.insertAdjacentHTML('afterbegin',art(icon,sets.length,option));
+        const label=document.createElement('span');
+        label.textContent=icon[1];
+        row.append(label);
+        examples.append(row);
+      }
+      const link=document.createElement('a');
+      link.href='index-of-class?spatial='+option.id;
+      link.textContent='Preview on the map ↗';
+      card.append(heading,examples,link);
+      spatialStudies.append(card);
+    }
+  }
+  const studies = document.querySelector('main[data-icon-studies]');
   if (!studies) return;
   const options = [...sets, ['', 'Selected · Solid and line']];
   for (const index of [sets.length, 0, 1, 2]) {

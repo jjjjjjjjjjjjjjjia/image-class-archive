@@ -10,7 +10,11 @@ window.RecordArchive=(()=>{
  async function personalPhotos(rows,publicCount){
    const ordered=rows.filter(p=>p.kind!=='public-override'&&!p.deleted).sort((a,b)=>a.created-b.created||a.id.localeCompare(b.id));
    const visible=ordered.map((p,i)=>({...p,code:String(publicCount+i+1),initialPixels:p.initialPixels||p.imported}));
-   return Promise.all(visible.map(p=>window.ArchiveImportDescription.correct(p)));
+   return Promise.all(visible.map(async photo=>{
+     if (!photo.kind && photo.blob) photo.kind='local';
+     try { return await window.ArchiveImportDescription.correct(photo); }
+     catch { return photo; }
+   }));
  }
 
  async function catalogPhotos(){
