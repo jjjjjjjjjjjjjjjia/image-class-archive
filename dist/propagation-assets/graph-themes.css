@@ -58,3 +58,39 @@ html[data-graph-theme], [data-graph-theme] body.archive-graph,
 [data-graph-theme] .node-label h3 { color: var(--graph-keyword) !important; }
 .archive-graph .node-hover-photo { aspect-ratio: auto; border: 0 !important; background: transparent !important; padding: 0; }
 .archive-graph .node-hover-photo img { display: block; width: 100%; height: auto; object-fit: initial; }
+
+/* The only graph entrance is the link draw from the ready source node. */
+.archive-graph .map-container,
+.archive-graph .node-hover-photo,
+.archive-graph .highlighted-node .node-inner::after,
+.archive-graph .item-id.highlighted {
+  animation: none;
+}
+.archive-graph .map-container .node-visible,
+.archive-graph .map-container .link-visible {
+  opacity: 1;
+  transition: none;
+}
+.archive-graph .graph-intro .node:not(.root-node) { visibility: hidden; }
+
+.archive-graph .page-container::after { content: none; }
+.archive-graph .page { width: min(225px, calc(100vw - 24px)); }
+.archive-graph .main-content { max-height: min(54dvh, 490px); }
+.archive-graph .main-content-inner { padding-inline: 12px; }
+.archive-graph .page-index {
+  border: 1px solid var(--graph-border);
+  outline: 1px dashed var(--graph-border);
+  outline-offset: -5px;
+  padding: 9px 10px;
+  box-sizing: border-box;
+}
+.archive-graph .page-index .tab-titles { padding-block: 7px; }
+.archive-graph .page-index .tab-title { font-size: 11px; letter-spacing: .02em; }
+.archive-graph :is(.tab-title,.keyword-banner) { text-transform: none; }
+.archive-graph .page-index .keyword-banner { padding: 6px 4px; font-size: 12px; }
+.archive-graph .page-index .keyword-terms { gap: 4px 8px; font-size: 12px; line-height: 1.45; }
+@media (max-width: 768px) {
+  .archive-graph .page { width: min(186px, calc(100vw - 24px)); }
+  .archive-graph .main-content { max-height: 38dvh; }
+  .archive-graph .main-content-inner { padding-inline: 8px; }
+}

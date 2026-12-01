@@ -17,13 +17,14 @@ window.RecordArchive=(()=>{
    catalog??=Promise.all([
      fetch('archive/catalog.json').then(r=>{if(!r.ok)throw Error('Archive could not be loaded.');return r.json()}),
      fetch('archive/sky-reference.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
-   ]).then(([base,sky])=>[...base.photos,...sky]);
+     fetch('archive/landscape-reference.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
+   ]).then(([base,sky,landscape])=>[...base.photos,...sky,...landscape]);
    return catalog;
  }
  function assemblePhotos(publicPhotos, personal) {
-   const main=publicPhotos.filter(p=>p.archiveCollection!=='sky-reference');
-   const sky=publicPhotos.filter(p=>p.archiveCollection==='sky-reference');
-   return numberedPhotos([...main,...personal,...sky]);
+   const main=publicPhotos.filter(p=>!p.archiveCollection);
+   const references=publicPhotos.filter(p=>p.archiveCollection);
+   return numberedPhotos([...main,...personal,...references]);
  }
  async function load(){const base=await catalogPhotos();let rows=[];try{rows=await records()}catch{}const overrides=new Map(rows.filter(r=>r.kind==='public-override').map(r=>[r.photoId,r]));urls.splice(0).forEach(u=>URL.revokeObjectURL(u));const publicPhotos=base.filter(p=>!overrides.get(p.id)?.deleted).map(p=>({...p,...overrides.get(p.id)?.patch,initialPixels:p.imported,originalSource:p.source}));const personal=await personalPhotos(rows,publicPhotos.length);const photos=assemblePhotos(publicPhotos,personal);for(const p of photos)if(p.blob){p.src=URL.createObjectURL(p.blob);urls.push(p.src)}return photos}
  function numberedPhotos(photos){return photos.map((photo,index)=>({...photo,code:String(index+1)}))}
